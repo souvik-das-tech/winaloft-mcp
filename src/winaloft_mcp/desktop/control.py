@@ -341,6 +341,15 @@ class ControlCoordinator:
         """Whether a call while the person uses the desktop should ask instead of failing."""
         return self.consent_countdown_seconds > 0 and not self._declined
 
+    def allows_background_first(self) -> bool:
+        """Whether an input tool may first try without the lease.
+
+        Not while AI has the desktop, where the lease lets the user stop each step, and not
+        after the user denied control or took it back: that no covers every input tool.
+        """
+        state = self.status()["state"]
+        return state in ("ready", "user") and not self._declined
+
     def open_consent(self) -> bool:
         """Start a consent prompt if this call would begin a new AI control period."""
         if self.status()["state"] not in ("ready", "user"):

@@ -7,8 +7,10 @@ from unittest.mock import Mock
 
 import pytest
 from fastmcp import Client, FastMCP
+from fastmcp.exceptions import ToolError
 
 from winaloft_mcp.desktop.control import ControlCoordinator
+from winaloft_mcp.desktop.control_context import current_background_pass
 from winaloft_mcp.tools import register_all
 from winaloft_mcp.tools.control_notifications import ControlNotifier, ControlToolGate
 from winaloft_mcp.tools.control_policy import CLASSIFIED_TOOLS, MODES, requires_control
@@ -196,3 +198,88 @@ async def test_protected_call_can_run_while_background_is_running():
     finally:
         release.set()
         await asyncio.wait_for(task, 2)
+
+
+def leased_owner(state="ready", policy="relaxed", declined=False):
+    owner = ControlCoordinator()
+    owner.policy = policy
+    owner._declined = declined
+    owner.status = Mock(return_value={"state": state})
+    owner.consent_countdown_seconds = 0
+    owner.begin_call = Mock(return_value=7)
+    owner.checkpoint = Mock()
+    owner.end_call = Mock()
+    return owner
+
+
+async def passes_of(owner, name="Click", *, needs_foreground=False):
+    """Call a tool through the gate. Returns, for each run, whether it was a background pass."""
+    gate = ControlToolGate(owner, SimpleNamespace(remember=lambda _: None))
+    passes = []
+
+    async def tool(_):
+        background_pass = current_background_pass.get()
+        passes.append(background_pass is not None)
+        if background_pass is not None and needs_foreground:
+            background_pass.needs_foreground = True
+        return "done"
+
+    assert await gate.on_call_tool(context(name), tool) == "done"
+    assert current_background_pass.get() is None
+    return passes
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("name", ["Click", "Type", "Scroll"])
+@pytest.mark.parametrize("state", ["ready", "user"])
+async def test_input_that_works_in_the_background_takes_no_lease(monkeypatch, name, state):
+    monkeypatch.delenv("WINALOFT_MCP_REAL_MOUSE")
+    owner = leased_owner(state)
+    assert await passes_of(owner, name) == [True]
+    owner.begin_call.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_the_lease_is_the_fallback(monkeypatch):
+    monkeypatch.delenv("WINALOFT_MCP_REAL_MOUSE")
+    owner = leased_owner()
+    assert await passes_of(owner, needs_foreground=True) == [True, False]
+    owner.begin_call.assert_called_once_with("Click")
+    owner.end_call.assert_called_once_with(7)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("name", "how"),
+    [
+        ("Click", {"state": "ai"}),
+        ("Click", {"policy": "balanced"}),
+        ("Click", {"policy": "strict"}),
+        ("Shortcut", {}),
+        ("Move", {}),
+    ],
+)
+async def test_no_background_try(monkeypatch, name, how):
+    monkeypatch.delenv("WINALOFT_MCP_REAL_MOUSE")
+    owner = leased_owner(**how)
+    assert await passes_of(owner, name) == [False]
+    owner.begin_call.assert_called_once_with(name)
+
+
+@pytest.mark.asyncio
+async def test_a_no_from_the_user_covers_the_background_try(monkeypatch):
+    monkeypatch.delenv("WINALOFT_MCP_REAL_MOUSE")
+    with pytest.raises(ToolError, match="USER_CONTROL"):
+        await passes_of(leased_owner("user", declined=True))
+
+
+@pytest.mark.asyncio
+async def test_a_failed_background_try_is_not_repeated(monkeypatch):
+    monkeypatch.delenv("WINALOFT_MCP_REAL_MOUSE")
+    owner = leased_owner()
+    gate = ControlToolGate(owner, SimpleNamespace(remember=lambda _: None))
+    tool = Mock(side_effect=ToolError("Check the screen."))
+    with pytest.raises(ToolError, match="Check the screen"):
+        await gate.on_call_tool(context("Click"), tool)
+    tool.assert_called_once()
+    owner.begin_call.assert_not_called()

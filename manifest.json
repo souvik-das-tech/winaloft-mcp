@@ -107,11 +107,11 @@
     },
     {
       "name": "BackgroundClick",
-      "description": "Presses a button, link, checkbox, tab, menu or list item without moving the mouse or taking the keyboard, also in a covered window. A blue pointer shows the place."
+      "description": "First choice for a left click. Presses a button, link, checkbox, tab, menu or list item without moving the mouse or taking the keyboard, also in a covered window. A blue pointer shows the place."
     },
     {
       "name": "BackgroundType",
-      "description": "Types into a text box without taking the mouse or keyboard, also in a covered window, and says what the box holds afterwards."
+      "description": "First choice for text boxes. Types into a text box without taking the mouse or keyboard, also in a covered window, and says what the box holds afterwards."
     },
     {
       "name": "ShowNumbers",

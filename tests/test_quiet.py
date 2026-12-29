@@ -8,7 +8,7 @@ from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError
 
 from winaloft_mcp.desktop import background_press as bp
-from winaloft_mcp.desktop import quiet
+from winaloft_mcp.desktop import control_context, quiet
 from winaloft_mcp.tools import input as input_tools
 from winaloft_mcp.uia.enums import ControlType, PropertyId
 
@@ -154,3 +154,30 @@ def test_the_mouse_goes_back_unless_the_user_moved_it(monkeypatch, now, placed):
     with quiet.MouseKept([300, 300]):
         pass
     assert moves == placed
+
+
+@pytest.mark.parametrize(("tool", "arguments", "name"), CALLS)
+def test_a_background_pass_leaves_the_mouse_to_the_gate(monkeypatch, tool, arguments, name):
+    background_pass = control_context.BackgroundPass()
+    marker = control_context.current_background_pass.set(background_pass)
+    try:
+        desktop = FakeDesktop()
+        assert use(monkeypatch, desktop, tool, **arguments) == "Done quietly."
+        assert not background_pass.needs_foreground
+
+        desktop = FakeDesktop(bp.PressError("not here"))
+        use(monkeypatch, desktop, tool, **arguments)
+        assert desktop.calls == [f"quiet_{name}"]
+        assert background_pass.needs_foreground
+    finally:
+        control_context.current_background_pass.reset(marker)
+
+
+@pytest.mark.parametrize("action", [quiet._FOCUS, quiet._SELECT])
+def test_a_background_pass_keeps_the_focus_in_the_window_in_front(monkeypatch, action):
+    click = finder(quiet.ClickFinder, monkeypatch)
+    click.keep_focus = True
+    with pytest.raises(bp.NotStarted):
+        click.press(object(), action)
+    with pytest.raises(bp.NotStarted):
+        quiet.WriteFinder(7, 0.0, keep_focus=True, text="hi", clear=False, press_enter=False)

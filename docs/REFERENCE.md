@@ -765,7 +765,7 @@ inside, and other MCP servers. The window is in English only.
 
 | Policy | Operations that require desktop ownership |
 |---|---|
-| `relaxed` (A, default) | Direct input: Click, Type, Scroll, Move, Shortcut, MultiSelect, MultiEdit; App `switch` and `resize`. |
+| `relaxed` (A, default) | Direct input: Click, Type and Scroll when the background is not enough (see below), Move, Shortcut, MultiSelect, MultiEdit; App `switch` and `resize`. |
 | `balanced` (B) | Everything in A, plus BackgroundClick, BackgroundType, PowerShell, Notification, App `launch`/`launch_executable`, Process `kill`, and Clipboard `set`. |
 | `strict` (C) | All tools except ControlStatus and Workflow (each of its steps is checked instead), matching the previous gate behavior. |
 
@@ -773,6 +773,14 @@ FileSystem, Registry, Snapshot, Screenshot, Scrape, Wait, WaitFor, DisplayInvent
 Process `list`, and Clipboard `get` bypass ownership in A and B. This classification
 concerns desktop interference, not permissions or data safety. PowerShell can still
 operate the UI, and file/registry operations can have other side effects.
+
+In relaxed mode, Click, Type and Scroll first try to do their work in the background, without
+the lease: no question, no indicator, and the user's input is not blocked. Only when the app
+does not offer that, or the action would move the keyboard focus in the window the user is in,
+does the call take the lease and go on in the foreground. There is no such try while AI
+already has the desktop, after the user denied control or took it back (until they have been
+idle for `idle_timeout_seconds`), or with `WINALOFT_MCP_REAL_MOUSE`. Questions before risky
+actions are asked either way.
 
 Ungated calls do not acquire the desktop lease, activate its indicator,
 or wait for its tool lock. Existing resource constraints still apply: UI Automation

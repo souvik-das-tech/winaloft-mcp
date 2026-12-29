@@ -101,8 +101,13 @@ How to work:
   Snapshot; use Shortcut for key combinations. Convert image pixels to screen coordinates with the scale and origin
   printed in the capture response. Click, Type and Scroll leave the
   user's mouse alone where the app allows it.
-- Use BackgroundClick and BackgroundType to press and type while the user keeps working: they
-  leave the mouse and keyboard alone. Use ShowNumbers when the user wants to pick an element by its number.
+- Prefer the background: BackgroundClick and BackgroundType are the first choice for pressing and
+  typing, because they leave the user's mouse and keyboard alone. Decide by the task, though: go
+  straight to the other input tools for right clicks, double clicks, dragging, key combinations,
+  games and canvases, or when the user wants to watch. If a background call says that nothing was
+  done, use Click or Type. If it may have acted, look at the screen before you try again. If the
+  user said no, stop.
+- Use ShowNumbers when the user wants to pick an element by its number.
 - Use WaitFor instead of repeated Snapshots when waiting for text, a window, or an element.
 - Pass display=[i] or region=[l, t, r, b] to capture less and save tokens.
 - AI control lasts until released: call ControlStatus with release=true when the desktop

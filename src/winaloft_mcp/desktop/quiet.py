@@ -27,6 +27,7 @@ from winaloft_mcp.desktop.background_press import (
     PressError,
 )
 from winaloft_mcp.desktop.background_type import PAGE, TextFinder
+from winaloft_mcp.desktop.control_context import current_background_pass
 from winaloft_mcp.uia.enums import ControlType, PatternId, PropertyId
 
 logger = logging.getLogger(__name__)
@@ -66,6 +67,24 @@ def attempt(work: Callable[[], str]) -> str | None:
             raise
         logger.debug("The mouse is needed: %s", error)
         return None
+
+
+def in_background_pass() -> bool:
+    """Return whether this call runs without the desktop lease."""
+    return current_background_pass.get() is not None
+
+
+def leave_to_foreground() -> bool:
+    """Call it before using the real mouse or keyboard.
+
+    Returns True in a background pass. The tool must then return without doing anything;
+    its reply is dropped, and the gate runs it again with the lease.
+    """
+    background_pass = current_background_pass.get()
+    if background_pass is None:
+        return False
+    background_pass.needs_foreground = True
+    return True
 
 
 class MouseKept:
@@ -121,8 +140,9 @@ class ClickFinder(Finder):
         }
     )
 
-    def __init__(self, window: int, deadline: float) -> None:
+    def __init__(self, window: int, deadline: float, *, keep_focus: bool = False) -> None:
         super().__init__(window, min(deadline, monotonic() + SEARCH_SECONDS))
+        self.keep_focus = keep_focus
 
     def action(self, element: Any) -> str | None:
         if element.CachedControlType == ControlType.EditControl and _in_front(self.window):
@@ -134,6 +154,8 @@ class ClickFinder(Finder):
         return super().action(element)
 
     def press(self, element: Any, action: str) -> str:
+        if self.keep_focus and action in (_FOCUS, _SELECT) and _in_front(self.window):
+            raise NotStarted("This moves the keyboard focus in the window the user is in.")
         if action == _FOCUS:
             if not _take_focus(element):
                 raise NotStarted("The box did not take the cursor.")
@@ -166,7 +188,11 @@ class OpenFinder(ClickFinder):
 class WriteFinder(TextFinder):
     """Types into a box, and leaves the cursor there when its window is in front."""
 
-    def __init__(self, window: int, deadline: float, **how: Any) -> None:
+    def __init__(
+        self, window: int, deadline: float, *, keep_focus: bool = False, **how: Any
+    ) -> None:
+        if keep_focus and _in_front(window):
+            raise NotStarted("This moves the keyboard focus in the window the user is in.")
         super().__init__(window, min(deadline, monotonic() + SEARCH_SECONDS), **how)
 
     def _type(self, element: Any, action: str) -> str:

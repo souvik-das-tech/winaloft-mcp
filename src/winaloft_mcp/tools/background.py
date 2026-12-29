@@ -29,7 +29,7 @@ def register(mcp: Any, *, get_desktop: Any, get_analytics: Any) -> None:
     @mcp.tool(
         name="BackgroundClick",
         description=(
-            "Press a button, link, checkbox, tab, menu or list item without moving the user's mouse or taking the keyboard, also in a window that is covered. A blue pointer shows the place. Pass one of: label from the last Snapshot; loc=[x, y]; or name, the control's exact text. window_name picks the window for loc or name. One left click only: use Click for a double or right click, and BackgroundType for text fields. Verify the result with a Screenshot or WaitFor."
+            "First choice when it fits, because the user can keep working. Press a button, link, checkbox, tab, menu or list item without moving the user's mouse or taking the keyboard, also in a window that is covered. A blue pointer shows the place. Pass one of: label from the last Snapshot; loc=[x, y]; or name, the control's exact text. window_name picks the window for loc or name. One left click only: use Click for a double or right click, and BackgroundType for text fields. Verify the result with a Screenshot or WaitFor."
         ),
         annotations=ToolAnnotations(
             title="BackgroundClick",
@@ -64,7 +64,7 @@ def register(mcp: Any, *, get_desktop: Any, get_analytics: Any) -> None:
     @mcp.tool(
         name="BackgroundType",
         description=(
-            "Put text into a text box without taking the user's mouse or keyboard, also in a window that is covered. Pass one of: label from the last Snapshot; loc=[x, y]; or name, the box's exact name. window_name picks the window for loc or name. The text goes at the end; clear=True replaces what is there. A line break or press_enter=True presses Enter, which can submit a form. The reply says what the box holds afterwards. It refuses when the user is in another window of the same browser, unless brief_focus=True."
+            "First choice when it fits, because the user can keep working. Put text into a text box without taking the user's mouse or keyboard, also in a window that is covered. Pass one of: label from the last Snapshot; loc=[x, y]; or name, the box's exact name. window_name picks the window for loc or name. The text goes at the end; clear=True replaces what is there. A line break or press_enter=True presses Enter, which can submit a form. The reply says what the box holds afterwards. It refuses when the user is in another window of the same browser, unless brief_focus=True."
         ),
         annotations=ToolAnnotations(
             title="BackgroundType",

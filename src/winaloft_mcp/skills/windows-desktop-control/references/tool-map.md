@@ -8,12 +8,12 @@ One line per tool: what it is for, and what it is not for.
 | `Snapshot` | Desktop state with interactive element labels, scroll areas and browser DOM. |
 | `DisplayInventory` | Monitor geometry, DPI and scale. |
 | `App` | Launch by Start Menu name, launch an executable with argv, switch to a window, resize it. |
-| `Click` | Mouse click by label or coordinates; `clicks=0` hovers. |
-| `BackgroundClick` | Press a control without the mouse or focus, also in a covered window. |
-| `BackgroundType` | Type into a text box without the mouse or keyboard, also in a covered window. |
+| `Click` | Mouse click by label or coordinates; `clicks=0` hovers. Tries the background first for left and double clicks. |
+| `BackgroundClick` | First choice for a left click. Press a control without the mouse or focus, also in a covered window. |
+| `BackgroundType` | First choice for text boxes. Type into a text box without the mouse or keyboard, also in a covered window. |
 | `ShowNumbers` | Number the clickable elements on screen for the user to pick from. |
-| `Type` | Text entry by label or coordinates, optional clear and Enter. |
-| `Scroll` | Wheel input at a target, vertical or horizontal. |
+| `Type` | Text entry by label or coordinates, optional clear and Enter. Tries the background first. |
+| `Scroll` | Wheel input at a target, vertical or horizontal. Tries the background first. |
 | `Move` | Pointer movement and drag and drop. |
 | `Shortcut` | Key combinations. |
 | `MultiSelect` | Multi-select several items (ctrl or successive clicks). |

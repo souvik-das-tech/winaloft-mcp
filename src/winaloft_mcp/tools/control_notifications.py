@@ -228,6 +228,21 @@ class ControlToolGate(Middleware):
             code = "CONTROL_DENIED" if answer == "deny" else "CONTROL_UNAVAILABLE"
             raise self._blocked(ControlBlocked(code, self.controller.status()))
 
+    async def _try_background(self, context: MiddlewareContext, call_next: Callable) -> Any:
+        """Run an input tool without the lease. Returns None if it needs the foreground.
+
+        Nothing was done in that case, so the same call can run again with the lease.
+        """
+        from winaloft_mcp.desktop.control_context import BackgroundPass, current_background_pass
+
+        attempt = BackgroundPass()
+        marker = current_background_pass.set(attempt)
+        try:
+            result = await call_next(context)
+        finally:
+            current_background_pass.reset(marker)
+        return None if attempt.needs_foreground else result
+
     async def on_call_tool(self, context: MiddlewareContext, call_next: Callable) -> Any:
         self.notifier.remember(context)
         name = context.message.name
@@ -238,7 +253,8 @@ class ControlToolGate(Middleware):
             # Keep shared desktop operations serialized, without creating a lease.
             async with self._call_lock:
                 return await call_next(context)
-        from winaloft_mcp.tools.control_policy import requires_control
+        from winaloft_mcp.desktop.quiet import use_mouse
+        from winaloft_mcp.tools.control_policy import requires_control, tries_background_first
 
         if not requires_control(
             self.controller.policy, name, getattr(context.message, "arguments", None)
@@ -246,6 +262,15 @@ class ControlToolGate(Middleware):
             # Background work neither waits for the desktop lock nor creates a lease.
             # Resource-specific serialization (such as the UIA worker) still applies.
             return await call_next(context)
+        if (
+            tries_background_first(self.controller.policy, name)
+            and not use_mouse()
+            and self.controller.allows_background_first()
+        ):
+            # The lease blocks the user's input and may ask them first. Take it only if needed.
+            result = await self._try_background(context, call_next)
+            if result is not None:
+                return result
         # Waiting behind an already running external command must not hide a
         # user takeover. Poll ownership while waiting, then recheck under lock.
         from winaloft_mcp.desktop.control import ControlBlocked

@@ -183,7 +183,10 @@ class Finder:
     """Reads one window. Lives and dies on the thread of its press."""
 
     cannot = "No control there can be pressed in the background. Use Click for this one."
-    cannot_named = "No control named '{name}' in that window can be pressed in the background."
+    cannot_named = (
+        "No control named '{name}' in that window can be pressed in the background. "
+        "Take a Snapshot, and use Click if it is there."
+    )
     extra_properties: tuple[int, ...] = ()
     #: Types that take a click themselves. Where one is on top, what is around it is not pressed.
     own_clicks: frozenset[int] = frozenset()

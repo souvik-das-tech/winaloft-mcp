@@ -134,7 +134,10 @@ class TextFinder(Finder):
     """Finds text boxes instead of buttons, and types into them."""
 
     cannot = "No text box there can be typed into in the background. Use Type for this one."
-    cannot_named = "No text box named '{name}' in that window can be typed into in the background."
+    cannot_named = (
+        "No text box named '{name}' in that window can be typed into in the background. "
+        "Take a Snapshot, and use Type if it is there."
+    )
     extra_properties = (
         PropertyId.IsValuePatternAvailableProperty,
         PropertyId.ValueIsReadOnlyProperty,

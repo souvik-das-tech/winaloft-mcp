@@ -21,7 +21,7 @@ It reads the Windows accessibility tree, so an agent can click elements by label
 
 ## What it adds to Windows-MCP
 
-- **Your mouse stays yours:** `Click`, `Type` and `Scroll` use a pointer of their own where the app allows it. Otherwise they take the mouse for a moment and put it back.
+- **Your mouse stays yours:** `Click`, `Type` and `Scroll` use a pointer of their own where the app allows it. Otherwise they take the mouse for a moment and put it back. The agent is told to work in the background first and to take over only when a task needs it.
 - **Background clicks:** `BackgroundClick` presses buttons, links, checkboxes, tabs and menu items without your mouse or keyboard, even in a window that is covered. You can keep working in another app.
 - **Background typing:** `BackgroundType` fills in text boxes the same way, in web forms too, and checks that the text arrived.
 - **A blue pointer:** it glides to the place the agent is about to press, so you can follow along while your own pointer stays where it is.
@@ -74,7 +74,7 @@ uv run winaloft-mcp serve --exclude-tools PowerShell,Registry
 
 The agent needs your **Allow** before it presses a button that looks like it pays, sends, publishes or deletes, presses Enter in a chat or mail app, or runs a command that plainly deletes something. No answer within 40 seconds means no. This goes by names, so it can miss a button with an unusual name or none, and what a script does inside. Set `WINALOFT_MCP_ASK_BEFORE` to `always` to be asked before every action, or to `never` to turn it off.
 
-To take control back from the agent, move the mouse or press `Ctrl+Alt+Shift+Backspace`. By default this stops mouse and keyboard input only. It does not stop `BackgroundClick`, `BackgroundType`, `PowerShell` or a command that is already running; start the server with `--control-policy strict` to cover new calls of every tool. Read the [security policy](SECURITY.md) before you allow network access.
+To take control back from the agent, move the mouse or press `Ctrl+Alt+Shift+Backspace`. By default this stops `Click`, `Type`, `Scroll` and the other mouse and keyboard tools. While you are just working and have not taken control back, `Click`, `Type` and `Scroll` can still act in the background. It does not stop `BackgroundClick`, `BackgroundType`, `PowerShell` or a command that is already running; start the server with `--control-policy strict` to cover new calls of every tool. Read the [security policy](SECURITY.md) before you allow network access.
 
 ## Privacy
 

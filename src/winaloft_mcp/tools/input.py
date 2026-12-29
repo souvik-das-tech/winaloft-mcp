@@ -320,7 +320,7 @@ def register(
     @mcp.tool(
         name="Click",
         description=(
-            'Mouse click at coordinates [x, y] or a UI element label. button is left, right or middle; clicks is 0 for hover only, 1 to select or focus, 2 to open or activate. Provide either loc or label. Leaves the user\'s mouse alone where the app allows it.'
+            'Mouse click at coordinates [x, y] or a UI element label. button is left, right or middle; clicks is 0 for hover only, 1 to select or focus, 2 to open or activate. Provide either loc or label. Works in the background where the app allows it, and takes the mouse or keyboard only when it has to.'
         ),
         annotations=ToolAnnotations(
             title="Click",
@@ -356,6 +356,8 @@ def register(
             done = quiet.attempt(lambda: desktop.quiet_click(point, double=clicks == 2))
             if done is not None:
                 return done
+        if quiet.leave_to_foreground():
+            return ""
         with quiet.MouseKept(loc if clicks else None):
             warning = desktop.click(loc=loc, button=button, clicks=clicks)
         num_clicks = {0: "Hover", 1: "Single", 2: "Double", 3: "Triple"}
@@ -365,7 +367,7 @@ def register(
 
     @mcp.tool(
         name="Type",
-        description='Type text at coordinates [x, y] or a UI element label. clear=True empties the field first (an empty text with clear=True just empties it); caret_position is start, end or idle; press_enter submits afterwards. The call fails instead of pressing Enter when the field does not read back the typed text.',
+        description='Type text at coordinates [x, y] or a UI element label. clear=True empties the field first (an empty text with clear=True just empties it); caret_position is start, end or idle; press_enter submits afterwards. The call fails instead of pressing Enter when the field does not read back the typed text. Works in the background where the app allows it, and takes the mouse or keyboard only when it has to.',
         annotations=ToolAnnotations(
             title="Type",
             readOnlyHint=False,
@@ -400,6 +402,8 @@ def register(
             done = quiet.attempt(lambda: desktop.quiet_type(point, text, clear, press_enter))
             if done is not None:
                 return done
+        if quiet.leave_to_foreground():
+            return ""
         with quiet.MouseKept(loc):
             note = desktop.type(
                 loc=loc,
@@ -445,6 +449,8 @@ def register(
             done = quiet.attempt(lambda: desktop.quiet_scroll(point, across, steps))
             if done is not None:
                 return done
+        if quiet.leave_to_foreground():
+            return ""
         with quiet.MouseKept(loc or None):
             desktop.scroll(loc, type, direction, wheel_times)
         # The conditional used to cover the whole message, so a scroll at the

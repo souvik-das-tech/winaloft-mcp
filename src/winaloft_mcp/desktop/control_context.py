@@ -27,6 +27,20 @@ current_request_closed: contextvars.ContextVar[threading.Event | None] = context
 )
 
 
+@dataclass
+class BackgroundPass:
+    """A try without the desktop lease. The tool must leave mouse, keyboard and focus alone."""
+
+    # Set by the tool when it did nothing, because only the foreground can do it.
+    needs_foreground: bool = False
+
+
+# Shared with worker threads like the step counter above.
+current_background_pass: contextvars.ContextVar[BackgroundPass | None] = contextvars.ContextVar(
+    "winaloft_mcp_background_pass", default=None
+)
+
+
 def get_step_count() -> int:
     counter = current_steps.get()
     return 0 if counter is None else counter.value

@@ -1431,7 +1431,10 @@ class Desktop:
         Raises:
             PressError: It can't be done this way, or the app reported a failure.
         """
-        finder = quiet.OpenFinder if double else quiet.ClickFinder
+        finder = partial(
+            quiet.OpenFinder if double else quiet.ClickFinder,
+            keep_focus=quiet.in_background_pass(),
+        )
         found, outcome, moved = self._run_background(
             None, loc, None, None, must_ask=not double, open_window=finder
         )
@@ -1452,7 +1455,11 @@ class Desktop:
             None,
             None,
             open_window=partial(
-                quiet.WriteFinder, text=text, clear=clear, press_enter=press_enter
+                quiet.WriteFinder,
+                text=text,
+                clear=clear,
+                press_enter=press_enter,
+                keep_focus=quiet.in_background_pass(),
             ),
             answer_seconds=background_type.typing_seconds(text) + 20,
         )

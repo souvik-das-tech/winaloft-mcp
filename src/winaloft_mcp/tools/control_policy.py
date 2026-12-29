@@ -6,6 +6,8 @@ omissions; unclassified extensions conservatively retain the desktop gate.
 
 # Categories describe desktop interference, not whether an operation is destructive.
 DIRECT = frozenset({"Click", "Type", "Scroll", "Move", "Shortcut", "MultiSelect", "MultiEdit"})
+# These do without mouse and focus where the app allows it, see desktop/quiet.py.
+BACKGROUND_FIRST = frozenset({"Click", "Type", "Scroll"})
 # The background tools leave mouse and focus alone, but the app may open a window.
 POSSIBLE = frozenset({"PowerShell", "Notification", "BackgroundClick", "BackgroundType"})
 OTHER = frozenset(
@@ -32,6 +34,14 @@ MODES = {
     "Clipboard": {"get": "other", "set": "possible"},
 }
 CLASSIFIED_TOOLS = DIRECT | POSSIBLE | OTHER | MODES.keys() | {"ControlStatus", "Workflow"}
+
+
+def tries_background_first(policy: str, name: str) -> bool:
+    """Whether a tool that requires control gets a try without it first.
+
+    Only where the background tools need no control either.
+    """
+    return name in BACKGROUND_FIRST and not requires_control(policy, "BackgroundClick")
 
 
 def requires_control(policy: str, name: str, arguments: dict | None = None) -> bool:

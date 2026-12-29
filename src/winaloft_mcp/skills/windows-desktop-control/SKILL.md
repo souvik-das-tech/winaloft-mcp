@@ -25,15 +25,37 @@ Prefer a shell, file or API tool when one can do the job; reach for the GUI when
 | `Snapshot(region=[l,t,r,b], display=[i])` | You know where to look and want to spend fewer tokens. |
 | `DisplayInventory` | Multi-monitor layout, DPI or scaling is in question. |
 
+## Background or foreground
+
+Work in the background by default, so that the user keeps the mouse and keyboard. Decide by the task; this is a preference, not a rule.
+
+| The task | Start with |
+|---|---|
+| Press a button, link, checkbox, tab, menu or list item | `BackgroundClick` |
+| Fill in a text box | `BackgroundType` |
+| Scroll, or open an item with a double click | `Scroll`, `Click(clicks=2)`: they try the background themselves |
+| Right click, hover, drag, key combination, selecting several items | `Click`, `Move`, `Shortcut`, `MultiSelect` |
+| Games, canvases, drawing, a place inside a text | `Click`, `Type`, `Move` |
+| The user wants to watch, or asks for the real mouse | the foreground tools; `Move` is always visible |
+
+When a background call fails, read why:
+
+- **It says nothing was done, or that the control can't be used this way:** use `Click` or `Type` for this step, then go back to the background for the next one.
+- **It may have acted:** look at the screen first. A second try could do it twice.
+- **The control is disabled, or a dialog is in the way:** the mouse won't help either. Deal with the cause.
+- **The user said no, or took control back:** stop. Do not switch to another tool to get around it.
+
+Don't bring a window to the front with `App` only to press or type in it; covered windows work too. Do it for a minimized window, or before a `Shortcut`.
+
 ## Acting
 
-- `Click(label=...)`, `Type(text, label=...)`, `Scroll(label=...)` are preferred over coordinates.
-- `BackgroundClick(label=...)` or `BackgroundClick(name=..., window_name=...)` presses a control while the user keeps the mouse and keyboard. Prefer it when the user is working. Fall back to `Click` when it says the control can't be pressed.
+- Pass `label=...` rather than coordinates whenever you have one.
+- `BackgroundClick(label=...)` or `BackgroundClick(name=..., window_name=...)` presses a control while the user keeps the mouse and keyboard.
 - `BackgroundType(text=..., name=..., window_name=...)` does the same for text boxes and reads the box back. Pass `brief_focus=True` only when it says the user is in another window of the same browser.
 - `ShowNumbers` when the user should choose: they answer with a number, which is the `label`.
 - With coordinates, convert from the returned image: multiply by the scale factor and add the capture origin printed in the response.
 - `Type(clear=True)` replaces a field's contents. It fails rather than pressing Enter when the field does not read back the text, so a silent no-op is visible.
-- `MultiEdit` fills several fields in one call; `MultiSelect` selects several items.
+- `MultiEdit` fills several fields in one call, with the real mouse and keyboard; several `BackgroundType` calls leave them alone; `MultiSelect` selects several items.
 - `Shortcut` for key combinations (`ctrl+s`, `alt+tab`, `win+r`).
 
 ## Workflows
