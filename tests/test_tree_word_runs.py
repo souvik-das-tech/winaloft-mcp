@@ -1,7 +1,7 @@
 """Issue #495: merging of per-glyph Word leaves into line runs.
 
 Chromium and Electron windows merge by default (issue #623). Other apps do
-not, and an explicit WINDOWS_MCP_MERGE_WORD_NODES value overrides either way.
+not, and an explicit WINALOFT_MCP_MERGE_WORD_NODES value overrides either way.
 """
 
 from dataclasses import dataclass
@@ -10,17 +10,17 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from windows_mcp.desktop.views import Size
-from windows_mcp.tree.service import Tree
-from windows_mcp.tree.views import BoundingBox
-from windows_mcp.tree.word_runs import (
+from winaloft_mcp.desktop.views import Size
+from winaloft_mcp.tree.service import Tree
+from winaloft_mcp.tree.views import BoundingBox
+from winaloft_mcp.tree.word_runs import (
     ControlName,
     is_chromium_window,
     is_chromium_window_class,
     merge_word_nodes_enabled,
     merge_word_runs,
 )
-from windows_mcp.uia import EditControl, PropertyId, Rect
+from winaloft_mcp.uia import EditControl, PropertyId, Rect
 
 
 @dataclass
@@ -85,7 +85,7 @@ def test_text_in_the_name_of_its_control(text, name, expected):
     [("1", True), ("true", True), (" ON ", True), ("0", False), ("", False), ("no", False)],
 )
 def test_env_flag(value, expected):
-    assert merge_word_nodes_enabled({"WINDOWS_MCP_MERGE_WORD_NODES": value}) is expected
+    assert merge_word_nodes_enabled({"WINALOFT_MCP_MERGE_WORD_NODES": value}) is expected
 
 
 def test_env_flag_unset():
@@ -113,7 +113,7 @@ def test_env_flag_unset():
     ],
 )
 def test_default_follows_chromium_unless_overridden(value, is_chromium, expected):
-    env = {} if value is None else {"WINDOWS_MCP_MERGE_WORD_NODES": value}
+    env = {} if value is None else {"WINALOFT_MCP_MERGE_WORD_NODES": value}
     assert merge_word_nodes_enabled(env, is_chromium=is_chromium) is expected
 
 
@@ -197,12 +197,12 @@ def test_traversal_merges_chromium_words_and_leaves_other_apps(tree, monkeypatch
     is_browser stays independent of the merge decision: Firefox is a browser and
     must keep one node per word, while VS Code is not a browser and must merge.
     """
-    monkeypatch.delenv("WINDOWS_MCP_MERGE_WORD_NODES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_MERGE_WORD_NODES", raising=False)
     monkeypatch.setattr(
-        "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+        "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
         lambda node, cache_request: [],
     )
-    monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {42: "Text"})
+    monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {42: "Text"})
 
     forwarded = []
     original = Tree._append_word_nodes
@@ -282,12 +282,12 @@ def test_traversal_merges_chromium_words_and_leaves_other_apps(tree, monkeypatch
 
 
 def test_explicit_off_keeps_chromium_words_separate(tree, monkeypatch):
-    monkeypatch.setenv("WINDOWS_MCP_MERGE_WORD_NODES", "off")
+    monkeypatch.setenv("WINALOFT_MCP_MERGE_WORD_NODES", "off")
     monkeypatch.setattr(
-        "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+        "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
         lambda node, cache_request: [],
     )
-    monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {42: "Text"})
+    monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {42: "Text"})
 
     nodes = []
     tree.tree_traversal(
@@ -327,28 +327,28 @@ def test_get_nodes_passes_chromium_from_the_top_level_class(tree, monkeypatch):
 
     monkeypatch.setattr(Tree, "tree_traversal", fake_traversal)
     monkeypatch.setattr(
-        "windows_mcp.tree.service.CacheRequestFactory.create_tree_traversal_cache",
+        "winaloft_mcp.tree.service.CacheRequestFactory.create_tree_traversal_cache",
         lambda: MagicMock(),
     )
 
     chromium = Window("Chrome_WidgetWin_1")
-    monkeypatch.setattr("windows_mcp.tree.service.ControlFromHandle", lambda handle: chromium)
+    monkeypatch.setattr("winaloft_mcp.tree.service.ControlFromHandle", lambda handle: chromium)
     tree.get_nodes(0x100)
     assert seen["is_chromium"] is True
     assert chromium.reads == 1
 
     firefox = Window("MozillaWindowClass")
-    monkeypatch.setattr("windows_mcp.tree.service.ControlFromHandle", lambda handle: firefox)
+    monkeypatch.setattr("winaloft_mcp.tree.service.ControlFromHandle", lambda handle: firefox)
     tree.get_nodes(0x200)
     assert seen["is_chromium"] is False
     assert firefox.reads == 1
 
     render_host = Window("Chrome_RenderWidgetHostHWND")
-    monkeypatch.setattr("windows_mcp.tree.service.ControlFromHandle", lambda handle: render_host)
+    monkeypatch.setattr("winaloft_mcp.tree.service.ControlFromHandle", lambda handle: render_host)
     tree.get_nodes(0x300)
     assert seen["is_chromium"] is True
 
     broken = Window(OSError("class name unavailable"))
-    monkeypatch.setattr("windows_mcp.tree.service.ControlFromHandle", lambda handle: broken)
+    monkeypatch.setattr("winaloft_mcp.tree.service.ControlFromHandle", lambda handle: broken)
     tree.get_nodes(0x400)
     assert seen["is_chromium"] is False

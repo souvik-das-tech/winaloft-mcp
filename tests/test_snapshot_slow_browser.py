@@ -8,12 +8,12 @@ import pytest
 import win32con
 import win32gui
 
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.desktop.views import Status, Window
-from windows_mcp.tree.views import BoundingBox, TreeState
-from windows_mcp.uia import DisplayInfo, Rect
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop.views import Status, Window
+from winaloft_mcp.tree.views import BoundingBox, TreeState
+from winaloft_mcp.uia import DisplayInfo, Rect
 
-SERVICE = "windows_mcp.desktop.service."
+SERVICE = "winaloft_mcp.desktop.service."
 EDITOR, BROWSER, OTHER = 1, 2, 3
 LEFT, RIGHT = (0, 0, 500, 800), (500, 0, 1000, 800)
 WS_EX_TOOLWINDOW = 0x80
@@ -148,7 +148,7 @@ def test_browser_that_is_left_out_on_purpose_is_not_listed(screen, monkeypatch):
     with monkeypatch.context() as patch:
         patch.setattr(SERVICE + "is_host_window", lambda handle: handle == BROWSER)
         assert screen.snapshot()[1].windows == []
-    monkeypatch.setenv("WINDOWS_MCP_EXCLUDE_PROCESSES", "Chrome.exe")
+    monkeypatch.setenv("WINALOFT_MCP_EXCLUDE_PROCESSES", "Chrome.exe")
     assert screen.snapshot()[1].windows == []
 
 

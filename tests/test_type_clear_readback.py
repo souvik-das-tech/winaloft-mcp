@@ -13,10 +13,10 @@ from collections.abc import Callable
 
 import pytest
 
-from windows_mcp.desktop import service
-from windows_mcp.desktop.control import ControlBlocked
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.tools.input import register
+from winaloft_mcp.desktop import service
+from winaloft_mcp.desktop.control import ControlBlocked
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.tools.input import register
 
 SINGLE_MONITOR = (0, 0, 1920, 1080)
 ES_MULTILINE = 0x0004

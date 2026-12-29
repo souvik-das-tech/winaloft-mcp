@@ -3,17 +3,17 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
-from windows_mcp.desktop.views import Size
-from windows_mcp.tree.budget import TreeElementBudget
-from windows_mcp.tree.config import THREAD_MAX_RETRIES
-from windows_mcp.tree.service import (
+from winaloft_mcp.desktop.views import Size
+from winaloft_mcp.tree.budget import TreeElementBudget
+from winaloft_mcp.tree.config import THREAD_MAX_RETRIES
+from winaloft_mcp.tree.service import (
     Tree,
     _excluded_process_names,
     _is_comtypes_variant_ord_typeerror,
     _window_process_name,
 )
-from windows_mcp.tree.views import BoundingBox, SemanticNode, TreeState
-from windows_mcp.uia import ButtonControl, ComboBoxControl, EditControl, PropertyId, Rect
+from winaloft_mcp.tree.views import BoundingBox, SemanticNode, TreeState
+from winaloft_mcp.uia import ButtonControl, ComboBoxControl, EditControl, PropertyId, Rect
 
 
 @pytest.fixture
@@ -157,10 +157,10 @@ class TestScreenChangeAfterStart:
         control = _make_button_child("OK", 0)
         control.CachedBoundingRectangle = button
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             lambda node, cache_request: [],
         )
-        monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
+        monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
 
         def walk(self, windows_handles, active_window_flag, use_dom=False):
             nodes = []
@@ -197,7 +197,7 @@ class TestComtypesVariantOrdTypeError:
 
     def test_rejects_same_message_from_non_comtypes_traceback(self):
         error = _type_error_from(
-            "C:/QA_Automation/Windows-MCP-PR/tests/helpers/fake_source.py",
+            "C:/QA_Automation/WinAloft-MCP-PR/tests/helpers/fake_source.py",
         )
 
         assert _is_comtypes_variant_ord_typeerror(error) is False
@@ -227,14 +227,14 @@ class TestTreeTraversal:
         )
 
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             lambda node, cache_request: [],
         )
         monkeypatch.setattr(
-            "windows_mcp.tree.service.random_point_within_bounding_box",
+            "winaloft_mcp.tree.service.random_point_within_bounding_box",
             lambda box, scale_factor: (60, 35),
         )
-        monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
+        monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
 
         interactive_nodes = []
         tree_instance.tree_traversal(
@@ -270,7 +270,7 @@ class TestTreeTraversal:
             HorizontallyScrollable=False,
         )
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             lambda node, cache_request: [],
         )
         scrollable_nodes = []
@@ -352,10 +352,10 @@ class TestTreeTraversal:
         root.add_child(window)
 
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             lambda node, cache_request: [],
         )
-        monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {42: "Text"})
+        monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {42: "Text"})
 
         tree_instance.tree_traversal(
             edit,
@@ -423,10 +423,10 @@ class TestTreeTraversal:
         root.add_child(window)
 
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             lambda node, cache_request: [],
         )
-        monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {role: role_name})
+        monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {role: role_name})
 
         tree_instance.tree_traversal(
             item,
@@ -464,10 +464,10 @@ class TestTreeTraversal:
             PropertyId.LegacyIAccessibleRoleProperty: 43
         }.get
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             lambda node, cache_request: [],
         )
-        monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
+        monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
 
         interactive_nodes = []
         tree_instance.tree_traversal(
@@ -500,10 +500,10 @@ class TestTreeTraversal:
         combo.GetCachedPropertyValue.side_effect = cached_values.get
 
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             lambda node, cache_request: [],
         )
-        monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {46: "ComboBox"})
+        monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {46: "ComboBox"})
 
         interactive_nodes = []
         tree_instance.tree_traversal(
@@ -557,10 +557,10 @@ class TestTreeTraversal:
         form = _make_pane_parent()
         children = {id(form): [name_field, comment_field]}
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             lambda node, cache_request: children.get(id(node), []),
         )
-        monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {42: "Text"})
+        monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {42: "Text"})
 
         root = SemanticNode(control_type="Desktop", element_type="desktop", name="Desktop")
         window = SemanticNode(
@@ -633,17 +633,17 @@ class TestTreeTraversal:
         )
         children = {id(pane): [save, edit]}
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             lambda node, cache_request: children.get(id(node), []),
         )
         monkeypatch.setattr(
-            "windows_mcp.tree.service.random_point_within_bounding_box",
+            "winaloft_mcp.tree.service.random_point_within_bounding_box",
             lambda box, scale_factor: (250, 250),
         )
         monkeypatch.setattr(
-            "windows_mcp.tree.service.AccessibleRoleNames", {42: "Text", 43: "PushButton"}
+            "winaloft_mcp.tree.service.AccessibleRoleNames", {42: "Text", 43: "PushButton"}
         )
-        monkeypatch.delenv("WINDOWS_MCP_MERGE_WORD_NODES", raising=False)
+        monkeypatch.delenv("WINALOFT_MCP_MERGE_WORD_NODES", raising=False)
 
         root = SemanticNode(control_type="Desktop", element_type="desktop", name="Desktop")
         window = SemanticNode(
@@ -751,7 +751,7 @@ class TestPerCallElementBudget:
         assert state.element_limit == 3
 
     def test_get_state_uses_the_environment_without_a_request(self, tree_instance, monkeypatch):
-        monkeypatch.setenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", "7")
+        monkeypatch.setenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", "7")
 
         assert tree_instance.get_state(None, []).element_limit == 7
 
@@ -775,10 +775,10 @@ class TestElementBudgetStopsTraversal:
             return children if node is parent else []
 
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             fake_get_children,
         )
-        monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
+        monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
 
         tree_instance.element_budget = TreeElementBudget(limit=3)
 
@@ -806,10 +806,10 @@ class TestElementBudgetStopsTraversal:
             return children if node is parent else []
 
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             fake_get_children,
         )
-        monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
+        monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
 
         tree_instance.element_budget = TreeElementBudget(limit=10)
 
@@ -839,7 +839,7 @@ class TestElementBudgetStopsTraversal:
             return children if node is parent else []
 
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             fake_get_children,
         )
 
@@ -873,7 +873,7 @@ class TestElementBudgetStopsTraversal:
 
         calls = []
         monkeypatch.setattr(
-            "windows_mcp.tree.service.ControlFromHandle",
+            "winaloft_mcp.tree.service.ControlFromHandle",
             lambda handle: MagicMock(ClassName="SomeWindow", Name="Some Window"),
         )
 
@@ -928,10 +928,10 @@ class TestCyclicRuntimeIdGuard:
             return []
 
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             fake_get_children,
         )
-        monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
+        monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
 
         interactive_nodes = []
         tree_instance.tree_traversal(
@@ -965,10 +965,10 @@ class TestCyclicRuntimeIdGuard:
             return []
 
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             fake_get_children,
         )
-        monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
+        monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
 
         interactive_nodes = []
         tree_instance.tree_traversal(
@@ -993,10 +993,10 @@ class TestCyclicRuntimeIdGuard:
             return children if node is parent else []
 
         monkeypatch.setattr(
-            "windows_mcp.tree.service.CachedControlHelper.get_cached_children",
+            "winaloft_mcp.tree.service.CachedControlHelper.get_cached_children",
             fake_get_children,
         )
-        monkeypatch.setattr("windows_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
+        monkeypatch.setattr("winaloft_mcp.tree.service.AccessibleRoleNames", {43: "PushButton"})
 
         interactive_nodes = []
         tree_instance.tree_traversal(
@@ -1016,14 +1016,14 @@ class TestCyclicRuntimeIdGuard:
 def _traversal_recorder(
     tree_instance, monkeypatch, process_names, excluded, forbidden_uia=frozenset()
 ):
-    """Wire the stubs shared by the `WINDOWS_MCP_EXCLUDE_PROCESSES` tests.
+    """Wire the stubs shared by the `WINALOFT_MCP_EXCLUDE_PROCESSES` tests.
 
     Args:
         tree_instance: The `Tree` fixture under test.
         monkeypatch: The pytest `monkeypatch` fixture.
         process_names: Mapping of HWND to the process name a lookup should report;
             a missing key resolves to None, mirroring an unresolvable owner.
-        excluded: Value for `WINDOWS_MCP_EXCLUDE_PROCESSES`, or None to leave it unset.
+        excluded: Value for `WINALOFT_MCP_EXCLUDE_PROCESSES`, or None to leave it unset.
         forbidden_uia: Handles whose accessibility provider must never be entered.
             Any invocation of `ControlFromHandle` for them is recorded and then
             raises.
@@ -1037,9 +1037,9 @@ def _traversal_recorder(
     tree_instance.desktop.is_window_browser.return_value = False
 
     if excluded is None:
-        monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+        monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
     else:
-        monkeypatch.setenv("WINDOWS_MCP_EXCLUDE_PROCESSES", excluded)
+        monkeypatch.setenv("WINALOFT_MCP_EXCLUDE_PROCESSES", excluded)
 
     lookups = []
 
@@ -1047,7 +1047,7 @@ def _traversal_recorder(
         lookups.append(handle)
         return process_names.get(handle)
 
-    monkeypatch.setattr("windows_mcp.tree.service._window_process_name", fake_window_process_name)
+    monkeypatch.setattr("winaloft_mcp.tree.service._window_process_name", fake_window_process_name)
 
     uia_attempts = []
 
@@ -1060,7 +1060,7 @@ def _traversal_recorder(
             raise AssertionError(f"UIA touched excluded process (handle {handle})")
         return MagicMock(ClassName="SomeWindow", Name="Some Window")
 
-    monkeypatch.setattr("windows_mcp.tree.service.ControlFromHandle", fake_control_from_handle)
+    monkeypatch.setattr("winaloft_mcp.tree.service.ControlFromHandle", fake_control_from_handle)
 
     traversed = []
 
@@ -1074,24 +1074,24 @@ def _traversal_recorder(
 
 
 class TestExcludedProcessNames:
-    """Parsing and normalization of `WINDOWS_MCP_EXCLUDE_PROCESSES`."""
+    """Parsing and normalization of `WINALOFT_MCP_EXCLUDE_PROCESSES`."""
 
     def test_unset_yields_no_exclusions(self):
         assert _excluded_process_names({}) == set()
 
     def test_blank_entries_are_ignored(self):
-        assert _excluded_process_names({"WINDOWS_MCP_EXCLUDE_PROCESSES": "  ,  ,"}) == set()
+        assert _excluded_process_names({"WINALOFT_MCP_EXCLUDE_PROCESSES": "  ,  ,"}) == set()
 
     def test_strips_whitespace_and_casefolds(self):
         parsed = _excluded_process_names(
-            {"WINDOWS_MCP_EXCLUDE_PROCESSES": " Code.exe , CURSOR.EXE ,, "}
+            {"WINALOFT_MCP_EXCLUDE_PROCESSES": " Code.exe , CURSOR.EXE ,, "}
         )
 
         assert parsed == {"code.exe", "cursor.exe"}
 
     def test_duplicate_names_are_harmless(self):
         parsed = _excluded_process_names(
-            {"WINDOWS_MCP_EXCLUDE_PROCESSES": "Code.exe,code.exe,CODE.EXE"}
+            {"WINALOFT_MCP_EXCLUDE_PROCESSES": "Code.exe,code.exe,CODE.EXE"}
         )
 
         assert parsed == {"code.exe"}
@@ -1102,18 +1102,18 @@ class TestWindowProcessName:
 
     def test_returns_the_owning_process_name(self, monkeypatch):
         monkeypatch.setattr(
-            "windows_mcp.tree.service.win32process.GetWindowThreadProcessId",
+            "winaloft_mcp.tree.service.win32process.GetWindowThreadProcessId",
             lambda handle: (1234, 4242),
         )
         process = MagicMock()
         process.name.return_value = "Code.exe"
-        monkeypatch.setattr("windows_mcp.tree.service.Process", lambda pid: process)
+        monkeypatch.setattr("winaloft_mcp.tree.service.Process", lambda pid: process)
 
         assert _window_process_name(100) == "Code.exe"
 
     def test_returns_none_without_a_pid(self, monkeypatch):
         monkeypatch.setattr(
-            "windows_mcp.tree.service.win32process.GetWindowThreadProcessId",
+            "winaloft_mcp.tree.service.win32process.GetWindowThreadProcessId",
             lambda handle: (1234, 0),
         )
 
@@ -1124,14 +1124,14 @@ class TestWindowProcessName:
             raise OSError("process is gone")
 
         monkeypatch.setattr(
-            "windows_mcp.tree.service.win32process.GetWindowThreadProcessId", explode
+            "winaloft_mcp.tree.service.win32process.GetWindowThreadProcessId", explode
         )
 
         assert _window_process_name(100) is None
 
 
 class TestProcessExclusion:
-    """`WINDOWS_MCP_EXCLUDE_PROCESSES` keeps UIA out of the listed processes (#383)."""
+    """`WINALOFT_MCP_EXCLUDE_PROCESSES` keeps UIA out of the listed processes (#383)."""
 
     def test_unset_env_traverses_every_window_unchanged(self, tree_instance, monkeypatch):
         recorded = _traversal_recorder(
@@ -1246,9 +1246,9 @@ class TestProcessExclusion:
             excluded="Code.exe",
         )
         # Retries sleep between attempts; irrelevant here and slow in a test.
-        monkeypatch.setattr("windows_mcp.tree.service.sleep", lambda seconds: None)
+        monkeypatch.setattr("winaloft_mcp.tree.service.sleep", lambda seconds: None)
         # 200 stands for a window that still exists, so its failures are retried.
-        monkeypatch.setattr("windows_mcp.tree.service.win32gui.IsWindow", lambda handle: True)
+        monkeypatch.setattr("winaloft_mcp.tree.service.win32gui.IsWindow", lambda handle: True)
 
         def failing_get_nodes(self, handle, is_browser=False, wait_time=0, use_dom=False):
             attempts.append(handle)

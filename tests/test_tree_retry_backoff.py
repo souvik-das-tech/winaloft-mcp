@@ -16,11 +16,11 @@ import pytest
 import win32gui
 from _ctypes import COMError
 
-from windows_mcp.tree import service as tree_service
-from windows_mcp.tree.budget import TreeElementBudget
-from windows_mcp.tree.config import THREAD_MAX_RETRIES
-from windows_mcp.tree.views import BoundingBox, Center, TreeElementNode
-from windows_mcp.uia import UIAError
+from winaloft_mcp.tree import service as tree_service
+from winaloft_mcp.tree.budget import TreeElementBudget
+from winaloft_mcp.tree.config import THREAD_MAX_RETRIES
+from winaloft_mcp.tree.views import BoundingBox, Center, TreeElementNode
+from winaloft_mcp.uia import UIAError
 
 BUSY_APP = 0x2A0B7C
 SCREEN = BoundingBox(left=0, top=0, right=1920, bottom=1080, width=1920, height=1080)

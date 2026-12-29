@@ -1,8 +1,8 @@
 """Unit tests for the Registry list character cap, without a Windows registry."""
 
-from windows_mcp import registry
-from windows_mcp.registry import service
-from windows_mcp.registry.views import DEFAULT_LIST_MAX_OUTPUT
+from winaloft_mcp import registry
+from winaloft_mcp.registry import service
+from winaloft_mcp.registry.views import DEFAULT_LIST_MAX_OUTPUT
 
 
 def test_cap_list_output_passes_through_under_the_limit():

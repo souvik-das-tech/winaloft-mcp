@@ -10,11 +10,11 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-import windows_mcp.uia as uia
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.tree.views import TreeState
+import winaloft_mcp.uia as uia
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.tree.views import TreeState
 
-SERVICE = "windows_mcp.desktop.service"
+SERVICE = "winaloft_mcp.desktop.service"
 
 # Top-level windows in the order EnumWindows reports them: front to back.
 Z_ORDER = [

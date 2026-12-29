@@ -12,10 +12,10 @@ from unittest.mock import MagicMock
 import pytest
 import win32gui
 
-from windows_mcp.tree import service as tree_service
-from windows_mcp.tree.budget import TreeElementBudget
-from windows_mcp.tree.views import BoundingBox
-from windows_mcp.uia import PropertyId, Rect
+from winaloft_mcp.tree import service as tree_service
+from winaloft_mcp.tree.budget import TreeElementBudget
+from winaloft_mcp.tree.views import BoundingBox
+from winaloft_mcp.uia import PropertyId, Rect
 
 NON_BROWSER = 0x10100
 BROWSER = 0x20200
@@ -207,8 +207,8 @@ def test_get_nodes_traverses_non_browser_window_when_use_dom_false() -> None:
 def test_get_state_use_dom_skips_non_browser_traversal_and_preserves_budget(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
-    monkeypatch.setenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", "5")
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.setenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", "5")
 
     tree = _make_tree(browser_handles={BROWSER})
     non_browser_window = _make_non_browser_window(["One", "Two", "Three", "Four", "Five", "Six"])

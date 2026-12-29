@@ -17,11 +17,11 @@ import asyncio
 import subprocess
 from collections.abc import Callable
 
-from windows_mcp.powershell import COMMAND_TIMED_OUT
-from windows_mcp.powershell import service as powershell_service
-from windows_mcp.powershell.service import PowerShellExecutor
-from windows_mcp.tools import shell as shell_module
-from windows_mcp.tools.shell import cap_output
+from winaloft_mcp.powershell import COMMAND_TIMED_OUT
+from winaloft_mcp.powershell import service as powershell_service
+from winaloft_mcp.powershell.service import PowerShellExecutor
+from winaloft_mcp.tools import shell as shell_module
+from winaloft_mcp.tools.shell import cap_output
 
 
 # ---------------------------------------------------------------------------

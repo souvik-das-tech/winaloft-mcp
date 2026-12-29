@@ -6,11 +6,11 @@ from unittest.mock import MagicMock, patch
 import pytest
 from fastmcp.exceptions import ToolError
 
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.desktop.views import DesktopState
-from windows_mcp.tools import snapshot as snapshot_module
-from windows_mcp.tools._snapshot_helpers import capture_desktop_state
-from windows_mcp.tree.views import TreeState
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop.views import DesktopState
+from winaloft_mcp.tools import snapshot as snapshot_module
+from winaloft_mcp.tools._snapshot_helpers import capture_desktop_state
+from winaloft_mcp.tree.views import TreeState
 
 
 @pytest.fixture(autouse=True)
@@ -146,9 +146,9 @@ class TestDesktopForwardsTheBudgetToTheTree:
         desktop.tree = MagicMock()
         desktop.tree.get_state.return_value = TreeState()
         monkeypatch.setattr(
-            "windows_mcp.desktop.service.get_current_desktop", lambda: {"name": "Desktop 1"}
+            "winaloft_mcp.desktop.service.get_current_desktop", lambda: {"name": "Desktop 1"}
         )
-        monkeypatch.setattr("windows_mcp.desktop.service.get_all_desktops", lambda: [])
+        monkeypatch.setattr("winaloft_mcp.desktop.service.get_all_desktops", lambda: [])
 
         desktop.get_state(use_vision=False, use_ui_tree=True, max_tree_elements=9)
 

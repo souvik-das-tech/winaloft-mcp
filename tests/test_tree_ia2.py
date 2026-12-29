@@ -9,8 +9,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from windows_mcp.tree import ia2
-from windows_mcp.tree.views import BoundingBox, TextElementNode, TreeElementNode
+from winaloft_mcp.tree import ia2
+from winaloft_mcp.tree.views import BoundingBox, TextElementNode, TreeElementNode
 
 
 class TestRoleName:

@@ -5,9 +5,9 @@ from collections.abc import Callable
 
 import pytest
 
-from windows_mcp.desktop.views import DesktopState, Status, Window
-from windows_mcp.tools.input import register
-from windows_mcp.tree.views import (
+from winaloft_mcp.desktop.views import DesktopState, Status, Window
+from winaloft_mcp.tools.input import register
+from winaloft_mcp.tree.views import (
     BoundingBox,
     Center,
     ScrollElementNode,
@@ -681,7 +681,7 @@ def test_wait_for_window_conditions_match_an_edge_title_with_a_zero_width_space(
 def test_wait_for_window_conditions_say_that_host_windows_are_not_checked(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_EXCLUDE_HOST_PROCESS", "true")
+    monkeypatch.setenv("WINALOFT_MCP_EXCLUDE_HOST_PROCESS", "true")
     tools = _register_tools(FakeWindowTitles([["Accounts"]]))
 
     result = asyncio.run(
@@ -707,8 +707,8 @@ def test_visible_window_titles_keep_every_window_that_may_be_on_screen(
 ) -> None:
     # A window missed here reads as closed, so a window that may be on screen, or
     # is open on another virtual desktop, has to stay in the list.
-    from windows_mcp.desktop import service
-    from windows_mcp.desktop.service import Desktop
+    from winaloft_mcp.desktop import service
+    from winaloft_mcp.desktop.service import Desktop
 
     long_title = "Paiement modifié " + "x" * 600
     own_pid = service.os.getpid()

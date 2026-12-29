@@ -6,9 +6,9 @@ from types import SimpleNamespace
 import pytest
 
 if sys.platform == "win32":
-    from windows_mcp.desktop import service
-    from windows_mcp.desktop.service import Desktop
-    from windows_mcp.powershell import PowerShellExecutor
+    from winaloft_mcp.desktop import service
+    from winaloft_mcp.desktop.service import Desktop
+    from winaloft_mcp.powershell import PowerShellExecutor
 else:
     pytestmark = pytest.mark.skip(reason="Desktop imports Windows-only pywin32 modules")
 
@@ -101,15 +101,15 @@ def test_a_launched_program_gets_the_home_folder_and_the_repaired_environment(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     _use_apps_folder(monkeypatch, _Folder({"Legacy App": r"C:\Legacy\legacy.exe"}))
-    names = ("PYTHONHOME", "WINDOWS_MCP_TEST_MISSING", "PATH")
+    names = ("PYTHONHOME", "WINALOFT_MCP_TEST_MISSING", "PATH")
     monkeypatch.setenv("PYTHONHOME", r"C:\server\python")
-    monkeypatch.delenv("WINDOWS_MCP_TEST_MISSING", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_TEST_MISSING", raising=False)
     monkeypatch.setattr(
         service,
         "_prepare_env",
         lambda: {
             **{name: value for name, value in os.environ.items() if name != "PYTHONHOME"},
-            "Windows_MCP_Test_Missing": "from the registry",
+            "WinAloft_MCP_Test_Missing": "from the registry",
         },
     )
 
@@ -142,7 +142,7 @@ def test_a_damaged_pywin32_cache_does_not_stop_the_server(tmp_path) -> None:
     (cache / "dicts.dat").write_bytes(b"")
 
     result = subprocess.run(
-        [sys.executable, "-c", "import windows_mcp.desktop.service"],
+        [sys.executable, "-c", "import winaloft_mcp.desktop.service"],
         env={**os.environ, "TEMP": str(tmp_path), "TMP": str(tmp_path)},
         capture_output=True,
         text=True,

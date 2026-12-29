@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from windows_mcp.filesystem import service
+from winaloft_mcp.filesystem import service
 
 
 @pytest.fixture

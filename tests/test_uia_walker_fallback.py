@@ -10,9 +10,9 @@ cover that: `Control.GetChildren` falls back to `FindAll`, and
 import pytest
 import win32con
 
-from windows_mcp.desktop import service
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.uia.controls import Control, _ViewWalkerState
+from winaloft_mcp.desktop import service
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.uia.controls import Control, _ViewWalkerState
 
 
 @pytest.fixture(autouse=True)

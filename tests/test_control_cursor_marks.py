@@ -4,8 +4,8 @@ import time
 
 import pytest
 
-from windows_mcp.desktop import control_overlay, control_overlay_art, flash_overlay, service
-from windows_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop import control_overlay, control_overlay_art, flash_overlay, service
+from winaloft_mcp.desktop.service import Desktop
 
 
 def _alpha(bgra: bytes, width: int, x: int, y: int) -> int:

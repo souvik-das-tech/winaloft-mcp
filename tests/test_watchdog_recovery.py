@@ -9,7 +9,7 @@ unit test).
 import comtypes
 import pytest
 
-from windows_mcp.watchdog.service import FAIL_THRESHOLD, WatchDog
+from winaloft_mcp.watchdog.service import FAIL_THRESHOLD, WatchDog
 
 
 def _com_error():

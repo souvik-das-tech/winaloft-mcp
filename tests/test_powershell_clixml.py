@@ -10,8 +10,8 @@ import sys
 
 import pytest
 
-from windows_mcp.powershell.service import PowerShellExecutor
-from windows_mcp.powershell.utils import decode_clixml
+from winaloft_mcp.powershell.service import PowerShellExecutor
+from winaloft_mcp.powershell.utils import decode_clixml
 
 # Captured from powershell.exe 5.1 running Write-Warning, Write-Error and a
 # native command that writes to stderr (its text precedes the document).
@@ -143,7 +143,7 @@ def test_decode_clixml_strips_single_marker_line(raw, expected):
 def test_warnings_and_an_error_are_returned_as_separate_lines(shell):
     output, status = PowerShellExecutor.execute_command(
         "Write-Warning 'disk is almost full'; Write-Warning 'backup skipped'; "
-        "Get-Item -LiteralPath 'C:\\windows-mcp-no-such-item'",
+        "Get-Item -LiteralPath 'C:\\winaloft-mcp-no-such-item'",
         timeout=60,
         shell=shell,
     )
@@ -156,12 +156,12 @@ def test_warnings_and_an_error_are_returned_as_separate_lines(shell):
 @pytest.mark.skipif(sys.platform != "win32", reason="runs Windows PowerShell")
 def test_failing_command_returns_text_with_error_id():
     output, status = PowerShellExecutor.execute_command(
-        "Get-Item -LiteralPath 'C:\\windows-mcp-no-such-item'", timeout=60, shell="powershell"
+        "Get-Item -LiteralPath 'C:\\winaloft-mcp-no-such-item'", timeout=60, shell="powershell"
     )
     assert status != 0
     assert "CLIXML" not in output
     assert "<Objs" not in output
-    assert "C:\\windows-mcp-no-such-item" in output
+    assert "C:\\winaloft-mcp-no-such-item" in output
     assert "PathNotFound" in output
 
 

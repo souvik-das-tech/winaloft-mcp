@@ -13,8 +13,8 @@ from collections.abc import Callable
 
 import pytest
 
-from windows_mcp.desktop import service
-from windows_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop import service
+from winaloft_mcp.desktop.service import Desktop
 
 OLD = "what the user copied"
 TEXT = "Hi Ann, the meeting moves to 3 pm."

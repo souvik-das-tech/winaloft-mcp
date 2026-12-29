@@ -19,11 +19,11 @@ import pytest
 from fastmcp.utilities.types import Image as ToolImage
 from PIL import Image
 
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.tools import input as input_tools
-from windows_mcp.tools import scrape as scrape_tools
-from windows_mcp.tools import snapshot as snapshot_tools
-from windows_mcp.tree.views import (
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.tools import input as input_tools
+from winaloft_mcp.tools import scrape as scrape_tools
+from winaloft_mcp.tools import snapshot as snapshot_tools
+from winaloft_mcp.tree.views import (
     BoundingBox,
     ScrollElementNode,
     SemanticNode,
@@ -31,9 +31,9 @@ from windows_mcp.tree.views import (
     TreeElementNode,
     TreeState,
 )
-from windows_mcp.uia import DisplayInfo, Rect
+from winaloft_mcp.uia import DisplayInfo, Rect
 
-SERVICE = "windows_mcp.desktop.service"
+SERVICE = "winaloft_mcp.desktop.service"
 SCREEN = BoundingBox(left=0, top=0, right=1920, bottom=1080, width=1920, height=1080)
 
 
@@ -151,7 +151,7 @@ def desktop(monkeypatch: pytest.MonkeyPatch) -> Desktop:
 @pytest.fixture
 def tools(desktop: Desktop, monkeypatch: pytest.MonkeyPatch) -> dict[str, Callable]:
     # register() rebinds these module globals, which other tests reach through
-    # windows_mcp.__main__, so put them back afterwards.
+    # winaloft_mcp.__main__, so put them back afterwards.
     monkeypatch.setattr(snapshot_tools, "state_tool", snapshot_tools.state_tool)
     monkeypatch.setattr(snapshot_tools, "screenshot_tool", snapshot_tools.screenshot_tool)
     mcp = FakeMCP()

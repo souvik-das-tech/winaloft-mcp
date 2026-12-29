@@ -10,7 +10,7 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 from starlette.testclient import TestClient
 
-from windows_mcp.infrastructure.security import IPAllowlistMiddleware, parse_ip_allowlist
+from winaloft_mcp.infrastructure.security import IPAllowlistMiddleware, parse_ip_allowlist
 
 
 def _make_app(allowlist: list[ipaddress._BaseNetwork]) -> Starlette:

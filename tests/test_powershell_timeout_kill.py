@@ -26,8 +26,8 @@ import win32api
 import win32con
 import win32process
 
-from windows_mcp.powershell import PowerShellExecutor
-from windows_mcp.powershell import utils
+from winaloft_mcp.powershell import PowerShellExecutor
+from winaloft_mcp.powershell import utils
 
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="Windows process trees")
 

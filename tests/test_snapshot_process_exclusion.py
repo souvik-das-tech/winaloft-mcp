@@ -5,13 +5,13 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-import windows_mcp.uia as uia
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.tree.service import Tree
-from windows_mcp.tree.views import BoundingBox, TreeState
+import winaloft_mcp.uia as uia
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.tree.service import Tree
+from winaloft_mcp.tree.views import BoundingBox, TreeState
 
-SERVICE = "windows_mcp.desktop.service"
-TREE_SERVICE = "windows_mcp.tree.service"
+SERVICE = "winaloft_mcp.desktop.service"
+TREE_SERVICE = "winaloft_mcp.tree.service"
 
 
 @pytest.mark.parametrize(
@@ -45,9 +45,9 @@ def test_snapshot_excludes_processes_before_metadata(
     monkeypatch, excluded, foreground, process_name, expected, use_ui_tree
 ):
     if excluded is None:
-        monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+        monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
     else:
-        monkeypatch.setenv("WINDOWS_MCP_EXCLUDE_PROCESSES", excluded)
+        monkeypatch.setenv("WINALOFT_MCP_EXCLUDE_PROCESSES", excluded)
 
     names = {100: process_name, 200: "notepad.exe"}
     forbidden = {

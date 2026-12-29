@@ -1,4 +1,4 @@
-"""The start script written by `windows-mcp install` must run from a non-ASCII profile folder.
+"""The start script written by `winaloft-mcp install` must run from a non-ASCII profile folder.
 
 The script is UTF-8, but cmd.exe decodes a batch file with the console code page. When the
 profile folder name had non-ASCII characters, the interpreter and log paths came out garbled:
@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-import windows_mcp.__main__ as cli
+import winaloft_mcp.__main__ as cli
 
 # "Jose" with an acute e and a Chinese name, built with chr() to keep this file ASCII.
 PROFILE_NAMES = ["Jos" + chr(0xE9), chr(0x5F20) + chr(0x4E09)]
@@ -24,7 +24,7 @@ def test_start_script_runs_from_non_ascii_profile_folder(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, profile: str
 ) -> None:
     home = tmp_path / profile
-    config_dir = home / ".windows-mcp"
+    config_dir = home / ".winaloft-mcp"
     start_script = config_dir / "start-server.cmd"
     # Stands in for the server: prints the arguments it was started with.
     fake_server = home / "fake_server.py"

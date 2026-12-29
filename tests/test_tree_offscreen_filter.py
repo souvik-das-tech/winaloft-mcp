@@ -11,10 +11,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from windows_mcp.tree import cache_utils, service as tree_service
-from windows_mcp.tree.budget import TreeElementBudget
-from windows_mcp.tree.views import BoundingBox
-from windows_mcp.uia import Control, ControlType, PropertyId
+from winaloft_mcp.tree import cache_utils, service as tree_service
+from winaloft_mcp.tree.budget import TreeElementBudget
+from winaloft_mcp.tree.views import BoundingBox
+from winaloft_mcp.uia import Control, ControlType, PropertyId
 
 SCREEN = BoundingBox(left=0, top=0, right=1000, bottom=800, width=1000, height=800)
 E_FAIL, ERROR_TIMEOUT, GONE = -2147467259, -2147023436, -2147220991

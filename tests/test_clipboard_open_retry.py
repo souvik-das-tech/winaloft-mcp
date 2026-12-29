@@ -47,17 +47,17 @@ def make_fake_clipboard(fail_times):
 @pytest.fixture
 def clipboard_module(monkeypatch):
     if sys.platform != "win32":
-        # windows_mcp.infrastructure starts the UIA worker on import; stub what the tool uses.
-        infra = types.ModuleType("windows_mcp.infrastructure")
+        # winaloft_mcp.infrastructure starts the UIA worker on import; stub what the tool uses.
+        infra = types.ModuleType("winaloft_mcp.infrastructure")
         infra.with_analytics = lambda *a, **k: lambda f: f
-        monkeypatch.setitem(sys.modules, "windows_mcp.infrastructure", infra)
-        # windows_mcp.tools/__init__ imports every Windows-only tool; load this module alone.
-        path = Path(__file__).parents[1] / "src" / "windows_mcp" / "tools" / "clipboard.py"
+        monkeypatch.setitem(sys.modules, "winaloft_mcp.infrastructure", infra)
+        # winaloft_mcp.tools/__init__ imports every Windows-only tool; load this module alone.
+        path = Path(__file__).parents[1] / "src" / "winaloft_mcp" / "tools" / "clipboard.py"
         spec = importlib.util.spec_from_file_location("_clipboard_under_test", path)
         clipboard = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(clipboard)
     else:
-        from windows_mcp.tools import clipboard
+        from winaloft_mcp.tools import clipboard
 
     monkeypatch.setattr(clipboard.time, "sleep", lambda s: None)
     return clipboard

@@ -4,12 +4,12 @@ from unittest.mock import patch
 
 import pytest
 
-from windows_mcp import registry
-from windows_mcp.powershell import PowerShellExecutor
-from windows_mcp.powershell.utils import ps_quote
+from winaloft_mcp import registry
+from winaloft_mcp.powershell import PowerShellExecutor
+from winaloft_mcp.powershell.utils import ps_quote
 
 
-EXECUTE_COMMAND_PATH = "windows_mcp.powershell.PowerShellExecutor.execute_command"
+EXECUTE_COMMAND_PATH = "winaloft_mcp.powershell.PowerShellExecutor.execute_command"
 
 
 class TestPsQuote:
@@ -260,7 +260,7 @@ class TestRegistryArrayValuesRoundTrip:
 
     @pytest.fixture
     def key(self):
-        path = f"HKCU:\\Software\\windows-mcp-test-{uuid.uuid4().hex}"
+        path = f"HKCU:\\Software\\winaloft-mcp-test-{uuid.uuid4().hex}"
         yield path
         registry.delete_entry(path=path)
 
@@ -291,7 +291,7 @@ class TestRegistryGetWildcardValueName:
 
     @pytest.fixture
     def key(self):
-        path = f"HKCU:\\Software\\windows-mcp-test-{uuid.uuid4().hex}"
+        path = f"HKCU:\\Software\\winaloft-mcp-test-{uuid.uuid4().hex}"
         for name, value in self.VALUES.items():
             result = registry.set_value(path=path, name=name, value=value)
             assert "set to" in result, result
@@ -313,7 +313,7 @@ class TestRegistryGetWildcardValueName:
 
 @pytest.mark.skipif(sys.platform != "win32", reason="writes the Windows registry")
 def test_delete_with_empty_value_name_keeps_the_key():
-    key = f"HKCU:\\Software\\windows-mcp-test-{uuid.uuid4().hex}"
+    key = f"HKCU:\\Software\\winaloft-mcp-test-{uuid.uuid4().hex}"
     assert "set to" in registry.set_value(path=key, name="V", value="kept")
     assert "set to" in registry.set_value(path=f"{key}\\Child", name="V", value="kept")
     try:
@@ -334,7 +334,7 @@ class TestRegistryDeleteDefaultAndWildcardValueName:
 
     @pytest.fixture
     def key(self):
-        path = f"HKCU:\\Software\\windows-mcp-test-{uuid.uuid4().hex}"
+        path = f"HKCU:\\Software\\winaloft-mcp-test-{uuid.uuid4().hex}"
         yield path
         registry.delete_entry(path=path)
 
@@ -411,7 +411,7 @@ class TestRegistryHivePaths:
     @pytest.mark.parametrize(
         "path, expected",
         [
-            ("HKCU\\Software\\WindowsMCPTest", "HKCU:\\Software\\WindowsMCPTest"),
+            ("HKCU\\Software\\WinAloftMCPTest", "HKCU:\\Software\\WinAloftMCPTest"),
             ("hklm\\SOFTWARE\\Microsoft", "HKLM:\\SOFTWARE\\Microsoft"),
             ("HKCU", "HKCU:\\"),
             ("HKEY_CURRENT_USER\\Software\\Test", "Registry::HKEY_CURRENT_USER\\Software\\Test"),

@@ -10,7 +10,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from windows_mcp.tools.input import register
+from winaloft_mcp.tools.input import register
 
 
 class FakeMCP:

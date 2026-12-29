@@ -14,9 +14,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from windows_mcp.tools import scrape as scrape_tool_module
-from windows_mcp.tree.service import Tree
-from windows_mcp.tree.views import BoundingBox, Center, ScrollElementNode, TextElementNode
+from winaloft_mcp.tools import scrape as scrape_tool_module
+from winaloft_mcp.tree.service import Tree
+from winaloft_mcp.tree.views import BoundingBox, Center, ScrollElementNode, TextElementNode
 
 
 class FakeMCP:

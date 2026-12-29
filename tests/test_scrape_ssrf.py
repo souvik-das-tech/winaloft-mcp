@@ -17,8 +17,8 @@ from urllib.parse import quote
 
 import pytest
 
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.infrastructure import safe_get, validate_url
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.infrastructure import safe_get, validate_url
 
 
 @contextmanager
@@ -76,7 +76,7 @@ def _patch_validator(monkeypatch, blocked: set[str]) -> list[str]:
                 f"Private, loopback, link-local, multicast, and reserved addresses are blocked: {url}"
             )
 
-    monkeypatch.setattr("windows_mcp.infrastructure.security.validate_url", fake_validate_url)
+    monkeypatch.setattr("winaloft_mcp.infrastructure.security.validate_url", fake_validate_url)
     return seen
 
 
@@ -228,7 +228,7 @@ def test_safe_get_ignores_dns_that_changes_after_validation(monkeypatch) -> None
 
         monkeypatch.setattr(socket, "getaddrinfo", rebinding_getaddrinfo)
         monkeypatch.setattr(
-            "windows_mcp.infrastructure.security._is_private_target", lambda ip: False
+            "winaloft_mcp.infrastructure.security._is_private_target", lambda ip: False
         )
 
         response = safe_get(f"http://rebind.example:{port}/page", timeout=5)

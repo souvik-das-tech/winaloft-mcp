@@ -5,9 +5,9 @@ import subprocess
 import pytest
 from fastmcp import Client, FastMCP
 
-from windows_mcp.desktop import control, control_consent, control_overlay, flash_overlay
-from windows_mcp.desktop.control import ControlBlocked
-from windows_mcp.tools.control_notifications import ControlNotifier, ControlToolGate
+from winaloft_mcp.desktop import control, control_consent, control_overlay, flash_overlay
+from winaloft_mcp.desktop.control import ControlBlocked
+from winaloft_mcp.tools.control_notifications import ControlNotifier, ControlToolGate
 
 
 def _ready_owner() -> control.ControlCoordinator:
@@ -202,7 +202,7 @@ def test_buttons_are_wide_enough_for_the_longest_translation(label, cells):
 
 
 def test_every_translated_dialog_label_fits_its_buttons():
-    from windows_mcp import language
+    from winaloft_mcp import language
 
     for tag in ("zh-CN", "zh-TW", "ja-JP", "ko-KR", "es-ES", "pt-BR", "de-DE", "fr-FR", "ru-RU"):
         text = control_consent._text(tag)
@@ -213,7 +213,7 @@ def test_every_translated_dialog_label_fits_its_buttons():
 
 
 def test_consent_text_follows_the_language_setting(monkeypatch):
-    from windows_mcp import language as text_language
+    from winaloft_mcp import language as text_language
 
     monkeypatch.setattr(text_language, "_gui_tag", "zh-CN")
     simplified = control_consent._text(text_language.gui_tag())

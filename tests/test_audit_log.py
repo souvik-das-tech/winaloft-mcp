@@ -7,7 +7,7 @@ import pytest
 from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError
 
-from windows_mcp.infrastructure.audit import (
+from winaloft_mcp.infrastructure.audit import (
     AUDIT_LOG_ENV,
     AuditLogMiddleware,
     audit_log_path,
@@ -188,10 +188,10 @@ def test_json_scalar_list_strings_are_hidden():
 def test_build_mcp_installs_middleware_only_when_enabled(monkeypatch, tmp_path, enabled):
     from unittest.mock import MagicMock
 
-    import windows_mcp.__main__ as wm
-    from windows_mcp import tools as tool_registry
-    from windows_mcp.desktop import control as control_module
-    from windows_mcp.tools.control_notifications import ControlToolGate
+    import winaloft_mcp.__main__ as wm
+    from winaloft_mcp import tools as tool_registry
+    from winaloft_mcp.desktop import control as control_module
+    from winaloft_mcp.tools.control_notifications import ControlToolGate
 
     if enabled:
         monkeypatch.setenv(AUDIT_LOG_ENV, str(tmp_path / "audit.jsonl"))

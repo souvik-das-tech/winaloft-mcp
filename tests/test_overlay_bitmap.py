@@ -5,7 +5,7 @@ import os
 import pytest
 from PIL import Image
 
-from windows_mcp.desktop.overlay_bitmap import premultiplied_bgra
+from winaloft_mcp.desktop.overlay_bitmap import premultiplied_bgra
 
 
 def _reference(rgba_image: Image.Image, intensity: float) -> bytes:

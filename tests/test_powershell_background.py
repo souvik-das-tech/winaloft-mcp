@@ -10,8 +10,8 @@ from collections.abc import Callable
 
 import pytest
 
-from windows_mcp.powershell import jobs
-from windows_mcp.tools import shell as shell_module
+from winaloft_mcp.powershell import jobs
+from winaloft_mcp.tools import shell as shell_module
 
 
 @pytest.fixture(autouse=True)
@@ -92,8 +92,8 @@ def test_start_job_runs_detached_and_status_reads_output(fake_popen):
     process = fake_popen[0]
     assert process.args[0] == "/bin/pwsh"
     assert process.args[1:4] == ["-NoProfile", "-NonInteractive", "-Command"]
-    assert "WINDOWS_MCP_COMMAND_$i" in process.args[4]
-    assert process.kwargs["env"]["WINDOWS_MCP_COMMAND_0"] == "Write-Output 'job-ok'"
+    assert "WINALOFT_MCP_COMMAND_$i" in process.args[4]
+    assert process.kwargs["env"]["WINALOFT_MCP_COMMAND_0"] == "Write-Output 'job-ok'"
     assert process.kwargs["stdin"] is subprocess.DEVNULL
     assert process.kwargs["cwd"]
     assert (jobs._job_dir(job_id) / "meta.json").is_file()

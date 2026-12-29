@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "winaloft-mcp": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/souvik-das-tech/winaloft-mcp",
+        "winaloft-mcp",
+        "serve"
+      ]
+    }
+  }
+}

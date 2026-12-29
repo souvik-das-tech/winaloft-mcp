@@ -5,7 +5,7 @@ import threading
 import time
 from types import SimpleNamespace
 
-from windows_mcp.desktop import control, control_overlay, control_win32, control_worker
+from winaloft_mcp.desktop import control, control_overlay, control_win32, control_worker
 
 _kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
 _kernel32.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_uint32]

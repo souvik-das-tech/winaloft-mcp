@@ -19,15 +19,15 @@ import win32gui
 from _ctypes import COMError
 from fastmcp import Client, FastMCP
 
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.desktop.views import DesktopState, Size, Status, Window
-from windows_mcp.tools import snapshot
-from windows_mcp.tools._snapshot_helpers import build_snapshot_response, capture_desktop_state
-from windows_mcp.tools.input import register as register_input_tools
-from windows_mcp.tree import service as tree_service
-from windows_mcp.tree.service import Tree
-from windows_mcp.tree.views import BoundingBox, SemanticNode, TreeElementNode, TreeState
-from windows_mcp.uia import UIAError, UIATimeoutError
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop.views import DesktopState, Size, Status, Window
+from winaloft_mcp.tools import snapshot
+from winaloft_mcp.tools._snapshot_helpers import build_snapshot_response, capture_desktop_state
+from winaloft_mcp.tools.input import register as register_input_tools
+from winaloft_mcp.tree import service as tree_service
+from winaloft_mcp.tree.service import Tree
+from winaloft_mcp.tree.views import BoundingBox, SemanticNode, TreeElementNode, TreeState
+from winaloft_mcp.uia import UIAError, UIATimeoutError
 
 FROZEN_HANDLE = 257
 NOTEPAD_HANDLE = 514
@@ -109,7 +109,7 @@ def _make_desktop(
 
 
 def test_snapshot_reports_timed_out_active_window_while_keeping_rest_of_tree(monkeypatch) -> None:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
     frozen = _window("Frozen Electron\nApp", FROZEN_HANDLE, _box(0, 0, 960, 1080), depth=0)
     notepad = _window("Untitled - Notepad", NOTEPAD_HANDLE, _box(960, 0, 1920, 1080), depth=1)
     # Include a non-app dialog handle that succeeds with an element so we verify partial desktop output.
@@ -135,11 +135,11 @@ def test_snapshot_reports_timed_out_active_window_while_keeping_rest_of_tree(mon
         ),
         patch.object(Tree, "get_nodes", get_nodes),
         patch(
-            "windows_mcp.desktop.service.get_current_desktop",
+            "winaloft_mcp.desktop.service.get_current_desktop",
             return_value={"name": "Desktop 1"},
         ),
         patch(
-            "windows_mcp.desktop.service.get_all_desktops",
+            "winaloft_mcp.desktop.service.get_all_desktops",
             return_value=[{"name": "Desktop 1"}],
         ),
     ):
@@ -168,7 +168,7 @@ def test_snapshot_reports_timed_out_active_window_while_keeping_rest_of_tree(mon
 def test_unlisted_timed_out_handle_is_reported_by_handle_without_extra_uia_lookup(
     monkeypatch,
 ) -> None:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
     notepad = _window("Untitled - Notepad", NOTEPAD_HANDLE, _box(960, 0, 1920, 1080))
     # FROZEN_HANDLE timed out during get_windows() too, so it is only in controls_handles.
     desktop = _make_desktop(
@@ -193,11 +193,11 @@ def test_unlisted_timed_out_handle_is_reported_by_handle_without_extra_uia_looku
         patch.object(tree_service, "ControlFromHandle", side_effect=control_from_handle),
         patch.object(Tree, "get_nodes", get_nodes),
         patch(
-            "windows_mcp.desktop.service.get_current_desktop",
+            "winaloft_mcp.desktop.service.get_current_desktop",
             return_value={"name": "Desktop 1"},
         ),
         patch(
-            "windows_mcp.desktop.service.get_all_desktops",
+            "winaloft_mcp.desktop.service.get_all_desktops",
             return_value=[{"name": "Desktop 1"}],
         ),
     ):
@@ -221,7 +221,7 @@ def test_unlisted_timed_out_handle_is_reported_by_handle_without_extra_uia_looku
 
 
 def test_closed_window_is_not_reported_as_failed_capture(monkeypatch) -> None:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
     notepad = _window("Untitled - Notepad", NOTEPAD_HANDLE, _box(960, 0, 1920, 1080))
     desktop = _make_desktop(
         controls_handles=[DIALOG_HANDLE, NOTEPAD_HANDLE],
@@ -244,11 +244,11 @@ def test_closed_window_is_not_reported_as_failed_capture(monkeypatch) -> None:
         patch.object(win32gui, "IsWindow", side_effect=lambda h: h != DIALOG_HANDLE),
         patch.object(Tree, "get_nodes", lambda self, *a, **kw: ([button], [], [], win_sem)),
         patch(
-            "windows_mcp.desktop.service.get_current_desktop",
+            "winaloft_mcp.desktop.service.get_current_desktop",
             return_value={"name": "Desktop 1"},
         ),
         patch(
-            "windows_mcp.desktop.service.get_all_desktops",
+            "winaloft_mcp.desktop.service.get_all_desktops",
             return_value=[{"name": "Desktop 1"}],
         ),
     ):
@@ -307,7 +307,7 @@ def test_region_filter_and_empty_semantic_root_preserve_capture_notices() -> Non
 
 @pytest.mark.asyncio
 async def test_snapshot_mcp_tool_surfaces_failed_capture_notice(monkeypatch) -> None:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
     monkeypatch.setattr(snapshot, "state_tool", snapshot.state_tool)
     monkeypatch.setattr(snapshot, "screenshot_tool", snapshot.screenshot_tool)
 
@@ -328,11 +328,11 @@ async def test_snapshot_mcp_tool_surfaces_failed_capture_notice(monkeypatch) -> 
         ),
         patch.object(Tree, "get_nodes", side_effect=UIATimeoutError(ERROR_TIMEOUT)),
         patch(
-            "windows_mcp.desktop.service.get_current_desktop",
+            "winaloft_mcp.desktop.service.get_current_desktop",
             return_value={"name": "Desktop 1"},
         ),
         patch(
-            "windows_mcp.desktop.service.get_all_desktops",
+            "winaloft_mcp.desktop.service.get_all_desktops",
             return_value=[{"name": "Desktop 1"}],
         ),
     ):

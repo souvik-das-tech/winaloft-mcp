@@ -7,8 +7,8 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image
 
-from windows_mcp.ocr.service import OcrError, OcrLine, OcrResult, OcrWord
-from windows_mcp.tools import snapshot as snapshot_module
+from winaloft_mcp.ocr.service import OcrError, OcrLine, OcrResult, OcrWord
+from winaloft_mcp.tools import snapshot as snapshot_module
 
 
 def _result() -> OcrResult:

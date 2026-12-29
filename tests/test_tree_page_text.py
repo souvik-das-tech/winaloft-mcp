@@ -19,11 +19,11 @@ from unittest.mock import MagicMock
 import pytest
 import win32gui
 
-from windows_mcp.tree import budget
-from windows_mcp.tree import service as tree_service
-from windows_mcp.tree.budget import TreeElementBudget
-from windows_mcp.tree.views import BoundingBox, TreeState
-from windows_mcp.uia import (
+from winaloft_mcp.tree import budget
+from winaloft_mcp.tree import service as tree_service
+from winaloft_mcp.tree.budget import TreeElementBudget
+from winaloft_mcp.tree.views import BoundingBox, TreeState
+from winaloft_mcp.uia import (
     ButtonControl,
     Control,
     DocumentControl,
@@ -186,8 +186,8 @@ def _capture(
     limit: int = 500,
     deadline: float | None = None,
 ) -> TreeState:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
-    monkeypatch.setenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", str(limit))
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.setenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", str(limit))
     tree = object.__new__(tree_service.Tree)
     tree.desktop = SimpleNamespace(
         get_screen_box=lambda: SCREEN,
@@ -677,9 +677,9 @@ def test_window_that_stops_answering_is_reported(monkeypatch: pytest.MonkeyPatch
 def test_other_windows_are_read_word_by_word(monkeypatch: pytest.MonkeyPatch, case: str) -> None:
     window = _electron_window(_text("On deck", 0, 0))
     if case == "merging is off":
-        monkeypatch.setenv("WINDOWS_MCP_MERGE_WORD_NODES", "0")
+        monkeypatch.setenv("WINALOFT_MCP_MERGE_WORD_NODES", "0")
     else:
-        monkeypatch.delenv("WINDOWS_MCP_MERGE_WORD_NODES", raising=False)
+        monkeypatch.delenv("WINALOFT_MCP_MERGE_WORD_NODES", raising=False)
         window.root.ClassName = "Notepad"
 
     assert _listed(_capture(monkeypatch, window)) == [("Word", "words")]

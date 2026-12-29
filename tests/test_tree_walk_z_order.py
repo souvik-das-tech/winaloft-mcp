@@ -13,12 +13,12 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.desktop.views import Size, Status, Window
-from windows_mcp.tree.service import Tree
-from windows_mcp.tree.views import BoundingBox, Center, TreeElementNode, TreeState
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop.views import Size, Status, Window
+from winaloft_mcp.tree.service import Tree
+from winaloft_mcp.tree.views import BoundingBox, Center, TreeElementNode, TreeState
 
-SERVICE = "windows_mcp.desktop.service"
+SERVICE = "winaloft_mcp.desktop.service"
 
 
 def make_box(left: int, top: int, right: int, bottom: int) -> BoundingBox:
@@ -186,8 +186,8 @@ def test_tree_gets_the_windows_in_a_region_front_to_back(desktop):
 
 def test_element_limit_skips_the_windows_at_the_back(desktop, monkeypatch):
     # Each window has one element, and the limit leaves room for three.
-    monkeypatch.setenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", "3")
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.setenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", "3")
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
     desktop.get_screen_size = MagicMock(return_value=Size(width=1920, height=1080))
     desktop.is_window_browser = MagicMock(return_value=False)
     desktop.tree = Tree(desktop)
@@ -205,7 +205,7 @@ def test_element_limit_skips_the_windows_at_the_back(desktop, monkeypatch):
 
     with (
         patch(
-            "windows_mcp.tree.service.ControlFromHandle",
+            "winaloft_mcp.tree.service.ControlFromHandle",
             side_effect=lambda handle: SimpleNamespace(ClassName="Window"),
         ),
         patch.object(Tree, "get_nodes", get_nodes),

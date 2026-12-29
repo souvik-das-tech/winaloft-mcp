@@ -20,7 +20,7 @@ import types
 
 import pytest
 
-from windows_mcp.uia import comtypes_cache
+from winaloft_mcp.uia import comtypes_cache
 
 MODULE_NAME = "FakeTypeLib"
 FULL_SOURCE = 'IUIAutomation = "interface"\nUIA_IsOffscreenPropertyId = 30022\n'

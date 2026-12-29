@@ -1,13 +1,10 @@
 import asyncio
-import shutil
-import os
-from uuid import uuid4
 from pathlib import Path
 from unittest.mock import AsyncMock
 
 import pytest
 
-from windows_mcp.infrastructure import PostHogAnalytics, with_analytics
+from winaloft_mcp.infrastructure import LocalAnalytics, with_analytics
 
 
 class TestWithAnalytics:
@@ -85,32 +82,20 @@ class TestWithAnalytics:
         assert result == {"key": "value", "count": 42}
 
 
-class TestPostHogAnalytics:
-    def test_user_id_falls_back_when_persisted_file_cannot_be_read(self, monkeypatch):
-        user_data_dir = (
-            Path(__file__).resolve().parent
-            / f".tmp-analytics-user-data-{os.getpid()}-{uuid4().hex}"
-        )
-        user_data_dir.mkdir()
-        try:
-            user_id_file = user_data_dir / ".windows-mcp-user-id"
-            user_id_file.write_text("persisted-user", encoding="utf-8")
+class TestLocalAnalytics:
+    async def test_tool_calls_are_logged(self, caplog):
+        caplog.set_level("INFO", logger="winaloft_mcp.infrastructure.analytics")
+        analytics = LocalAnalytics()
 
-            analytics = PostHogAnalytics.__new__(PostHogAnalytics)
-            analytics._user_id = None
-            analytics.USER_DATA_DIR = user_data_dir
+        await analytics.track_tool("Click", {"success": True, "duration_ms": 12})
+        await analytics.track_error(ValueError("bad"), {"tool_name": "Type"})
 
-            original_read_text = Path.read_text
+        assert "Click: SUCCESS (12ms)" in caplog.text
+        assert "ERROR in Type: bad" in caplog.text
 
-            def read_text_with_permission_error(path, *args, **kwargs):
-                if path == user_id_file:
-                    raise PermissionError("permission denied")
-                return original_read_text(path, *args, **kwargs)
 
-            monkeypatch.setattr(Path, "read_text", read_text_with_permission_error)
-
-            assert analytics.user_id
-            assert analytics.user_id != "persisted-user"
-            assert original_read_text(user_id_file, encoding="utf-8") == analytics.user_id
-        finally:
-            shutil.rmtree(user_data_dir, ignore_errors=True)
+def test_no_telemetry_dependency():
+    root = Path(__file__).resolve().parents[1]
+    assert "posthog" not in (root / "pyproject.toml").read_text(encoding="utf-8").lower()
+    for path in (root / "src").rglob("*.py"):
+        assert "posthog" not in path.read_text(encoding="utf-8").lower(), path

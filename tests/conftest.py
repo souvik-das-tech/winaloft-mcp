@@ -6,15 +6,18 @@ import pytest
 # spawns a Tk window on a daemon thread which races with pytest teardown and
 # can crash the interpreter. Tests for the flash itself set/clear this env var
 # explicitly via monkeypatch.
-os.environ.setdefault("WINDOWS_MCP_DISABLE_FLASH", "1")
+os.environ.setdefault("WINALOFT_MCP_DISABLE_FLASH", "1")
 
 # The suite must not depend on the real processes that launched pytest (an editor,
 # a terminal): keep the host-window exclusion off unless a test switches it on,
 # also after a test has started a stdio server, where it is on by default.
-os.environ.setdefault("WINDOWS_MCP_EXCLUDE_HOST_PROCESS", "0")
+os.environ.setdefault("WINALOFT_MCP_EXCLUDE_HOST_PROCESS", "0")
 
-from windows_mcp.tree.views import BoundingBox, Center, TreeElementNode, ScrollElementNode
-from windows_mcp.desktop.views import Window, Status, DesktopState
+# No test may wait for the user's answer.
+os.environ["WINALOFT_MCP_ASK_BEFORE"] = "never"
+
+from winaloft_mcp.tree.views import BoundingBox, Center, TreeElementNode, ScrollElementNode
+from winaloft_mcp.desktop.views import Window, Status, DesktopState
 
 
 @pytest.fixture

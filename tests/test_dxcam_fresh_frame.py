@@ -23,9 +23,9 @@ from unittest.mock import MagicMock
 import numpy as np
 import pytest
 
-from windows_mcp.desktop import screenshot
-from windows_mcp.desktop.screenshot import DxcamOutput, _DxcamBackend
-from windows_mcp.uia import Rect
+from winaloft_mcp.desktop import screenshot
+from winaloft_mcp.desktop.screenshot import DxcamOutput, _DxcamBackend
+from winaloft_mcp.uia import Rect
 
 
 class FakeCamera:
@@ -340,9 +340,9 @@ def test_idle_window_defaults_to_thirty_seconds(
     monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture, value: str | None
 ) -> None:
     if value is None:
-        monkeypatch.delenv("WINDOWS_MCP_DXCAM_IDLE_SECONDS", raising=False)
+        monkeypatch.delenv("WINALOFT_MCP_DXCAM_IDLE_SECONDS", raising=False)
     else:
-        monkeypatch.setenv("WINDOWS_MCP_DXCAM_IDLE_SECONDS", value)
+        monkeypatch.setenv("WINALOFT_MCP_DXCAM_IDLE_SECONDS", value)
 
     with caplog.at_level("WARNING", logger=screenshot.__name__):
         assert screenshot.get_dxcam_idle_seconds() == 30.0
@@ -350,7 +350,7 @@ def test_idle_window_defaults_to_thirty_seconds(
 
 
 def test_idle_window_can_be_set_from_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_DXCAM_IDLE_SECONDS", " 2.5 ")
+    monkeypatch.setenv("WINALOFT_MCP_DXCAM_IDLE_SECONDS", " 2.5 ")
 
     assert screenshot.get_dxcam_idle_seconds() == 2.5
 
@@ -359,23 +359,23 @@ def test_idle_window_can_be_set_from_the_environment(monkeypatch: pytest.MonkeyP
 def test_an_invalid_idle_window_falls_back_to_the_default_with_a_warning(
     monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture, value: str
 ) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_DXCAM_IDLE_SECONDS", value)
+    monkeypatch.setenv("WINALOFT_MCP_DXCAM_IDLE_SECONDS", value)
 
     with caplog.at_level("WARNING", logger=screenshot.__name__):
         assert screenshot.get_dxcam_idle_seconds() == 30.0
-    assert "WINDOWS_MCP_DXCAM_IDLE_SECONDS" in caplog.text
+    assert "WINALOFT_MCP_DXCAM_IDLE_SECONDS" in caplog.text
 
 
 @pytest.mark.parametrize("value", ["1e7", "1e300"])
 def test_an_idle_window_beyond_the_timer_maximum_is_clamped_with_a_warning(
     monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture, value: str
 ) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_DXCAM_IDLE_SECONDS", value)
+    monkeypatch.setenv("WINALOFT_MCP_DXCAM_IDLE_SECONDS", value)
 
     with caplog.at_level("WARNING", logger=screenshot.__name__):
         seconds = screenshot.get_dxcam_idle_seconds()
     assert seconds == threading.TIMEOUT_MAX
-    assert "WINDOWS_MCP_DXCAM_IDLE_SECONDS" in caplog.text
+    assert "WINALOFT_MCP_DXCAM_IDLE_SECONDS" in caplog.text
 
     # A timer armed with the clamped window must keep waiting; an unclamped
     # one dies at once with OverflowError and idle expiry would stop.
@@ -481,7 +481,7 @@ def test_module_shutdown_shuts_down_the_cached_dxcam_backend(
 def test_cameras_are_released_when_the_interpreter_exits() -> None:
     child = textwrap.dedent(
         """
-        from windows_mcp.desktop import screenshot
+        from winaloft_mcp.desktop import screenshot
 
         class MarkerCamera:
             def release(self):
@@ -494,12 +494,12 @@ def test_cameras_are_released_when_the_interpreter_exits() -> None:
         """
     )
     src = Path(screenshot.__file__).resolve().parents[2]
-    # The child must not see the developer's own settings: a WINDOWS_MCP_* value
+    # The child must not see the developer's own settings: a WINALOFT_MCP_* value
     # (e.g. an invalid idle window) or PYTHONVERBOSE writes to stderr on import.
     env = {
         key: value
         for key, value in os.environ.items()
-        if not key.upper().startswith("WINDOWS_MCP_") and key.upper() != "PYTHONVERBOSE"
+        if not key.upper().startswith("WINALOFT_MCP_") and key.upper() != "PYTHONVERBOSE"
     }
     env["PYTHONPATH"] = os.pathsep.join([str(src), os.environ.get("PYTHONPATH", "")])
 

@@ -12,13 +12,13 @@ from unittest.mock import MagicMock, call
 import pytest
 from PIL import Image
 
-from windows_mcp.desktop import service
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.desktop.views import Status
-from windows_mcp.desktop.window_list import WindowInfo
-from windows_mcp.tools import _snapshot_helpers as helpers
-from windows_mcp.tree.views import BoundingBox
-from windows_mcp.uia import DisplayInfo, Rect
+from winaloft_mcp.desktop import service
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop.views import Status
+from winaloft_mcp.desktop.window_list import WindowInfo
+from winaloft_mcp.tools import _snapshot_helpers as helpers
+from winaloft_mcp.tree.views import BoundingBox
+from winaloft_mcp.uia import DisplayInfo, Rect
 
 
 def _box(left: int, top: int, right: int, bottom: int) -> BoundingBox:

@@ -1,6 +1,6 @@
 """Screenshot and Snapshot must say when the 1920x1080 cap lowers the configured scale.
 
-The image is scaled by WINDOWS_MCP_SCREENSHOT_SCALE and also capped at 1920x1080, and the
+The image is scaled by WINALOFT_MCP_SCREENSHOT_SCALE and also capped at 1920x1080, and the
 smaller factor wins (Desktop.get_state). On a 3840x2160 display a full capture comes back
 at 1920x1080 for any setting from 0.5 to 1.0, so a configured 0.75 gave the same image as
 0.5, and nothing said so (#638). The cap stays as it is; a lowered setting is logged once.
@@ -17,23 +17,23 @@ from unittest.mock import MagicMock, patch
 import pytest
 from PIL import Image
 
-import windows_mcp.__main__ as main_module
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.tools import _snapshot_helpers
-from windows_mcp.tree.views import BoundingBox, TreeState
-from windows_mcp.uia import DisplayInfo, Rect
+import winaloft_mcp.__main__ as main_module
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.tools import _snapshot_helpers
+from winaloft_mcp.tree.views import BoundingBox, TreeState
+from winaloft_mcp.uia import DisplayInfo, Rect
 
 UHD = [Rect(0, 0, 3840, 2160)]
 TWO_FULL_HD = [Rect(0, 0, 1920, 1080), Rect(1920, 0, 3840, 1080)]
 LOWERED_TO_HALF = (
-    "WINDOWS_MCP_SCREENSHOT_SCALE 0.75 lowered to 0.5 for a 3840x2160 capture: "
+    "WINALOFT_MCP_SCREENSHOT_SCALE 0.75 lowered to 0.5 for a 3840x2160 capture: "
     "screenshots are capped at 1920x1080"
 )
 
 
 @pytest.fixture(autouse=True)
 def _default_screenshot_scale(monkeypatch) -> None:
-    monkeypatch.delenv("WINDOWS_MCP_SCREENSHOT_SCALE", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_SCREENSHOT_SCALE", raising=False)
     # Each configured scale is logged once per process; start every test with none logged.
     monkeypatch.setattr(_snapshot_helpers, "_logged_capped_scales", set(), raising=False)
 
@@ -84,10 +84,10 @@ def _capture(
     )
     monkeypatch.setattr(main_module, "desktop", desktop)
     monkeypatch.setattr(
-        "windows_mcp.desktop.service.get_current_desktop", lambda: {"name": "Desktop 1"}
+        "winaloft_mcp.desktop.service.get_current_desktop", lambda: {"name": "Desktop 1"}
     )
     monkeypatch.setattr(
-        "windows_mcp.desktop.service.get_all_desktops", lambda: [{"name": "Desktop 1"}]
+        "winaloft_mcp.desktop.service.get_all_desktops", lambda: [{"name": "Desktop 1"}]
     )
 
     if tool == "Snapshot":
@@ -117,7 +117,7 @@ def _warnings(caplog) -> list[str]:
             None,
             None,
             (1920, 540),
-            "WINDOWS_MCP_SCREENSHOT_SCALE 0.75 lowered to 0.5 for a 3840x1080 capture: "
+            "WINALOFT_MCP_SCREENSHOT_SCALE 0.75 lowered to 0.5 for a 3840x1080 capture: "
             "screenshots are capped at 1920x1080",
             id="two-1080p-displays",
         ),
@@ -127,7 +127,7 @@ def _warnings(caplog) -> list[str]:
             None,
             [0, 0, 3200, 2100],
             (1645, 1080),
-            "WINDOWS_MCP_SCREENSHOT_SCALE 0.75 lowered to 0.514286 for a 3200x2100 capture: "
+            "WINALOFT_MCP_SCREENSHOT_SCALE 0.75 lowered to 0.514286 for a 3200x2100 capture: "
             "screenshots are capped at 1920x1080",
             id="large-region",
         ),
@@ -136,14 +136,14 @@ def _warnings(caplog) -> list[str]:
 def test_configured_scale_lowered_by_the_cap_is_logged(
     monkeypatch, caplog, monitors, tool, display, region, image_size, warning
 ) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_SCREENSHOT_SCALE", "0.75")
+    monkeypatch.setenv("WINALOFT_MCP_SCREENSHOT_SCALE", "0.75")
 
     assert _capture(monkeypatch, monitors, tool=tool, display=display, region=region) == image_size
     assert _warnings(caplog) == [warning]
 
 
 def test_a_lowered_scale_is_logged_once(monkeypatch, caplog) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_SCREENSHOT_SCALE", "0.75")
+    monkeypatch.setenv("WINALOFT_MCP_SCREENSHOT_SCALE", "0.75")
 
     for _ in range(3):
         _capture(monkeypatch, UHD)
@@ -168,7 +168,7 @@ def test_a_lowered_scale_is_logged_once(monkeypatch, caplog) -> None:
 def test_configured_scale_applied_as_set_is_not_logged(
     monkeypatch, caplog, scale, monitors, display, region, image_size
 ) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_SCREENSHOT_SCALE", scale)
+    monkeypatch.setenv("WINALOFT_MCP_SCREENSHOT_SCALE", scale)
 
     assert _capture(monkeypatch, monitors, display=display, region=region) == image_size
     assert _warnings(caplog) == []
@@ -179,7 +179,7 @@ def test_configured_scale_applied_as_set_is_not_logged(
     [([0, 0, 5, 100], (1, 10)), ([0, 0, 100, 5], (10, 1))],
 )
 def test_downscaled_thin_region_still_produces_a_png(monkeypatch, region, image_size) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_SCREENSHOT_SCALE", "0.1")
+    monkeypatch.setenv("WINALOFT_MCP_SCREENSHOT_SCALE", "0.1")
 
     assert _capture(monkeypatch, UHD, region=region) == image_size
 
@@ -191,7 +191,7 @@ def test_downscaled_thin_region_still_produces_a_png(monkeypatch, region, image_
 def test_thin_region_shrunk_by_the_image_cap_still_produces_a_png(
     monkeypatch, region, image_size
 ) -> None:
-    # No WINDOWS_MCP_SCREENSHOT_SCALE: the default 1920x1080 cap alone scales a thin
+    # No WINALOFT_MCP_SCREENSHOT_SCALE: the default 1920x1080 cap alone scales a thin
     # region by 0.36 (or 0.64), which used to round its short side to 0 pixels.
     assert _capture(monkeypatch, UHD, region=region) == image_size
 
@@ -211,10 +211,10 @@ def test_cap_with_the_scale_unset_is_not_logged(monkeypatch, caplog, monitors, i
 
 def test_full_scale_set_explicitly_and_lowered_by_the_cap_is_logged(monkeypatch, caplog) -> None:
     # 1.0 set on purpose asks for a full-size image, which the cap does not allow on 4K.
-    monkeypatch.setenv("WINDOWS_MCP_SCREENSHOT_SCALE", "1.0")
+    monkeypatch.setenv("WINALOFT_MCP_SCREENSHOT_SCALE", "1.0")
 
     assert _capture(monkeypatch, UHD) == (1920, 1080)
     assert _warnings(caplog) == [
-        "WINDOWS_MCP_SCREENSHOT_SCALE 1.0 lowered to 0.5 for a 3840x2160 capture: "
+        "WINALOFT_MCP_SCREENSHOT_SCALE 1.0 lowered to 0.5 for a 3840x2160 capture: "
         "screenshots are capped at 1920x1080"
     ]

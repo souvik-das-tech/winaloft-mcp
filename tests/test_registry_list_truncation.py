@@ -12,12 +12,12 @@ from collections.abc import Iterator
 
 import pytest
 
-from windows_mcp import registry
-from windows_mcp.registry.views import DEFAULT_LIST_MAX_OUTPUT
+from winaloft_mcp import registry
+from winaloft_mcp.registry.views import DEFAULT_LIST_MAX_OUTPUT
 
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="writes the Windows registry")
 
-SUBKEY_PREFIX = r"Software\windows-mcp-test-list-"
+SUBKEY_PREFIX = r"Software\winaloft-mcp-test-list-"
 
 
 @pytest.fixture

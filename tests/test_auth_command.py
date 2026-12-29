@@ -5,9 +5,9 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-import windows_mcp.__main__ as cli
-from windows_mcp.__main__ import main
-from windows_mcp.infrastructure.config import load_config
+import winaloft_mcp.__main__ as cli
+from winaloft_mcp.__main__ import main
+from winaloft_mcp.infrastructure.config import load_config
 
 
 @pytest.fixture

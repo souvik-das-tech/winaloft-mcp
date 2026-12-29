@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from windows_mcp.filesystem.views import (
+from winaloft_mcp.filesystem.views import (
     File,
     Directory,
     format_size,

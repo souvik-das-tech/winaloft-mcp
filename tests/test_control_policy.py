@@ -8,10 +8,10 @@ from unittest.mock import Mock
 import pytest
 from fastmcp import Client, FastMCP
 
-from windows_mcp.desktop.control import ControlCoordinator
-from windows_mcp.tools import register_all
-from windows_mcp.tools.control_notifications import ControlNotifier, ControlToolGate
-from windows_mcp.tools.control_policy import CLASSIFIED_TOOLS, MODES, requires_control
+from winaloft_mcp.desktop.control import ControlCoordinator
+from winaloft_mcp.tools import register_all
+from winaloft_mcp.tools.control_notifications import ControlNotifier, ControlToolGate
+from winaloft_mcp.tools.control_policy import CLASSIFIED_TOOLS, MODES, requires_control
 
 
 @pytest.mark.parametrize("policy", ["relaxed", "balanced", "strict"])
@@ -21,7 +21,7 @@ from windows_mcp.tools.control_policy import CLASSIFIED_TOOLS, MODES, requires_c
         (name, {}, "direct")
         for name in ("Click", "Type", "Scroll", "Move", "Shortcut", "MultiSelect", "MultiEdit")
     ]
-    + [(name, {}, "possible") for name in ("PowerShell", "Notification")]
+    + [(name, {}, "possible") for name in ("PowerShell", "Notification", "BackgroundClick", "BackgroundType")]
     + [
         (name, {}, "other")
         for name in (
@@ -33,6 +33,7 @@ from windows_mcp.tools.control_policy import CLASSIFIED_TOOLS, MODES, requires_c
             "Wait",
             "WaitFor",
             "DisplayInventory",
+            "ShowNumbers",
         )
     ]
     + [

@@ -2,7 +2,7 @@
 
 import pytest
 
-from windows_mcp.desktop.screenshot_file import save_screenshot
+from winaloft_mcp.desktop.screenshot_file import save_screenshot
 
 PNG = b"\x89PNG\r\n\x1a\nfake"
 

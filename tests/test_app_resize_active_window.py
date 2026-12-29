@@ -11,11 +11,11 @@ from unittest.mock import Mock
 import pytest
 from fastmcp import Client, FastMCP
 
-from windows_mcp.desktop import service
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.desktop.views import DesktopState, Status, Window
-from windows_mcp.tools import app
-from windows_mcp.tree.views import BoundingBox
+from winaloft_mcp.desktop import service
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop.views import DesktopState, Status, Window
+from winaloft_mcp.tools import app
+from winaloft_mcp.tree.views import BoundingBox
 
 
 def _window(name: str, handle: int, status: Status = Status.NORMAL) -> Window:

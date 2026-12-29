@@ -8,7 +8,7 @@ different distribution channel:
     uv.lock                     the locked workspace member
     manifest.json               the Claude Desktop extension
     server.json packages[]      the MCP registry's PyPI package entry
-    plugins/windows-mcp/*/plugin.json
+    plugins/winaloft-mcp/*/plugin.json
                                 the Claude Code and Codex plugin
 
 These drift silently. At the v0.8.5 release `manifest.json` and
@@ -41,8 +41,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-_UV_LOCK_WINDOWS_MCP = re.compile(
-    r'^\[\[package\]\]\nname = "windows-mcp"\nversion = "([^"]+)"',
+_UV_LOCK_WINALOFT_MCP = re.compile(
+    r'^\[\[package\]\]\nname = "winaloft-mcp"\nversion = "([^"]+)"',
     re.MULTILINE,
 )
 
@@ -63,10 +63,10 @@ def collect_versions(root: Path = REPO_ROOT) -> dict[str, str]:
         raise ValueError("pyproject.toml is missing [project] version") from exc
 
     lock_text = (root / "uv.lock").read_text(encoding="utf-8")
-    match = _UV_LOCK_WINDOWS_MCP.search(lock_text)
+    match = _UV_LOCK_WINALOFT_MCP.search(lock_text)
     if match is None:
-        raise ValueError("uv.lock has no [[package]] entry for windows-mcp")
-    versions["uv.lock:windows-mcp"] = match.group(1)
+        raise ValueError("uv.lock has no [[package]] entry for winaloft-mcp")
+    versions["uv.lock:winaloft-mcp"] = match.group(1)
 
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     if "version" not in manifest:
@@ -83,7 +83,7 @@ def collect_versions(root: Path = REPO_ROOT) -> dict[str, str]:
         versions[f"server.json:packages[{index}].version"] = package["version"]
 
     for plugin in (".claude-plugin", ".codex-plugin"):
-        label = f"plugins/windows-mcp/{plugin}/plugin.json"
+        label = f"plugins/winaloft-mcp/{plugin}/plugin.json"
         data = json.loads((root / label).read_text(encoding="utf-8"))
         if "version" not in data:
             raise ValueError(f"{label} is missing a top-level version field")

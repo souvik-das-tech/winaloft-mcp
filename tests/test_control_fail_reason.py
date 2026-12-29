@@ -1,7 +1,7 @@
 """Issue #478: an indicator failure must say why the controller is unavailable."""
 
-from windows_mcp.desktop.control import describe_failure as _describe_failure
-from windows_mcp.desktop import control
+from winaloft_mcp.desktop.control import describe_failure as _describe_failure
+from winaloft_mcp.desktop import control
 
 
 def _owner(monkeypatch):

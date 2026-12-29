@@ -17,11 +17,11 @@ from types import SimpleNamespace
 import pytest
 from fastmcp import Client, FastMCP
 
-from windows_mcp.powershell import PowerShellExecutor
-from windows_mcp.powershell.utils import run_with_graceful_timeout
-from windows_mcp.tools import _shell_progress
-from windows_mcp.tools import shell as shell_module
-from windows_mcp.tools._shell_progress import (
+from winaloft_mcp.powershell import PowerShellExecutor
+from winaloft_mcp.powershell.utils import run_with_graceful_timeout
+from winaloft_mcp.tools import _shell_progress
+from winaloft_mcp.tools import shell as shell_module
+from winaloft_mcp.tools._shell_progress import (
     OutputTail,
     format_progress_message,
     progress_token,

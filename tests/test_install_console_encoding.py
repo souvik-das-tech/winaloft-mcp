@@ -1,4 +1,4 @@
-"""`windows-mcp install` must read schtasks and PowerShell output in the console code page.
+"""`winaloft-mcp install` must read schtasks and PowerShell output in the console code page.
 
 On a zh-CN system those tools write GBK. Decoding that output as UTF-8 (or as the ANSI
 code page) raised UnicodeDecodeError in subprocess's reader thread, which printed a
@@ -8,7 +8,7 @@ traceback during an install that otherwise succeeded.
 import subprocess
 import sys
 
-import windows_mcp.__main__ as cli
+import winaloft_mcp.__main__ as cli
 
 # "成功" (success) in GBK, followed by a byte that is not valid UTF-8 in any position.
 _GBK_OUTPUT = b"\xb3\xc9\xb9\xa6\xff ok"
@@ -30,8 +30,8 @@ def test_schtasks_and_powershell_use_the_console_code_page(monkeypatch):
         return subprocess.CompletedProcess(args, 0, "", "")
 
     monkeypatch.setattr(cli.subprocess, "run", fake_run)
-    cli._schtasks("/Query", "/TN", "windows-mcp-server")
-    cli._register_task_powershell("windows-mcp-server", r"C:\start-server.cmd")
+    cli._schtasks("/Query", "/TN", "winaloft-mcp-server")
+    cli._register_task_powershell("winaloft-mcp-server", r"C:\start-server.cmd")
 
     assert [program for program, _ in calls] == ["schtasks", "powershell"]
     for _, kwargs in calls:

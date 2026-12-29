@@ -1,7 +1,7 @@
 """End-to-end stdio transport tests against a real server subprocess.
 
 Every other test in this suite calls tool functions in-process, which skips
-the MCP lifecycle entirely. These tests spawn ``windows-mcp serve`` over a
+the MCP lifecycle entirely. These tests spawn ``winaloft-mcp serve`` over a
 real stdio pipe and drive it the way a client does, so they cover the layer
 in between: the initialize handshake, JSON-RPC framing, and the advertised
 tool surface.
@@ -45,6 +45,8 @@ pytestmark = pytest.mark.skipif(
 # guard on the tool surface: adding or renaming a tool must update this list.
 EXPECTED_TOOLS = {
     "App",
+    "BackgroundClick",
+    "BackgroundType",
     "Click",
     "Clipboard",
     "ControlStatus",
@@ -61,28 +63,29 @@ EXPECTED_TOOLS = {
     "Screenshot",
     "Scroll",
     "Shortcut",
+    "ShowNumbers",
     "Snapshot",
     "Type",
     "Wait",
     "WaitFor",
+    "Workflow",
 }
 
 # Generous enough for a cold interpreter start on CI, short enough to fail
 # fast rather than hang the run.
 STARTUP_TIMEOUT = 60.0
 
-SERVER_ARGS = ["-m", "windows_mcp", "serve", "--transport", "stdio"]
+SERVER_ARGS = ["-m", "winaloft_mcp", "serve", "--transport", "stdio"]
 
 
 def _server_env() -> dict[str, str]:
     """Environment for the server subprocess.
 
-    Telemetry and the UIA watchdog are disabled so the tests neither emit
+    The UIA watchdog is disabled so the tests neither emit
     analytics events nor depend on a live desktop session.
     """
     return os.environ | {
-        "ANONYMIZED_TELEMETRY": "false",
-        "WINDOWS_MCP_WATCHDOG": "off",
+        "WINALOFT_MCP_WATCHDOG": "off",
     }
 
 

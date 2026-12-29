@@ -4,13 +4,13 @@ from pathlib import Path
 
 import pytest
 
-from windows_mcp.desktop import control_overlay, control_overlay_art, flash_overlay
+from winaloft_mcp.desktop import control_overlay, control_overlay_art, flash_overlay
 
 
 @pytest.fixture(autouse=True)
 def english_notice(monkeypatch):
     """The notice follows the display language; these checks are the English one."""
-    monkeypatch.setattr("windows_mcp.language._gui_tag", "en")
+    monkeypatch.setattr("winaloft_mcp.language._gui_tag", "en")
 
 
 def _assert_premultiplied(bgra: bytes) -> None:
@@ -68,9 +68,9 @@ def test_notice_uses_clear_english_and_transparent_corners():
 def test_notice_follows_the_language_setting(monkeypatch):
     language_text = {"title": "AI 正在控制这台电脑", "hint": "或按 {shortcut} 接管"}
     monkeypatch.setattr(
-        "windows_mcp.language.gui_text", lambda tag: language_text if tag == "zh-CN" else {}
+        "winaloft_mcp.language.gui_text", lambda tag: language_text if tag == "zh-CN" else {}
     )
-    monkeypatch.setattr("windows_mcp.language.gui_tag", lambda: "zh-CN")
+    monkeypatch.setattr("winaloft_mcp.language.gui_tag", lambda: "zh-CN")
 
     text = control_overlay_art._notice_text()
 
@@ -83,7 +83,7 @@ def test_notice_follows_the_language_setting(monkeypatch):
 
 
 def test_japanese_notice_uses_a_cjk_fallback_without_yu_gothic(monkeypatch):
-    monkeypatch.setattr("windows_mcp.language._gui_tag", "ja-JP")
+    monkeypatch.setattr("winaloft_mcp.language._gui_tag", "ja-JP")
     image_font = control_overlay_art.ImageFont
     drawable = image_font.load_default()
     loaded = []
@@ -103,9 +103,9 @@ def test_japanese_notice_uses_a_cjk_fallback_without_yu_gothic(monkeypatch):
 
 @pytest.mark.parametrize("screen_width", [280, 300])
 def test_narrow_japanese_notice_keeps_readable_english_text(monkeypatch, screen_width):
-    monkeypatch.setattr("windows_mcp.language._gui_tag", "ja-JP")
+    monkeypatch.setattr("winaloft_mcp.language._gui_tag", "ja-JP")
     monkeypatch.setattr(
-        "windows_mcp.language.gui_text",
+        "winaloft_mcp.language.gui_text",
         lambda tag: {"title": "日本語" * 100} if tag == "ja-JP" else {},
     )
     drawn_titles = []
@@ -126,9 +126,9 @@ def test_a_hint_without_the_shortcut_falls_back_alone(monkeypatch):
     # A translation that drops the placeholder keeps its title and mouse hint.
     language_text = {"title": "AI 正在控制这台电脑", "hint": "或按快捷键接管"}
     monkeypatch.setattr(
-        "windows_mcp.language.gui_text", lambda tag: language_text if tag == "zh-CN" else {}
+        "winaloft_mcp.language.gui_text", lambda tag: language_text if tag == "zh-CN" else {}
     )
-    monkeypatch.setattr("windows_mcp.language.gui_tag", lambda: "zh-CN")
+    monkeypatch.setattr("winaloft_mcp.language.gui_tag", lambda: "zh-CN")
 
     text = control_overlay_art._notice_text()
 
@@ -139,8 +139,8 @@ def test_a_hint_without_the_shortcut_falls_back_alone(monkeypatch):
 def test_english_text_keeps_the_narrow_font(monkeypatch):
     # An untranslated notice on a CJK display language still uses the Latin font,
     # whose narrower glyphs are what keep it on a narrow screen.
-    monkeypatch.setattr("windows_mcp.language.gui_text", lambda tag: {})
-    monkeypatch.setattr("windows_mcp.language.gui_tag", lambda: "ja-JP")
+    monkeypatch.setattr("winaloft_mcp.language.gui_text", lambda tag: {})
+    monkeypatch.setattr("winaloft_mcp.language.gui_tag", lambda: "ja-JP")
     loaded = []
     real = control_overlay_art._load_font
     monkeypatch.setattr(

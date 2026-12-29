@@ -11,8 +11,8 @@ import sys
 import pytest
 from mcp.client.stdio import DEFAULT_INHERITED_ENV_VARS
 
-from windows_mcp.powershell import service
-from windows_mcp.powershell.service import PowerShellExecutor
+from winaloft_mcp.powershell import service
+from winaloft_mcp.powershell.service import PowerShellExecutor
 
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="Windows environment block")
 

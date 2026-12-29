@@ -11,8 +11,8 @@ import sys
 import pytest
 
 if sys.platform == "win32":
-    from windows_mcp.desktop import service
-    from windows_mcp.desktop.service import Desktop
+    from winaloft_mcp.desktop import service
+    from winaloft_mcp.desktop.service import Desktop
 else:
     pytestmark = pytest.mark.skip(reason="Desktop imports Windows-only pywin32 modules")
 

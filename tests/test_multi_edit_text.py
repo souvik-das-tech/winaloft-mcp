@@ -11,11 +11,11 @@ import asyncio
 
 import pytest
 
-from windows_mcp.desktop import service
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.desktop.views import DesktopState
-from windows_mcp.tools.multi import register
-from windows_mcp.tree.views import BoundingBox, Center, TreeElementNode, TreeState
+from winaloft_mcp.desktop import service
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop.views import DesktopState
+from winaloft_mcp.tools.multi import register
+from winaloft_mcp.tree.views import BoundingBox, Center, TreeElementNode, TreeState
 
 SINGLE_MONITOR = (0, 0, 1920, 1080)
 REFUSED = r"Text for the field at \(100,240\) must be a string"

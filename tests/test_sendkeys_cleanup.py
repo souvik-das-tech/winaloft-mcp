@@ -2,8 +2,8 @@
 
 import pytest
 
-from windows_mcp.uia import core
-from windows_mcp.uia.enums import KeyboardEventFlag, Keys
+from winaloft_mcp.uia import core
+from winaloft_mcp.uia.enums import KeyboardEventFlag, Keys
 
 
 @pytest.fixture

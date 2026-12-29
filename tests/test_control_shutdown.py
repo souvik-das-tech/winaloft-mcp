@@ -9,11 +9,11 @@ from unittest.mock import Mock
 import pytest
 from fastmcp import Client
 
-from windows_mcp import __main__ as app
-from windows_mcp.desktop import control, control_overlay, service
-from windows_mcp.infrastructure.config import ControlConfig
-from windows_mcp.tools import control_status
-from windows_mcp.tools.control_notifications import ControlNotifier
+from winaloft_mcp import __main__ as app
+from winaloft_mcp.desktop import control, control_overlay, service
+from winaloft_mcp.infrastructure.config import ControlConfig
+from winaloft_mcp.tools import control_status
+from winaloft_mcp.tools.control_notifications import ControlNotifier
 
 
 @pytest.fixture(autouse=True)
@@ -24,7 +24,6 @@ def _stop_indicator():
 
 
 def _build_app(monkeypatch, owner, start_owner):
-    monkeypatch.setenv("ANONYMIZED_TELEMETRY", "false")
     monkeypatch.setattr(app, "_mcp", None)
     monkeypatch.setattr(app, "_control_notifier", None)
     monkeypatch.setattr(app, "desktop", None)

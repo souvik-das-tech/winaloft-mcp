@@ -3,9 +3,9 @@
 import logging
 from unittest.mock import MagicMock, patch
 
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.tree.service import Tree
-from windows_mcp.uia.controls import (
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.tree.service import Tree
+from winaloft_mcp.uia.controls import (
     _MAX_SIBLING_WALK,
     _WORD_PROGRESS_CHECK_INTERVAL,
     Control,
@@ -78,8 +78,8 @@ def test_get_window_from_element_handle_returns_starting_control_on_parent_cycle
 
     with (
         caplog.at_level(logging.WARNING),
-        patch("windows_mcp.desktop.service.uia.ControlFromHandle", return_value=a),
-        patch("windows_mcp.desktop.service.uia.GetRootControl", return_value=root),
+        patch("winaloft_mcp.desktop.service.uia.ControlFromHandle", return_value=a),
+        patch("winaloft_mcp.desktop.service.uia.GetRootControl", return_value=root),
     ):
         res = desktop.get_window_from_element_handle(101)
 
@@ -95,7 +95,7 @@ def test_get_children_preserves_siblings_with_shared_runtime_id(caplog):
 
     with (
         caplog.at_level(logging.WARNING),
-        patch("windows_mcp.uia.controls._ViewWalkerState.is_broken", return_value=False),
+        patch("winaloft_mcp.uia.controls._ViewWalkerState.is_broken", return_value=False),
         patch.object(Control, "GetFirstChildControl", return_value=siblings[0]),
     ):
         children = parent.GetChildren()
@@ -113,7 +113,7 @@ def test_get_children_stops_at_step_cap_on_sibling_cycle_and_logs_warning(caplog
 
     with (
         caplog.at_level(logging.WARNING),
-        patch("windows_mcp.uia.controls._ViewWalkerState.is_broken", return_value=False),
+        patch("winaloft_mcp.uia.controls._ViewWalkerState.is_broken", return_value=False),
         patch.object(Control, "GetFirstChildControl", return_value=a),
     ):
         children = parent.GetChildren()

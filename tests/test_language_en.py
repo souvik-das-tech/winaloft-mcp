@@ -13,8 +13,8 @@ from importlib import resources
 
 from pydantic.fields import FieldInfo
 
-from windows_mcp import __main__ as wm
-from windows_mcp.tools import register_all
+from winaloft_mcp import __main__ as wm
+from winaloft_mcp.tools import register_all
 
 
 class FakeMCP:
@@ -32,7 +32,7 @@ class FakeMCP:
 def _load_en() -> dict:
     # Read it the way the installed package would, so a file left out of the
     # wheel's package data fails here too.
-    text = resources.files("windows_mcp.language").joinpath("en.json").read_text("utf-8")
+    text = resources.files("winaloft_mcp.language").joinpath("en.json").read_text("utf-8")
     data = json.loads(text)
     assert data["language"] == "en"
     # English is one variant that serves every English tag.
@@ -52,7 +52,7 @@ def _param_descriptions(func: Callable) -> dict[str, str]:
 def test_en_json_matches_the_on_screen_prompts() -> None:
     # The prompts are also written in the code, so a change to one side alone
     # would leave the copy translations come from describing the old text.
-    from windows_mcp.desktop import control_consent, control_overlay_art
+    from winaloft_mcp.desktop import control_consent, control_overlay_art
 
     prompts = _load_en()["gui"]
     notice = control_overlay_art._NOTICE_DEFAULTS
@@ -70,7 +70,7 @@ def test_en_json_matches_the_on_screen_prompts() -> None:
 def test_the_run_server_sets_the_prompt_language(monkeypatch) -> None:
     # The prompts read the tag set here, so dropping this call would leave them
     # in English on a translated desktop without failing any other test.
-    import windows_mcp.language as text_language
+    import winaloft_mcp.language as text_language
 
     class FakeServer:
         def run(self, **kwargs: object) -> None:

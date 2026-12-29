@@ -6,7 +6,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from windows_mcp.desktop import control
+from winaloft_mcp.desktop import control
 
 
 def ready_controller() -> control.ControlCoordinator:
@@ -103,7 +103,7 @@ def test_stale_capture_generation_never_rearms_after_takeover():
 
 
 def test_watchdog_does_not_rearm_hidden_indicator(monkeypatch):
-    from windows_mcp.desktop.control_worker import refresh_deadline
+    from winaloft_mcp.desktop.control_worker import refresh_deadline
 
     owner = ready_controller()
     owner.set_health_probe(lambda: True)
@@ -390,7 +390,7 @@ def test_stop_rejects_still_running_hook_thread():
 
 
 def test_watchdog_cannot_refresh_if_coordinator_lock_is_held(monkeypatch):
-    from windows_mcp.desktop.control_worker import refresh_deadline
+    from winaloft_mcp.desktop.control_worker import refresh_deadline
 
     owner = ready_controller()
     owner.begin_call("Type")

@@ -6,7 +6,7 @@ import pytest
 from fastmcp import Client, FastMCP
 from fastmcp.skills.provider import SkillsDirectoryProvider
 
-SKILLS_DIR = Path(__file__).resolve().parents[1] / "src" / "windows_mcp" / "skills"
+SKILLS_DIR = Path(__file__).resolve().parents[1] / "src" / "winaloft_mcp" / "skills"
 SKILL_NAME = "windows-desktop-control"
 SKILL_URI = f"skill://{SKILL_NAME}/SKILL.md"
 REFERENCE_URI = f"skill://{SKILL_NAME}/references/tool-map.md"

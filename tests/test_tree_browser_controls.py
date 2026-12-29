@@ -15,11 +15,11 @@ from unittest.mock import MagicMock
 
 import win32gui
 
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.tree import service as tree_service
-from windows_mcp.tree.budget import TreeElementBudget
-from windows_mcp.tree.views import BoundingBox
-from windows_mcp.uia import PropertyId, Rect
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.tree import service as tree_service
+from winaloft_mcp.tree.budget import TreeElementBudget
+from winaloft_mcp.tree.views import BoundingBox
+from winaloft_mcp.uia import PropertyId, Rect
 
 BROWSER = 0x3011E
 SCREEN = BoundingBox(left=0, top=0, right=1920, bottom=1080, width=1920, height=1080)
@@ -71,8 +71,8 @@ def _browser_window(title, page_automation_id):
 
 
 def _capture(window, use_dom, monkeypatch):
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
-    monkeypatch.delenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", raising=False)
     tree = object.__new__(tree_service.Tree)
     tree.desktop = SimpleNamespace(
         get_screen_box=lambda: SCREEN,

@@ -1,17 +1,18 @@
 [project]
-name = "windows-mcp"
-version = "0.9.1"
-description = "Lightweight MCP Server for interacting with Windows Operating System."
+name = "winaloft-mcp"
+version = "0.1.0"
+description = "MCP server that lets AI agents see and control a Windows desktop."
 authors = [
-    { name = "Jeomon George", email = "jeogeoalukka@gmail.com" }
+    { name = "WinAloft-MCP contributors" },
+    { name = "Jeomon George" },
 ]
 readme = "README.md"
-license = { file = "LICENSE.md" }
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE.md", "THIRD_PARTY_NOTICES.md", "LICENSES/*.txt"]
 keywords = ["windows", "mcp", "ai", "desktop", "ai agent"]
 requires-python = ">=3.14"
 classifiers = [
     "Development Status :: 4 - Beta",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: Microsoft :: Windows :: Windows 10",
     "Operating System :: Microsoft :: Windows :: Windows 11",
     "Programming Language :: Python :: 3.14",
@@ -28,15 +29,12 @@ dependencies = [
     "markdownify>=1.1.0",
     "pillow>=11.2.1",
     "platformdirs>=4.3.8",
-    "posthog>=7.4.0",
     "psutil>=7.0.0",
     "pygments>=2.20.0",
-    "python-levenshtein>=0.27.1",
     "pywin32>=311",
     "rapidfuzz>=4.0.1",
     "requests>=2.33.0",
     "tabulate>=0.9.0",
-    "uuid7>=0.1.0",
 ]
 
 [project.optional-dependencies]
@@ -55,23 +53,24 @@ ocr = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/CursorTouch"
-Repository = "https://github.com/CursorTouch/Windows-MCP"
-Issues = "https://github.com/CursorTouch/Windows-MCP/issues"
+Homepage = "https://github.com/souvik-das-tech/winaloft-mcp"
+Repository = "https://github.com/souvik-das-tech/winaloft-mcp"
+Issues = "https://github.com/souvik-das-tech/winaloft-mcp/issues"
+Upstream = "https://github.com/CursorTouch/Windows-MCP"
 
 [project.scripts]
-windows-mcp = "windows_mcp.__main__:main"
+winaloft-mcp = "winaloft_mcp.__main__:main"
 
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-"windows_mcp.language" = ["*.json"]
-"windows_mcp" = ["skills/README.md", "skills/*/SKILL.md", "skills/*/references/*.md"]
+"winaloft_mcp.language" = ["*.json"]
+"winaloft_mcp" = ["skills/README.md", "skills/*/SKILL.md", "skills/*/references/*.md"]
 
 [tool.ruff]
 line-length = 100
@@ -82,7 +81,7 @@ select = ["E", "F", "W"]
 ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
-"src/windows_mcp/uia/*.py" = ["F403", "F405"]
+"src/winaloft_mcp/uia/*.py" = ["F403", "F405"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

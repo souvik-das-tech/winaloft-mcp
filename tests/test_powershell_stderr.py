@@ -11,9 +11,9 @@ import sys
 import pytest
 from fastmcp import Client, FastMCP
 
-from windows_mcp import registry
-from windows_mcp.powershell import service
-from windows_mcp.tools import shell as shell_module
+from winaloft_mcp import registry
+from winaloft_mcp.powershell import service
+from winaloft_mcp.tools import shell as shell_module
 
 PROGRESS_CLIXML = (
     b'#< CLIXML\r\n<Objs Version="1.1.0.1"><Obj S="progress" RefId="0">'
@@ -127,8 +127,8 @@ def test_registry_value_is_read_from_stdout_alone(command_writes):
 
 @pytest.mark.skipif(sys.platform != "win32", reason="runs PowerShell")
 async def test_cmdlet_that_fails_halfway_is_reported():
-    command = "Get-Item 'C:\\windows-mcp-no-such-item'; Write-Output 'Backup done'"
+    command = "Get-Item 'C:\\winaloft-mcp-no-such-item'; Write-Output 'Backup done'"
     text = await _answer(command, timeout=60)
     assert text.startswith("Response: Backup done\n[stderr]\n")
-    assert "C:\\windows-mcp-no-such-item" in text
+    assert "C:\\winaloft-mcp-no-such-item" in text
     assert text.endswith("\nStatus Code: 0")

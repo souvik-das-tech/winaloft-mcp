@@ -17,10 +17,10 @@ import pytest
 from _ctypes import COMError
 from PIL import Image
 
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.tree.views import BoundingBox, TreeState
-from windows_mcp.vdm import core as vdm
-from windows_mcp.vdm.core import VirtualDesktopManager
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.tree.views import BoundingBox, TreeState
+from winaloft_mcp.vdm import core as vdm
+from winaloft_mcp.vdm.core import VirtualDesktopManager
 
 DEFAULT_DESKTOP = {"id": "00000000-0000-0000-0000-000000000000", "name": "Default Desktop"}
 DESKTOP_IDS = [

@@ -15,11 +15,11 @@ from unittest.mock import Mock
 import pytest
 import win32con
 
-from windows_mcp.desktop import service
-from windows_mcp.desktop.control_ledger import InputLedger
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.tools import input as input_tools
-from windows_mcp.tools import multi as multi_tools
+from winaloft_mcp.desktop import service
+from winaloft_mcp.desktop.control_ledger import InputLedger
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.tools import input as input_tools
+from winaloft_mcp.tools import multi as multi_tools
 
 # A single 1920x1080 monitor.
 SINGLE_MONITOR = (0, 0, 1920, 1080)

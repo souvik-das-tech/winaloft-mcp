@@ -4,9 +4,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from windows_mcp.tree import cache_utils
-from windows_mcp.tree.cache_utils import CachedControlHelper, CacheRequestFactory
-from windows_mcp.uia import ControlType, ListItemControl, PropertyId
+from winaloft_mcp.tree import cache_utils
+from winaloft_mcp.tree.cache_utils import CachedControlHelper, CacheRequestFactory
+from winaloft_mcp.uia import ControlType, ListItemControl, PropertyId
 
 
 UIA_E_ELEMENTNOTAVAILABLE = -2147220991

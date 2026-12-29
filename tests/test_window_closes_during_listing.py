@@ -12,10 +12,10 @@ from unittest.mock import patch
 import pytest
 from _ctypes import COMError
 
-import windows_mcp.uia as uia
-from windows_mcp.desktop.service import Desktop
+import winaloft_mcp.uia as uia
+from winaloft_mcp.desktop.service import Desktop
 
-SERVICE = "windows_mcp.desktop.service"
+SERVICE = "winaloft_mcp.desktop.service"
 NAMES = {1: "Notepad", 2: "Closing", 3: "Word"}
 
 

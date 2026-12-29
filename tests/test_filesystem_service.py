@@ -6,7 +6,7 @@ import stat
 
 import pytest
 
-from windows_mcp.filesystem.service import (
+from winaloft_mcp.filesystem.service import (
     read_file,
     write_file,
     copy_path,
@@ -16,7 +16,7 @@ from windows_mcp.filesystem.service import (
     search_files,
     get_file_info,
 )
-from windows_mcp.filesystem.views import MAX_READ_CHARS, MAX_READ_SIZE
+from winaloft_mcp.filesystem.views import MAX_READ_CHARS, MAX_READ_SIZE
 
 
 class TestReadFile:
@@ -233,7 +233,7 @@ class TestReadFile:
 
     @pytest.mark.parametrize("max_output", [0, 5000], ids=["zero", "above-max-read-size"])
     def test_max_output_still_stops_at_max_read_size(self, tmp_path, monkeypatch, max_output):
-        from windows_mcp.filesystem import service
+        from winaloft_mcp.filesystem import service
 
         monkeypatch.setattr(service, "MAX_READ_SIZE", 1000)
         text = "".join(f"{n:05d} " + "z" * 90 + "\n" for n in range(1, 30))

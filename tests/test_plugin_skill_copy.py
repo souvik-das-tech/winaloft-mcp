@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SERVED = REPO_ROOT / "src/windows_mcp/skills/windows-desktop-control"
-PLUGIN = REPO_ROOT / "plugins/windows-mcp/skills/windows-desktop-control"
+SERVED = REPO_ROOT / "src/winaloft_mcp/skills/windows-desktop-control"
+PLUGIN = REPO_ROOT / "plugins/winaloft-mcp/skills/windows-desktop-control"
 
 
 def _files(root: Path) -> dict[str, str]:

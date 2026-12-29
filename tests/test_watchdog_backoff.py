@@ -14,8 +14,8 @@ from threading import Event
 
 import pytest
 
-from windows_mcp.watchdog import service as watchdog_service
-from windows_mcp.watchdog.service import MAX_BACKOFF_SECONDS, WatchDog
+from winaloft_mcp.watchdog import service as watchdog_service
+from winaloft_mcp.watchdog.service import MAX_BACKOFF_SECONDS, WatchDog
 
 
 @pytest.fixture

@@ -1,4 +1,4 @@
-"""Process(mode="kill") must not end the Windows-MCP server it runs in.
+"""Process(mode="kill") must not end the WinAloft-MCP server it runs in.
 
 The server runs as python.exe. A virtual environment's python.exe is a launcher
 that starts the real interpreter, also named python.exe, and ends it when it
@@ -12,8 +12,8 @@ No real process is touched: process_iter and Process are replaced by fakes.
 import psutil
 import pytest
 
-from windows_mcp.process import service
-from windows_mcp.process.service import kill_process
+from winaloft_mcp.process import service
+from winaloft_mcp.process.service import kill_process
 
 SERVER = 9000
 LAUNCHER = 8999
@@ -88,7 +88,7 @@ def test_kill_by_name_spares_the_server(processes, force):
     verb, call = ("Force killed", "kill") if force else ("Terminated", "terminate")
     assert result == (
         f"{verb}: python.exe (PID 9100)\n"
-        "Skipped (runs this Windows-MCP server): "
+        "Skipped (runs this WinAloft-MCP server): "
         f"python.exe (PID {LAUNCHER}), python.exe (PID {SERVER})."
     )
     assert _calls(processes) == {9100: [call]}
@@ -102,7 +102,7 @@ def test_kill_by_name_matching_only_the_server(processes, monkeypatch):
     result = kill_process(name="python.exe")
 
     assert result == (
-        "Skipped (runs this Windows-MCP server): "
+        "Skipped (runs this WinAloft-MCP server): "
         f"python.exe (PID {LAUNCHER}), python.exe (PID {SERVER}). "
         'No other process matching "python.exe" found.'
     )
@@ -114,7 +114,7 @@ def test_kill_by_pid_refuses_the_server(processes, pid):
     result = kill_process(pid=pid, force=True)
 
     assert result == (
-        f"PID {pid} runs this Windows-MCP server; ending it would end the server. "
+        f"PID {pid} runs this WinAloft-MCP server; ending it would end the server. "
         "Nothing was terminated."
     )
     assert _calls(processes) == {}

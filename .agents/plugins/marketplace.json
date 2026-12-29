@@ -1,14 +1,14 @@
 {
-  "name": "windows-mcp",
+  "name": "winaloft-mcp",
   "interface": {
-    "displayName": "Windows-MCP"
+    "displayName": "WinAloft-MCP"
   },
   "plugins": [
     {
-      "name": "windows-mcp",
+      "name": "winaloft-mcp",
       "source": {
         "source": "local",
-        "path": "./plugins/windows-mcp"
+        "path": "./plugins/winaloft-mcp"
       },
       "policy": {
         "installation": "AVAILABLE",

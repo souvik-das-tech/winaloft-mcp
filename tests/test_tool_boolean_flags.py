@@ -12,12 +12,12 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from windows_mcp import process as process_module
-from windows_mcp.tools import snapshot as snapshot_module
-from windows_mcp.tools.filesystem import register as register_filesystem
-from windows_mcp.tools.multi import register as register_multi
-from windows_mcp.tools.process import register as register_process
-from windows_mcp.tools.scrape import register as register_scrape
+from winaloft_mcp import process as process_module
+from winaloft_mcp.tools import snapshot as snapshot_module
+from winaloft_mcp.tools.filesystem import register as register_filesystem
+from winaloft_mcp.tools.multi import register as register_multi
+from winaloft_mcp.tools.process import register as register_process
+from winaloft_mcp.tools.scrape import register as register_scrape
 
 
 class FakeMCP:

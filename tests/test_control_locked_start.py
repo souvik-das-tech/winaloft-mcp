@@ -10,7 +10,7 @@ import time
 
 import pytest
 
-from windows_mcp.desktop import control
+from winaloft_mcp.desktop import control
 
 
 def _locked_owner(monkeypatch):

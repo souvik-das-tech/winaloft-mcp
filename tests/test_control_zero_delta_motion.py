@@ -10,7 +10,7 @@ import ctypes
 
 import pytest
 
-from windows_mcp.desktop import control, control_hooks
+from winaloft_mcp.desktop import control, control_hooks
 
 
 class Clock:

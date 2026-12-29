@@ -11,7 +11,7 @@ import pytest
 from win32com.server.exception import COMException
 from win32com.shell import shellcon
 
-from windows_mcp.filesystem import recycle
+from winaloft_mcp.filesystem import recycle
 
 
 @pytest.fixture

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check translated tool descriptions in src/windows_mcp/language/ against en.json.
+"""Check translated tool descriptions in src/winaloft_mcp/language/ against en.json.
 
 Every variant of a language file must translate the server instructions, every tool
 description and every parameter description, and keep each code-like token of the
@@ -18,7 +18,7 @@ import re
 import sys
 from pathlib import Path
 
-FOLDER = Path(__file__).resolve().parent.parent / "src" / "windows_mcp" / "language"
+FOLDER = Path(__file__).resolve().parent.parent / "src" / "winaloft_mcp" / "language"
 
 PATTERNS = [
     r"\b[A-Za-z_][A-Za-z0-9_]*=(?:\[[^\]]*\]|\"[^\"]*\"|'[^']*'|[^\s,;)]+)",  # key=value
@@ -30,7 +30,7 @@ PATTERNS = [
     r"\b(?:Ctrl|Shift|Alt|Win)(?:\+[A-Za-z]+)+\b",  # key chords
     r"\b(?:Home|End|Backspace|Enter)\b",  # key names
     r"\[[^\]\n]{1,40}\]",  # [x, y], [left, top, right, bottom]
-    r"~/\.windows-mcp/config\.toml|\[control\]|--[a-z][a-z-]+",
+    r"~/\.winaloft-mcp/config\.toml|\[control\]|--[a-z][a-z-]+",
     r"%[A-Z]+%",
     r"\b\d+(?:\.\d+)?(?:x\d+)?\b",  # numbers, 1920x1080
 ]

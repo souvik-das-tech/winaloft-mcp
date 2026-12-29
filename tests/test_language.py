@@ -18,16 +18,16 @@ import pytest
 from click.testing import CliRunner
 from fastmcp import Client, FastMCP
 
-from windows_mcp import __main__ as cli
-from windows_mcp import language
-from windows_mcp.infrastructure.config import (
+from winaloft_mcp import __main__ as cli
+from winaloft_mcp import language
+from winaloft_mcp.infrastructure.config import (
     ControlConfig,
     ServerConfig,
-    WindowsMCPConfig,
+    WinAloftMCPConfig,
     load_config,
     write_config,
 )
-from windows_mcp.tools import register_all
+from winaloft_mcp.tools import register_all
 
 ZH = {
     "language": "zh",
@@ -87,7 +87,7 @@ def test_every_english_tag_changes_nothing(tag: str) -> None:
 
 
 def test_a_language_without_a_file_changes_nothing() -> None:
-    assert not resources.files("windows_mcp.language").joinpath("it.json").is_file()
+    assert not resources.files("winaloft_mcp.language").joinpath("it.json").is_file()
 
     assert language.text_for("it-IT") is None
 
@@ -158,7 +158,7 @@ def test_parameter_descriptions_fall_back_one_by_one(files) -> None:
 def test_apply_changes_what_a_client_sees(files) -> None:
     files["zh"] = copy.deepcopy(ZH)
     files["zh"]["variants"][0]["tools"]["Notification"] = {"params": {"title": "标题"}}
-    mcp = FastMCP("windows-mcp", instructions=cli.instructions)
+    mcp = FastMCP("winaloft-mcp", instructions=cli.instructions)
     register_all(mcp, get_desktop=lambda: None, get_analytics=lambda: None)
     cli._apply_tool_filter(mcp, None, ["Type"])
 
@@ -180,7 +180,7 @@ def test_apply_changes_what_a_client_sees(files) -> None:
 
 def test_shipped_language_files_are_well_formed() -> None:
     en = english()["tools"]
-    folder = resources.files("windows_mcp.language")
+    folder = resources.files("winaloft_mcp.language")
     names = [entry.name for entry in folder.iterdir() if entry.name.endswith(".json")]
     assert "en.json" in names
     for name in names:
@@ -264,11 +264,11 @@ def test_config_language(tmp_path: Path) -> None:
     assert load_config(path).server.language == "zh-CN"
 
     out = tmp_path / "out.toml"
-    write_config(WindowsMCPConfig(server=ServerConfig(language="zh-TW")), out)
+    write_config(WinAloftMCPConfig(server=ServerConfig(language="zh-TW")), out)
     assert load_config(out).server.language == "zh-TW"
-    write_config(WindowsMCPConfig(), out)
+    write_config(WinAloftMCPConfig(), out)
     assert "language" not in out.read_text(encoding="utf-8")
-    write_config(WindowsMCPConfig(server=ServerConfig(language="auto")), out)
+    write_config(WinAloftMCPConfig(server=ServerConfig(language="auto")), out)
     assert load_config(out).server.language == "auto"
 
 
@@ -296,7 +296,7 @@ def serve(monkeypatch, tmp_path):
         result = CliRunner().invoke(
             cli.main,
             ["serve", *(["--config", str(path)] if config else []), *args],
-            env={"WINDOWS_MCP_LANGUAGE": None, **(env or {})},
+            env={"WINALOFT_MCP_LANGUAGE": None, **(env or {})},
         )
         return result, captured
 
@@ -308,15 +308,15 @@ def serve(monkeypatch, tmp_path):
     [
         ([], {}, False, "en"),  # default: English, whatever the display language
         # The extension passes its empty default; with no config.toml that is English too.
-        ([], {"WINDOWS_MCP_LANGUAGE": ""}, False, "en"),
+        ([], {"WINALOFT_MCP_LANGUAGE": ""}, False, "en"),
         # "auto" opts in to the Windows display language.
-        ([], {"WINDOWS_MCP_LANGUAGE": "auto"}, False, "ja-JP"),
+        ([], {"WINALOFT_MCP_LANGUAGE": "auto"}, False, "ja-JP"),
         (["--language", "auto"], {}, False, "ja-JP"),
         ([], {}, True, "zh-CN"),  # config file
-        ([], {"WINDOWS_MCP_LANGUAGE": "zh-TW"}, True, "zh-TW"),  # env over config
+        ([], {"WINALOFT_MCP_LANGUAGE": "zh-TW"}, True, "zh-TW"),  # env over config
         # The extension passes its empty default; that must not hide config.toml.
-        ([], {"WINDOWS_MCP_LANGUAGE": ""}, True, "zh-CN"),
-        (["--language", "en"], {"WINDOWS_MCP_LANGUAGE": "zh-TW"}, True, "en"),  # CLI over env
+        ([], {"WINALOFT_MCP_LANGUAGE": ""}, True, "zh-CN"),
+        (["--language", "en"], {"WINALOFT_MCP_LANGUAGE": "zh-TW"}, True, "en"),  # CLI over env
         (["--language", "auto"], {}, True, "ja-JP"),
     ],
 )

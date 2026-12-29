@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from windows_mcp.infrastructure.config import (
+from winaloft_mcp.infrastructure.config import (
     ControlConfig,
-    WindowsMCPConfig,
+    WinAloftMCPConfig,
     load_config,
     write_config,
 )
@@ -16,7 +16,7 @@ def test_default_control_thresholds():
 
 
 def test_control_thresholds_round_trip(tmp_path: Path):
-    config = WindowsMCPConfig()
+    config = WinAloftMCPConfig()
     config.control.mouse_takeover_units = 240
     config.control.mouse_takeover_pixels = 180
     config.control.enabled = False
@@ -62,13 +62,13 @@ def test_control_enabled_requires_boolean(tmp_path, value):
 
 def test_control_defaults_omitted_on_write(tmp_path):
     path = tmp_path / "config.toml"
-    write_config(WindowsMCPConfig(), path)
+    write_config(WinAloftMCPConfig(), path)
     assert "[control]" not in path.read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("policy", ["relaxed", "balanced", "strict"])
 def test_policy_round_trip(tmp_path, policy):
-    cfg = WindowsMCPConfig()
+    cfg = WinAloftMCPConfig()
     cfg.control.policy = policy
     path = tmp_path / "policy.toml"
     write_config(cfg, path)

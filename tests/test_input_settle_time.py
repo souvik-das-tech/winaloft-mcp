@@ -10,10 +10,10 @@ from unittest.mock import Mock
 
 import pytest
 
-from windows_mcp.desktop import service
-from windows_mcp.desktop.control_ledger import InputLedger
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.uia import core
+from winaloft_mcp.desktop import service
+from winaloft_mcp.desktop.control_ledger import InputLedger
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.uia import core
 
 
 @pytest.fixture

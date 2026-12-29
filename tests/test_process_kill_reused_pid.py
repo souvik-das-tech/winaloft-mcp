@@ -17,7 +17,7 @@ from pathlib import Path
 import psutil
 import pytest
 
-from windows_mcp.process.service import kill_process
+from winaloft_mcp.process.service import kill_process
 
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="Windows process names")
 

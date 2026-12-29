@@ -5,10 +5,10 @@ from unittest.mock import MagicMock
 import pytest
 from PIL import Image
 
-from windows_mcp.desktop import service
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.tree.views import BoundingBox, TreeState
-from windows_mcp.uia import Rect
+from winaloft_mcp.desktop import service
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.tree.views import BoundingBox, TreeState
+from winaloft_mcp.uia import Rect
 
 
 @pytest.mark.parametrize(

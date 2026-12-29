@@ -1,0 +1,20 @@
+{
+  "name": "winaloft-mcp",
+  "version": "0.1.0",
+  "description": "Skills and MCP packaging for WinAloft-MCP: automate Windows desktops with Screenshot, Snapshot, Click, Type, App, FileSystem, and related tools.",
+  "author": {
+    "name": "WinAloft-MCP contributors",
+    "url": "https://github.com/souvik-das-tech/winaloft-mcp"
+  },
+  "homepage": "https://github.com/souvik-das-tech/winaloft-mcp",
+  "repository": "https://github.com/souvik-das-tech/winaloft-mcp",
+  "license": "MIT",
+  "keywords": [
+    "windows",
+    "mcp",
+    "desktop",
+    "automation",
+    "ui-automation",
+    "ai-agent"
+  ]
+}

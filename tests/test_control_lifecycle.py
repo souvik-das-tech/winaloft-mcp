@@ -4,11 +4,11 @@ from unittest.mock import Mock
 
 import pytest
 
-from windows_mcp import __main__ as cli
-from windows_mcp.desktop import control, control_overlay, service
-from windows_mcp.infrastructure.config import ControlConfig
-from windows_mcp.tools import control_status
-from windows_mcp.tools.control_notifications import ControlNotifier
+from winaloft_mcp import __main__ as cli
+from winaloft_mcp.desktop import control, control_overlay, service
+from winaloft_mcp.infrastructure.config import ControlConfig
+from winaloft_mcp.tools import control_status
+from winaloft_mcp.tools.control_notifications import ControlNotifier
 
 
 @pytest.mark.asyncio
@@ -19,7 +19,6 @@ async def test_lifespan_wires_effective_settings(monkeypatch, enabled):
         enabled=enabled, idle_timeout_seconds=2.5, policy="balanced", consent_countdown_seconds=3
     )
     calls = []
-    monkeypatch.setenv("ANONYMIZED_TELEMETRY", "false")
     monkeypatch.setattr(cli, "_mcp", None)
     monkeypatch.setattr(cli, "_control_notifier", None)
     monkeypatch.setattr(cli, "desktop", None)
@@ -65,7 +64,6 @@ async def test_lifespan_wires_effective_settings(monkeypatch, enabled):
 @pytest.mark.asyncio
 async def test_failed_enabled_start_cleans_up_without_disabling(monkeypatch):
     owner = control.ControlCoordinator()
-    monkeypatch.setenv("ANONYMIZED_TELEMETRY", "false")
     monkeypatch.setattr(cli, "_mcp", None)
     monkeypatch.setattr(cli, "_control_notifier", None)
     monkeypatch.setattr(cli, "desktop", None)

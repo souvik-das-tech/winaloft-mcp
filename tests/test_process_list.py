@@ -14,9 +14,9 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from windows_mcp.process import service, snapshot
-from windows_mcp.process.service import list_processes
-from windows_mcp.process.snapshot import ProcessSample
+from winaloft_mcp.process import service, snapshot
+from winaloft_mcp.process.service import list_processes
+from winaloft_mcp.process.snapshot import ProcessSample
 
 
 class FakeProcess:
@@ -89,7 +89,7 @@ def test_process_tool_reports_a_bad_limit_as_an_error(processes: list[FakeProces
     from fastmcp import FastMCP
     from fastmcp.exceptions import ToolError
 
-    from windows_mcp.tools import process as process_tool
+    from winaloft_mcp.tools import process as process_tool
 
     mcp = FastMCP("t")
     process_tool.register(mcp, get_desktop=lambda: None, get_analytics=lambda: None)

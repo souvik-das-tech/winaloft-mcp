@@ -6,9 +6,9 @@ from types import SimpleNamespace
 import pytest
 from fastmcp import Client, FastMCP
 
-from windows_mcp.desktop import control
-from windows_mcp.desktop.control_ledger import InputUnavailable
-from windows_mcp.tools.control_notifications import ControlNotifier, ControlToolGate
+from winaloft_mcp.desktop import control
+from winaloft_mcp.desktop.control_ledger import InputUnavailable
+from winaloft_mcp.tools.control_notifications import ControlNotifier, ControlToolGate
 
 
 @pytest.fixture

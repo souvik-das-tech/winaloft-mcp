@@ -16,9 +16,9 @@ from types import SimpleNamespace
 import pytest
 from fastmcp import Client, FastMCP
 
-from windows_mcp import notifications
-from windows_mcp.notifications import service
-from windows_mcp.tools import notification
+from winaloft_mcp import notifications
+from winaloft_mcp.notifications import service
+from winaloft_mcp.tools import notification
 
 POWERSHELL_APP_ID = r"{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe"
 

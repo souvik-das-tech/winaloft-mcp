@@ -9,8 +9,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-import windows_mcp.desktop.service as service
-from windows_mcp.desktop.service import Desktop
+import winaloft_mcp.desktop.service as service
+from winaloft_mcp.desktop.service import Desktop
 
 
 def _desktop(monkeypatch):

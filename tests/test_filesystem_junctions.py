@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from windows_mcp.filesystem import service
+from winaloft_mcp.filesystem import service
 
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="Windows junctions")
 

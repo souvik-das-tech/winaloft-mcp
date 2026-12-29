@@ -9,14 +9,14 @@ import time
 import pytest
 from fastmcp import Client, FastMCP
 
-from windows_mcp.desktop.control import ControlCoordinator
-from windows_mcp.infrastructure.thread_affinity import (
+from winaloft_mcp.desktop.control import ControlCoordinator
+from winaloft_mcp.infrastructure.thread_affinity import (
     UIAWorkerBusyError,
     run_uia_affine,
     uia_worker_status,
 )
-from windows_mcp.tools.control_notifications import ControlNotifier, ControlToolGate
-from windows_mcp.tools.control_status import register as register_control_status
+from winaloft_mcp.tools.control_notifications import ControlNotifier, ControlToolGate
+from winaloft_mcp.tools.control_status import register as register_control_status
 
 
 async def test_cancelled_uia_call_sets_abandoned_and_rejects_queueing():
@@ -102,7 +102,7 @@ async def test_control_status_reports_ui_busy_and_releases_lease_on_busy_error(m
     owner = ControlCoordinator()
     owner._state = "ready"
     owner._suppress = True
-    monkeypatch.setattr("windows_mcp.tools.control_status.get_controller", lambda: owner)
+    monkeypatch.setattr("winaloft_mcp.tools.control_status.get_controller", lambda: owner)
 
     mcp = FastMCP("worker-status-test")
     mcp.add_middleware(ControlToolGate(owner, ControlNotifier(owner)))

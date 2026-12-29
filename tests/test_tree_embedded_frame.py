@@ -17,10 +17,10 @@ from unittest.mock import MagicMock
 import pytest
 import win32gui
 
-from windows_mcp.tree import service as tree_service
-from windows_mcp.tree.budget import TreeElementBudget
-from windows_mcp.tree.views import BoundingBox, TreeState
-from windows_mcp.uia import (
+from winaloft_mcp.tree import service as tree_service
+from winaloft_mcp.tree.budget import TreeElementBudget
+from winaloft_mcp.tree.views import BoundingBox, TreeState
+from winaloft_mcp.uia import (
     ButtonControl,
     Control,
     DocumentControl,
@@ -103,8 +103,8 @@ def _frame(
 def _capture(
     monkeypatch: pytest.MonkeyPatch, page: list[MagicMock], scroll_percent: float | None = None
 ) -> TreeState:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
-    monkeypatch.delenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", raising=False)
     document = _document(PAGE, page, scroll_percent)
     window = _element(WindowControl, "Checkout", Rect(0, 0, 1280, 800), children=[document])
     tree = object.__new__(tree_service.Tree)

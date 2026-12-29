@@ -5,7 +5,7 @@ Covers the pieces of the change:
     to the v1 CUIAutomation client when that fails;
   * ERROR_TIMEOUT (0x800705B4) is a typed UIATimeoutError, and is_timeout_exception() recognises
     both typed and raw COMError timeouts;
-  * WINDOWS_MCP_UIA_*_TIMEOUT_MS parsing;
+  * WINALOFT_MCP_UIA_*_TIMEOUT_MS parsing;
   * Tree.get_window_wise_nodes() reports a timed-out window as failed after ONE attempt, without
     the backoff retries and without the extra ControlFromHandle(...).Name lookup;
   * CachedControlHelper.get_cached_children() does not pay a timeout twice via its uncached fallback;
@@ -18,7 +18,7 @@ from unittest import mock
 
 from _ctypes import COMError
 
-from windows_mcp.uia import (
+from winaloft_mcp.uia import (
     UIAError,
     UIADeadElementError,
     UIATimeoutError,
@@ -27,16 +27,16 @@ from windows_mcp.uia import (
     is_timeout_error,
     is_timeout_exception,
 )
-from windows_mcp.uia import core as uia_core
-from windows_mcp.uia.core import (
+from winaloft_mcp.uia import core as uia_core
+from winaloft_mcp.uia.core import (
     DEFAULT_UIA_CONNECTION_TIMEOUT_MS,
     DEFAULT_UIA_TRANSACTION_TIMEOUT_MS,
     _uia_timeout_ms,
 )
-from windows_mcp.tree import service as tree_service
-from windows_mcp.tree.budget import TreeElementBudget
-from windows_mcp.tree.cache_utils import CachedControlHelper
-from windows_mcp.desktop.service import Desktop
+from winaloft_mcp.tree import service as tree_service
+from winaloft_mcp.tree.budget import TreeElementBudget
+from winaloft_mcp.tree.cache_utils import CachedControlHelper
+from winaloft_mcp.desktop.service import Desktop
 
 ERROR_TIMEOUT = -2147023436  # 0x800705B4
 
@@ -122,7 +122,7 @@ def test_client_uses_cuiautomation8_with_configured_timeouts():
         created.append((progid, interface))
         return SimpleNamespace(ConnectionTimeout=None, TransactionTimeout=None)
 
-    env = {"WINDOWS_MCP_UIA_CONNECTION_TIMEOUT_MS": "1500", "WINDOWS_MCP_UIA_TRANSACTION_TIMEOUT_MS": "7000"}
+    env = {"WINALOFT_MCP_UIA_CONNECTION_TIMEOUT_MS": "1500", "WINALOFT_MCP_UIA_TRANSACTION_TIMEOUT_MS": "7000"}
     with mock.patch.object(uia_core.comtypes.client, "CreateObject", create_object), \
             mock.patch.dict(os.environ, env):
         client = _bare_client()._create_client()
@@ -326,7 +326,7 @@ def test_active_window_still_retries_transient_errors():
 
 
 def test_window_pattern_wait_for_input_idle_returns_com_bool():
-    from windows_mcp.uia.patterns import WindowPattern
+    from winaloft_mcp.uia.patterns import WindowPattern
 
     # comtypes unwraps IUIAutomationWindowPattern::WaitForInputIdle's [out, retval] BOOL
     # (1 = idle reached, 0 = timed out) rather than returning the HRESULT S_OK (0).
@@ -341,10 +341,10 @@ def test_window_pattern_wait_for_input_idle_returns_com_bool():
 
 
 def test_create_pattern_supports_selection_pattern2():
-    from windows_mcp.uia import controls as uia_controls
-    from windows_mcp.uia import patterns as uia_patterns
-    from windows_mcp.uia.enums import PatternId
-    from windows_mcp.uia.patterns import CreatePattern, PatternConstructors, SelectionPattern2
+    from winaloft_mcp.uia import controls as uia_controls
+    from winaloft_mcp.uia import patterns as uia_patterns
+    from winaloft_mcp.uia.enums import PatternId
+    from winaloft_mcp.uia.patterns import CreatePattern, PatternConstructors, SelectionPattern2
 
     sentinel_iface = object()
     queried_com_pattern = SimpleNamespace(CurrentItemCount=7)
@@ -381,8 +381,8 @@ def test_create_pattern_supports_selection_pattern2():
 
 
 def test_control_double_click_skips_when_bounding_rect_is_empty():
-    from windows_mcp.uia import controls as uia_controls
-    from windows_mcp.uia.core import Rect
+    from winaloft_mcp.uia import controls as uia_controls
+    from winaloft_mcp.uia.core import Rect
 
     for empty_rect in (Rect(10, 20, 10, 50), Rect(10, 20, 50, 20), Rect(0, 0, 0, 0)):
         ctrl = uia_controls.Control.__new__(uia_controls.Control)
@@ -407,8 +407,8 @@ def test_control_double_click_skips_when_bounding_rect_is_empty():
 
 
 def test_control_double_click_clicks_resolved_inner_position():
-    from windows_mcp.uia import controls as uia_controls
-    from windows_mcp.uia.core import Rect
+    from winaloft_mcp.uia import controls as uia_controls
+    from winaloft_mcp.uia.core import Rect
 
     ctrl = uia_controls.Control.__new__(uia_controls.Control)
     with (

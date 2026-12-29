@@ -1,6 +1,6 @@
 import pytest
 
-from windows_mcp.tree.budget import (
+from winaloft_mcp.tree.budget import (
     DEFAULT_MAX_TREE_ELEMENTS,
     MAX_TREE_ELEMENTS_CEILING,
     TreeElementBudget,
@@ -64,24 +64,24 @@ class TestResolveMaxTreeElements:
 
     def test_default_when_blank(self):
         assert (
-            resolve_max_tree_elements({"WINDOWS_MCP_MAX_TREE_ELEMENTS": "  "})
+            resolve_max_tree_elements({"WINALOFT_MCP_MAX_TREE_ELEMENTS": "  "})
             == DEFAULT_MAX_TREE_ELEMENTS
         )
 
     def test_valid_override(self):
-        assert resolve_max_tree_elements({"WINDOWS_MCP_MAX_TREE_ELEMENTS": "150"}) == 150
+        assert resolve_max_tree_elements({"WINALOFT_MCP_MAX_TREE_ELEMENTS": "150"}) == 150
 
     def test_invalid_value_falls_back_to_default(self):
         assert (
-            resolve_max_tree_elements({"WINDOWS_MCP_MAX_TREE_ELEMENTS": "not-a-number"})
+            resolve_max_tree_elements({"WINALOFT_MCP_MAX_TREE_ELEMENTS": "not-a-number"})
             == DEFAULT_MAX_TREE_ELEMENTS
         )
 
     def test_zero_falls_back_to_default(self):
-        assert resolve_max_tree_elements({"WINDOWS_MCP_MAX_TREE_ELEMENTS": "0"}) == DEFAULT_MAX_TREE_ELEMENTS
+        assert resolve_max_tree_elements({"WINALOFT_MCP_MAX_TREE_ELEMENTS": "0"}) == DEFAULT_MAX_TREE_ELEMENTS
 
     def test_negative_falls_back_to_default(self):
-        assert resolve_max_tree_elements({"WINDOWS_MCP_MAX_TREE_ELEMENTS": "-5"}) == DEFAULT_MAX_TREE_ELEMENTS
+        assert resolve_max_tree_elements({"WINALOFT_MCP_MAX_TREE_ELEMENTS": "-5"}) == DEFAULT_MAX_TREE_ELEMENTS
 
 
 class TestPerCallOverride:
@@ -89,7 +89,7 @@ class TestPerCallOverride:
 
     def test_requested_limit_wins_over_the_environment(self):
         assert (
-            resolve_max_tree_elements({"WINDOWS_MCP_MAX_TREE_ELEMENTS": "150"}, requested=42) == 42
+            resolve_max_tree_elements({"WINALOFT_MCP_MAX_TREE_ELEMENTS": "150"}, requested=42) == 42
         )
 
     def test_requested_limit_wins_over_the_default(self):
@@ -103,18 +103,18 @@ class TestPerCallOverride:
 
     def test_higher_environment_value_is_the_ceiling(self):
         assert (
-            resolve_max_tree_elements({"WINDOWS_MCP_MAX_TREE_ELEMENTS": "5000"}, requested=9000)
+            resolve_max_tree_elements({"WINALOFT_MCP_MAX_TREE_ELEMENTS": "5000"}, requested=9000)
             == 5000
         )
 
     def test_a_lowered_environment_value_is_not_raised_by_a_request(self):
         assert (
-            resolve_max_tree_elements({"WINDOWS_MCP_MAX_TREE_ELEMENTS": "100"}, requested=500)
+            resolve_max_tree_elements({"WINALOFT_MCP_MAX_TREE_ELEMENTS": "100"}, requested=500)
             == 100
         )
 
     def test_none_keeps_the_environment(self, monkeypatch):
-        monkeypatch.setenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", "12")
+        monkeypatch.setenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", "12")
         assert resolve_max_tree_elements(requested=None) == 12
 
     @pytest.mark.parametrize("requested", [0, -1, True, "50", 2.5])

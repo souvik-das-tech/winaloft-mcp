@@ -22,9 +22,9 @@ pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="Windows clipboa
 if sys.platform == "win32":
     import win32clipboard
 
-    from windows_mcp import uia
-    from windows_mcp.desktop import service
-    from windows_mcp.desktop.service import Desktop
+    from winaloft_mcp import uia
+    from winaloft_mcp.desktop import service
+    from winaloft_mcp.desktop.service import Desktop
 
 LONG_TEXT = "typed through the clipboard because it is long"
 DIB = struct.pack("<IiiHHIIiiII", 40, 2, 2, 1, 32, 0, 16, 0, 0, 0, 0) + bytes(range(16))

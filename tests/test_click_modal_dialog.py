@@ -11,9 +11,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from windows_mcp.desktop import service
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.tools.input import register
+from winaloft_mcp.desktop import service
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.tools.input import register
 
 SINGLE_MONITOR = (0, 0, 1920, 1080)
 MAIN_WINDOW = 0x1234

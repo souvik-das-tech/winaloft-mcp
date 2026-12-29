@@ -19,8 +19,8 @@ from unittest.mock import MagicMock
 import platformdirs
 import pytest
 
-from windows_mcp.powershell import service as powershell
-from windows_mcp.tools.filesystem import register
+from winaloft_mcp.powershell import service as powershell
+from winaloft_mcp.tools.filesystem import register
 
 
 class FakeMCP:
@@ -113,7 +113,7 @@ def test_read_uses_max_output_and_zero_disables_the_cap(file_system, desktop):
 
 
 def test_read_max_output_zero_still_stops_at_max_read_size(file_system, desktop, monkeypatch):
-    from windows_mcp.filesystem import service as filesystem_service
+    from winaloft_mcp.filesystem import service as filesystem_service
 
     monkeypatch.setattr(filesystem_service, "MAX_READ_SIZE", 1000)
     text = "".join(f"{n:05d} " + "z" * 90 + "\n" for n in range(1, 30))
@@ -229,7 +229,7 @@ def test_relative_paths_still_resolve_from_the_desktop(file_system, desktop, hom
 
 
 def test_recycle_does_not_resolve_drive_relative_paths_as_desktop(file_system, desktop, monkeypatch):
-    from windows_mcp.filesystem import recycle
+    from winaloft_mcp.filesystem import recycle
 
     move = MagicMock(return_value=None)
     monkeypatch.setattr(recycle, "_capacity", lambda root: 100)
@@ -244,7 +244,7 @@ def test_recycle_does_not_resolve_drive_relative_paths_as_desktop(file_system, d
 
 
 def test_recycle_reads_a_json_array_sent_as_a_string(file_system, desktop, monkeypatch, tmp_path):
-    from windows_mcp.filesystem import recycle
+    from winaloft_mcp.filesystem import recycle
 
     move = MagicMock(return_value=None)
     monkeypatch.setattr(recycle, "_capacity", lambda root: 100)
@@ -260,7 +260,7 @@ def test_recycle_reads_a_json_array_sent_as_a_string(file_system, desktop, monke
 
 
 def test_recycle_keeps_a_bracketed_file_name_as_one_path(file_system, desktop, monkeypatch):
-    from windows_mcp.filesystem import recycle
+    from winaloft_mcp.filesystem import recycle
 
     move = MagicMock(return_value=None)
     monkeypatch.setattr(recycle, "_capacity", lambda root: 100)
@@ -277,7 +277,7 @@ def test_recycle_keeps_a_bracketed_file_name_as_one_path(file_system, desktop, m
 def test_recycle_expands_variables_and_tilde_like_the_other_modes(
     file_system, desktop, home, monkeypatch
 ):
-    from windows_mcp.filesystem import recycle
+    from winaloft_mcp.filesystem import recycle
 
     move = MagicMock(return_value=None)
     monkeypatch.setattr(recycle, "_capacity", lambda root: 100)

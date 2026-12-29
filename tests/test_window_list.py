@@ -11,11 +11,11 @@ from types import SimpleNamespace
 import pytest
 import win32con
 
-from windows_mcp.desktop import window_list
-from windows_mcp.desktop.views import Status
-from windows_mcp.desktop.window_list import list_windows, windows_in_region, windows_to_string
-from windows_mcp.tree.views import BoundingBox
-from windows_mcp.uia import DisplayInfo, Rect
+from winaloft_mcp.desktop import window_list
+from winaloft_mcp.desktop.views import Status
+from winaloft_mcp.desktop.window_list import list_windows, windows_in_region, windows_to_string
+from winaloft_mcp.tree.views import BoundingBox
+from winaloft_mcp.uia import DisplayInfo, Rect
 
 OWN_PID = 4242
 OVERLAPPED = win32con.WS_OVERLAPPEDWINDOW
@@ -96,7 +96,7 @@ class FakeDesktop:
         monkeypatch.setattr(
             window_list, "_process_name", lambda pid, _: self.process_names.get(pid, "app.exe")
         )
-        monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+        monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
 
     def __getitem__(self, handle: int) -> FakeWindow:
         everything = [*self.windows, *(c for w in self.windows for c in w.children.values())]
@@ -141,7 +141,7 @@ def test_windows_are_listed_front_to_back(desktop: FakeDesktop) -> None:
         pytest.param(FakeWindow(1, cloaked=True), id="other-virtual-desktop-or-suspended"),
         pytest.param(FakeWindow(1, pid=OWN_PID), id="overlay-of-this-server"),
         pytest.param(
-            FakeWindow(1, class_name="WindowsMCPControl_0_top_1bf"), id="overlay-of-another-server"
+            FakeWindow(1, class_name="WinAloftMCPControl_0_top_1bf"), id="overlay-of-another-server"
         ),
         pytest.param(FakeWindow(1, rect=(0, 0, 16, 16)), id="tiny-helper"),
         pytest.param(FakeWindow(1, class_name="Progman"), id="wallpaper"),
@@ -238,7 +238,7 @@ def test_what_hides_a_window(desktop: FakeDesktop, front: FakeWindow, share: int
 def test_excluded_process_is_not_listed_but_still_covers(
     desktop: FakeDesktop, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_EXCLUDE_PROCESSES", "Code.exe")
+    monkeypatch.setenv("WINALOFT_MCP_EXCLUDE_PROCESSES", "Code.exe")
     desktop.process_names = {7: "code.exe"}
     desktop.windows = [FakeWindow(1, pid=7, title="secret.env"), FakeWindow(2)]
 
@@ -309,7 +309,7 @@ def test_store_app_is_listed_with_its_own_process(desktop: FakeDesktop, minimize
 def test_store_app_is_left_out_if_its_frame_or_the_app_is_excluded(
     desktop: FakeDesktop, monkeypatch: pytest.MonkeyPatch, excluded: str
 ) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_EXCLUDE_PROCESSES", excluded)
+    monkeypatch.setenv("WINALOFT_MCP_EXCLUDE_PROCESSES", excluded)
     core = FakeWindow(2, title="Calculator", class_name="Windows.UI.Core.CoreWindow", pid=20)
     frame = FakeWindow(1, title="Calculator", class_name="ApplicationFrameWindow", pid=10)
     frame.children = {core.class_name: core}

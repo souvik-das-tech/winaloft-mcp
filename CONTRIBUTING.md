@@ -1,6 +1,6 @@
-# Contributing to Windows-MCP
+# Contributing to WinAloft-MCP
 
-Thank you for your interest in contributing to Windows-MCP! We welcome contributions from the community to help make this project better. This document provides guidelines and instructions for contributing.
+Thank you for your interest in contributing to WinAloft-MCP! We welcome contributions from the community to help make this project better. This document provides guidelines and instructions for contributing.
 
 ## Table of Contents
 
@@ -50,19 +50,19 @@ Before you begin, ensure you have:
 
 1. **Fork the Repository**
    
-   Click the "Fork" button on the [Windows-MCP repository](https://github.com/CursorTouch/Windows-MCP) to create your own copy.
+   Click the "Fork" button on the [WinAloft-MCP repository](https://github.com/souvik-das-tech/winaloft-mcp) to create your own copy.
 
 2. **Clone Your Fork**
    
    ```bash
-   git clone https://github.com/YOUR_USERNAME/Windows-MCP.git
-   cd Windows-MCP
+   git clone https://github.com/YOUR_USERNAME/winaloft-mcp.git
+   cd winaloft-mcp
    ```
 
 3. **Add Upstream Remote**
    
    ```bash
-   git remote add upstream https://github.com/CursorTouch/Windows-MCP.git
+   git remote add upstream https://github.com/souvik-das-tech/winaloft-mcp.git
    ```
 
 4. **Install Dependencies**
@@ -74,7 +74,7 @@ Before you begin, ensure you have:
 5. **Verify Installation**
    
    ```bash
-   uv run windows-mcp --help
+   uv run winaloft-mcp --help
    ```
 
 ## Development Workflow
@@ -121,8 +121,8 @@ Before you begin, ensure you have:
 While we don't enforce a strict commit message format, please make your commits informative:
 
 **Good examples:**
-- `Add support for multi-monitor setups in State-Tool`
-- `Fix Click-Tool coordinate offset on high DPI displays`
+- `Add support for multi-monitor setups in Snapshot`
+- `Fix Click coordinate offset on high DPI displays`
 - `Update README with Perplexity Desktop installation steps`
 - `Refactor Desktop class to improve error handling`
 
@@ -218,13 +218,12 @@ When adding new features:
 **Example Test:**
 
 ```python
-import pytest
-from src.desktop.service import Desktop
+from winaloft_mcp.desktop.approval import DELETE, effect_of_press
 
-def test_click_tool_validates_coordinates():
-    """Test that click_tool raises ValueError for invalid coordinates."""
-    with pytest.raises(ValueError, match="exactly 2 integers"):
-        click_tool([100])  # Missing y coordinate
+
+def test_delete_button_is_risky():
+    """A button called Delete needs the user's yes."""
+    assert effect_of_press("Delete", "Button") == DELETE
 ```
 
 ## Pull Requests
@@ -255,10 +254,10 @@ def test_click_tool_validates_coordinates():
 
 3. **Create Pull Request**
    
-   - Go to the [Windows-MCP repository](https://github.com/CursorTouch/Windows-MCP)
+   - Go to the [WinAloft-MCP repository](https://github.com/souvik-das-tech/winaloft-mcp)
    - Click "New Pull Request"
    - Select your fork and branch
-   - Fill out the PR template with:
+   - Describe your change:
      - **Description**: What does this PR do?
      - **Motivation**: Why is this change needed?
      - **Testing**: How was this tested?
@@ -273,7 +272,7 @@ def test_click_tool_validates_coordinates():
 
 ### Review Process
 
-- Maintainers will review your PR within a few days
+- A maintainer will review your PR as soon as possible
 - You may be asked to make changes or provide clarification
 - Once approved, a maintainer will merge your PR
 - Your contribution will be acknowledged in release notes
@@ -300,9 +299,9 @@ Update relevant documentation files:
 
 When adding or modifying tools:
 
-1. Update the tool's `description` parameter in its module under `src/windows_mcp/tools/`
+1. Update the tool's `description` parameter in its module under `src/winaloft_mcp/tools/`
 2. Add appropriate `ToolAnnotations`
-3. Update the tools list in `README.md`
+3. Update the tools list in `docs/REFERENCE.md`, and the table in `README.md` for a new tool
 4. Update `manifest.json` if needed
 
 ## Reporting Issues
@@ -331,9 +330,7 @@ Include:
 
 **DO NOT** report security vulnerabilities through public GitHub issues.
 
-Instead, please:
-1. Email the maintainers at [jeogeoalukka@gmail.com](mailto:jeogeoalukka@gmail.com)
-2. Or use [GitHub Security Advisories](https://github.com/CursorTouch/Windows-MCP/security/advisories)
+Instead, use [GitHub Security Advisories](https://github.com/souvik-das-tech/winaloft-mcp/security/advisories)
 
 See our [Security Policy](SECURITY.md) for more details.
 
@@ -341,9 +338,7 @@ See our [Security Policy](SECURITY.md) for more details.
 
 Need help with your contribution?
 
-- **Discord**: Join our [Discord Community](https://discord.com/invite/Aue9Yj2VzS)
-- **Twitter/X**: Follow [@CursorTouch](https://x.com/CursorTouch)
-- **GitHub Discussions**: Ask questions in [Discussions](https://github.com/CursorTouch/Windows-MCP/discussions)
+- **GitHub Discussions**: Ask questions in [Discussions](https://github.com/souvik-das-tech/winaloft-mcp/discussions)
 - **Issues**: Open an issue for technical questions
 
 ## Types of Contributions
@@ -363,7 +358,7 @@ We welcome many types of contributions:
 - **Testing**: Add test cases or improve test coverage
 - **Bug Reports**: Report issues with detailed information
 - **Feature Requests**: Suggest new features or improvements
-- **Community Support**: Help others in Discord or Discussions
+- **Community Support**: Help others in Discussions
 - **Translations**: Help translate documentation (future)
 
 ## Recognition
@@ -375,10 +370,8 @@ Contributors are recognized in:
 
 ## License
 
-By contributing to Windows-MCP, you agree that your contributions will be licensed under the [MIT License](LICENSE.md).
+By contributing to WinAloft-MCP, you agree that your contributions will be licensed under the [MIT License](LICENSE.md). Changes to the files under Apache 2.0, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), are licensed under Apache 2.0. Only contribute code that you have the right to share, and add a notice there for code from other projects.
 
 ---
 
-Thank you for contributing to Windows-MCP! Your efforts help make this project better for everyone. 🙏
-
-Made with ❤️ by the CursorTouch community
+Thank you for contributing to WinAloft-MCP! Your efforts help make this project better for everyone. 🙏

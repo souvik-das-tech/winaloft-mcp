@@ -9,7 +9,7 @@ name="svchost.exe" returned 20 rows with 1 svchost.
 
 import pytest
 
-from windows_mcp.process.service import list_processes
+from winaloft_mcp.process.service import list_processes
 from tests.test_process_list import FakeProcess, patch_processes
 
 

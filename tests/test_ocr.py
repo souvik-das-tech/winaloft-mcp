@@ -11,8 +11,8 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image, ImageDraw, ImageFont
 
-from windows_mcp.ocr import service as ocr
-from windows_mcp.ocr.service import OcrLine, OcrResult, OcrWord
+from winaloft_mcp.ocr import service as ocr
+from winaloft_mcp.ocr.service import OcrLine, OcrResult, OcrWord
 
 
 def _result() -> OcrResult:
@@ -85,7 +85,7 @@ def test_a_missing_extra_explains_the_install_step(monkeypatch) -> None:
 
     message = str(excinfo.value)
     assert "uv sync --extra ocr" in message
-    assert 'uvx --from "windows-mcp[ocr]" windows-mcp' in message
+    assert 'uvx --from "winaloft-mcp[ocr] @ git+https://github.com/souvik-das-tech/winaloft-mcp"' in message
 
 
 def test_an_unknown_language_names_the_installed_ones(monkeypatch) -> None:
@@ -164,7 +164,7 @@ def _engine_ready() -> bool:
 @pytest.mark.skipif(not _engine_ready(), reason="Windows OCR engine or ocr extra unavailable")
 def test_reads_large_text_from_a_rendered_image() -> None:
     # Also the regression test for the STA deadlock: by this point the tool tests
-    # above have imported windows_mcp.uia, so this thread is a COM STA, exactly
+    # above have imported winaloft_mcp.uia, so this thread is a COM STA, exactly
     # the condition that used to hang recognize().
     image = Image.new("RGB", (900, 220), "white")
     font = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 64)

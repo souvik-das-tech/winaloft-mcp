@@ -17,7 +17,7 @@ import psutil
 import pytest
 from click.testing import CliRunner
 
-import windows_mcp.__main__ as cli
+import winaloft_mcp.__main__ as cli
 
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="Task Scheduler")
 
@@ -49,7 +49,7 @@ def _is_listening(port: int) -> bool:
     return True
 
 
-# Starts the server like uvx and windows-mcp.exe do: each program has other arguments in front.
+# Starts the server like uvx and winaloft-mcp.exe do: each program has other arguments in front.
 LAUNCHER = """
 import subprocess, sys
 subprocess.run([sys.executable, *sys.argv[2:]] if sys.argv[1] == "--from" else sys.argv[1:])

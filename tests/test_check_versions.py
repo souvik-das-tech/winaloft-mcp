@@ -25,8 +25,8 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PLUGIN_FILES = (
-    "plugins/windows-mcp/.claude-plugin/plugin.json",
-    "plugins/windows-mcp/.codex-plugin/plugin.json",
+    "plugins/winaloft-mcp/.claude-plugin/plugin.json",
+    "plugins/winaloft-mcp/.codex-plugin/plugin.json",
 )
 VERSIONED_FILES = ("pyproject.toml", "uv.lock", "manifest.json", "server.json", *PLUGIN_FILES)
 
@@ -64,7 +64,7 @@ class TestCollectVersions:
     def test_collects_every_checked_version(self, repo):
         assert set(check_versions.collect_versions(repo)) == {
             "pyproject.toml:project.version",
-            "uv.lock:windows-mcp",
+            "uv.lock:winaloft-mcp",
             "manifest.json:version",
             "server.json:packages[0].version",
             *(f"{name}:version" for name in PLUGIN_FILES),
@@ -127,8 +127,8 @@ class TestCheck:
         lock = repo / "uv.lock"
         lock.write_text(
             lock.read_text(encoding="utf-8").replace(
-                f'name = "windows-mcp"\nversion = "{current}"',
-                'name = "windows-mcp"\nversion = "0.8.2"',
+                f'name = "winaloft-mcp"\nversion = "{current}"',
+                'name = "winaloft-mcp"\nversion = "0.8.2"',
             ),
             encoding="utf-8",
         )

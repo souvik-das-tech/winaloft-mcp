@@ -12,9 +12,9 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 from starlette.testclient import TestClient
 
-import windows_mcp.__main__ as cli
-from windows_mcp.infrastructure.auth import AuthKeyMiddleware, OAuthOnlyMiddleware
-from windows_mcp.infrastructure.oauth import (
+import winaloft_mcp.__main__ as cli
+from winaloft_mcp.infrastructure.auth import AuthKeyMiddleware, OAuthOnlyMiddleware
+from winaloft_mcp.infrastructure.oauth import (
     OAuthStore,
     build_oauth_routes,
     build_protected_resource_metadata_url,
@@ -882,8 +882,8 @@ def test_serve_oauth_options_precedence_and_validation(monkeypatch, tmp_path):
         cli.main,
         ["serve", "--config", str(cfg_path)],
         env={
-            "WINDOWS_MCP_OAUTH_PUBLIC_URL": None,
-            "WINDOWS_MCP_OAUTH_ALLOWED_REDIRECT_URIS": None,
+            "WINALOFT_MCP_OAUTH_PUBLIC_URL": None,
+            "WINALOFT_MCP_OAUTH_ALLOWED_REDIRECT_URIS": None,
         },
     )
     assert res_toml.exit_code == 0, res_toml.output
@@ -896,8 +896,8 @@ def test_serve_oauth_options_precedence_and_validation(monkeypatch, tmp_path):
         cli.main,
         ["serve", "--config", str(cfg_path)],
         env={
-            "WINDOWS_MCP_OAUTH_PUBLIC_URL": "https://env.example.com/",
-            "WINDOWS_MCP_OAUTH_ALLOWED_REDIRECT_URIS": "https://env.example.com/cb",
+            "WINALOFT_MCP_OAUTH_PUBLIC_URL": "https://env.example.com/",
+            "WINALOFT_MCP_OAUTH_ALLOWED_REDIRECT_URIS": "https://env.example.com/cb",
         },
     )
     assert res_env.exit_code == 0, res_env.output
@@ -917,8 +917,8 @@ def test_serve_oauth_options_precedence_and_validation(monkeypatch, tmp_path):
             "https://cli.example.com/cb",
         ],
         env={
-            "WINDOWS_MCP_OAUTH_PUBLIC_URL": "https://env.example.com",
-            "WINDOWS_MCP_OAUTH_ALLOWED_REDIRECT_URIS": "https://env.example.com/cb",
+            "WINALOFT_MCP_OAUTH_PUBLIC_URL": "https://env.example.com",
+            "WINALOFT_MCP_OAUTH_ALLOWED_REDIRECT_URIS": "https://env.example.com/cb",
         },
     )
     assert res_cli.exit_code == 0, res_cli.output
@@ -963,7 +963,7 @@ def test_remote_options_require_credentials(monkeypatch, tmp_path, source, optio
     cfg = tmp_path / "config.toml"
     args = ["serve", "--config", str(cfg), "--transport", "streamable-http", "--host", "127.0.0.1"]
     env = {
-        f"WINDOWS_MCP_OAUTH_{key}": None
+        f"WINALOFT_MCP_OAUTH_{key}": None
         for key in ("CLIENT_ID", "CLIENT_SECRET", "PUBLIC_URL", "ALLOWED_REDIRECT_URIS")
     }
     lines = ["[security]"]
@@ -971,7 +971,7 @@ def test_remote_options_require_credentials(monkeypatch, tmp_path, source, optio
         if source == "cli":
             args.extend(["--" + key.replace("_", "-"), value])
         elif source == "env":
-            env["WINDOWS_MCP_" + key.upper()] = value
+            env["WINALOFT_MCP_" + key.upper()] = value
         elif key == "oauth_allowed_redirect_uris":
             lines.append(f'{key} = ["{value}"]')
         else:
@@ -1000,8 +1000,8 @@ def test_local_oauth_keeps_legacy_discovery(monkeypatch):
         cli.main,
         args,
         env={
-            "WINDOWS_MCP_OAUTH_PUBLIC_URL": None,
-            "WINDOWS_MCP_OAUTH_ALLOWED_REDIRECT_URIS": None,
+            "WINALOFT_MCP_OAUTH_PUBLIC_URL": None,
+            "WINALOFT_MCP_OAUTH_ALLOWED_REDIRECT_URIS": None,
         },
     )
     assert result.exit_code == 0, result.output

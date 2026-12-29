@@ -6,7 +6,7 @@ import uvicorn
 from fastmcp import FastMCP
 from starlette.testclient import TestClient
 
-from windows_mcp import __main__ as wm
+from winaloft_mcp import __main__ as wm
 
 CLIENT = "https://client.example.com"
 LOCAL_HOSTS = ["localhost", "127.0.0.1", "[::1]"]

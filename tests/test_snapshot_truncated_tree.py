@@ -18,18 +18,18 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-import windows_mcp.__main__ as main_module
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.desktop.views import Size, Status, Window
-from windows_mcp.tree.service import Tree
-from windows_mcp.tree.views import (
+import winaloft_mcp.__main__ as main_module
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop.views import Size, Status, Window
+from winaloft_mcp.tree.service import Tree
+from winaloft_mcp.tree.views import (
     BoundingBox,
     SemanticNode,
     TreeElementNode,
     _truncation_note,
 )
 
-SERVICE = "windows_mcp.desktop.service"
+SERVICE = "winaloft_mcp.desktop.service"
 NOTEPAD = 0x000A0F12  # has the focus
 TASKBAR = 0x00010136  # not an app window, so the tree walks it after the focused one
 
@@ -82,7 +82,7 @@ def get_nodes(
 
 @pytest.fixture
 def desktop(monkeypatch: pytest.MonkeyPatch) -> Iterator[Desktop]:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
     notepad = Window(
         name="Untitled - Notepad",
         is_browser=False,
@@ -107,7 +107,7 @@ def desktop(monkeypatch: pytest.MonkeyPatch) -> Iterator[Desktop]:
     monkeypatch.setattr(main_module, "desktop", desktop)
     with (
         patch(
-            "windows_mcp.tree.service.ControlFromHandle",
+            "winaloft_mcp.tree.service.ControlFromHandle",
             side_effect=lambda handle: SimpleNamespace(ClassName="Window"),
         ),
         patch.object(Tree, "get_nodes", get_nodes),
@@ -128,7 +128,7 @@ def snapshot_ui_tree() -> list[str]:
 def test_complete_tree_starts_at_column_0(
     desktop: Desktop, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", "500")
+    monkeypatch.setenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", "500")
 
     assert snapshot_ui_tree() == [
         "UI Tree:",
@@ -144,7 +144,7 @@ def test_truncated_tree_keeps_the_layout_of_a_complete_one(
     desktop: Desktop, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     # Room for one element: Notepad's button fills it, so the taskbar is not walked.
-    monkeypatch.setenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", "1")
+    monkeypatch.setenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", "1")
 
     assert snapshot_ui_tree() == [
         "UI Tree:",

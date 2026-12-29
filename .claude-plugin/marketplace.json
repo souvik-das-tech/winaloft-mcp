@@ -1,16 +1,16 @@
 {
-  "name": "windows-mcp",
-  "description": "Agent skills and MCP packaging for Windows-MCP desktop automation",
+  "name": "winaloft-mcp",
+  "description": "Agent skills and MCP packaging for WinAloft-MCP desktop automation",
   "owner": {
-    "name": "CursorTouch",
-    "url": "https://github.com/CursorTouch"
+    "name": "WinAloft-MCP contributors",
+    "url": "https://github.com/souvik-das-tech/winaloft-mcp"
   },
   "plugins": [
     {
-      "name": "windows-mcp",
-      "displayName": "Windows-MCP",
-      "source": "./plugins/windows-mcp",
-      "description": "Skills and MCP config for automating Windows desktops with the Windows-MCP server (Screenshot, Snapshot, Click, Type, and related tools).",
+      "name": "winaloft-mcp",
+      "displayName": "WinAloft-MCP",
+      "source": "./plugins/winaloft-mcp",
+      "description": "Skills and MCP config for automating Windows desktops with the WinAloft-MCP server (Screenshot, Snapshot, Click, Type, and related tools).",
       "category": "development",
       "keywords": [
         "windows",

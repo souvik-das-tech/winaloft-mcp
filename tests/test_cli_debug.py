@@ -1,6 +1,6 @@
-"""`serve` debug mode, switched on by --debug or by WINDOWS_MCP_DEBUG.
+"""`serve` debug mode, switched on by --debug or by WINALOFT_MCP_DEBUG.
 
-WINDOWS_MCP_DEBUG is also what the extension's "Debug Mode" setting sets
+WINALOFT_MCP_DEBUG is also what the extension's "Debug Mode" setting sets
 (manifest.json). Debug records must reach stderr; stdout carries the stdio
 JSON-RPC protocol.
 """
@@ -11,8 +11,8 @@ from contextlib import contextmanager
 import pytest
 from click.testing import CliRunner
 
-import windows_mcp.__main__ as cli
-from windows_mcp.__main__ import main
+import winaloft_mcp.__main__ as cli
+from winaloft_mcp.__main__ import main
 
 # Loggers whose level serve() changes in debug mode ("" is the root logger).
 _DEBUG_LOGGERS = ("", "uvicorn", "uvicorn.error", "uvicorn.access", "fastmcp")
@@ -53,13 +53,13 @@ def _unconfigured_logging():
 
 
 def _serve(monkeypatch, args=(), debug_env=None):
-    """Invoke serve with WINDOWS_MCP_DEBUG set to debug_env (None leaves it unset).
+    """Invoke serve with WINALOFT_MCP_DEBUG set to debug_env (None leaves it unset).
 
     Returns the result and the root logger's level and handlers as serve left them.
     """
     _prepare_serve(monkeypatch)
     with _unconfigured_logging() as root:
-        result = CliRunner().invoke(main, ["serve", *args], env={"WINDOWS_MCP_DEBUG": debug_env})
+        result = CliRunner().invoke(main, ["serve", *args], env={"WINALOFT_MCP_DEBUG": debug_env})
         return result, root.level, root.handlers[:]
 
 
@@ -69,7 +69,7 @@ def test_debug_env_var_logs_debug_records_to_stderr(monkeypatch, value):
 
     assert result.exit_code == 0, result.output
     assert level == logging.DEBUG
-    assert "Starting windows-mcp" in result.stderr
+    assert "Starting winaloft-mcp" in result.stderr
     assert result.stdout == ""
 
 
@@ -78,7 +78,7 @@ def test_debug_flag_logs_debug_records_to_stderr(monkeypatch):
 
     assert result.exit_code == 0, result.output
     assert level == logging.DEBUG
-    assert "Starting windows-mcp" in result.stderr
+    assert "Starting winaloft-mcp" in result.stderr
     assert result.stdout == ""
 
 
@@ -89,4 +89,4 @@ def test_logging_is_left_alone_without_debug_mode(monkeypatch, value):
     assert result.exit_code == 0, result.output
     assert level == logging.WARNING
     assert handlers == []
-    assert "Starting windows-mcp" not in result.stderr
+    assert "Starting winaloft-mcp" not in result.stderr

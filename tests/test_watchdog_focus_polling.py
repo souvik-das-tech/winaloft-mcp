@@ -15,8 +15,8 @@ import types
 import comtypes
 import pytest
 
-from windows_mcp.watchdog import service as watchdog_service
-from windows_mcp.watchdog.service import FAIL_THRESHOLD, WatchDog
+from winaloft_mcp.watchdog import service as watchdog_service
+from winaloft_mcp.watchdog.service import FAIL_THRESHOLD, WatchDog
 
 E_UNEXPECTED = -2147418113  # 0x8000FFFF
 

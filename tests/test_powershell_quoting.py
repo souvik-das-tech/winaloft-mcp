@@ -11,8 +11,8 @@ import sys
 
 import pytest
 
-from windows_mcp.powershell.service import PowerShellExecutor
-from windows_mcp.powershell.utils import ps_quote
+from winaloft_mcp.powershell.service import PowerShellExecutor
+from winaloft_mcp.powershell.utils import ps_quote
 
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="runs PowerShell")
 

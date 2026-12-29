@@ -25,8 +25,8 @@ from functools import partial
 
 import pytest
 
-from windows_mcp import registry
-from windows_mcp.powershell import PowerShellExecutor
+from winaloft_mcp import registry
+from winaloft_mcp.powershell import PowerShellExecutor
 
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="Windows registry")
 

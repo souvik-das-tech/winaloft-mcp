@@ -13,7 +13,7 @@ Snapshot/Screenshot capture nothing.
 import pytest
 from fastmcp import Client, FastMCP
 
-from windows_mcp.tools import app, snapshot
+from winaloft_mcp.tools import app, snapshot
 
 
 class FakeDesktop:
@@ -47,7 +47,7 @@ def captures(monkeypatch) -> list[dict[str, object]]:
 @pytest.fixture
 def server(monkeypatch, desktop, captures) -> FastMCP:
     # register() rebinds these module globals, which other tests reach through
-    # windows_mcp.__main__, so put them back afterwards.
+    # winaloft_mcp.__main__, so put them back afterwards.
     monkeypatch.setattr(snapshot, "state_tool", snapshot.state_tool)
     monkeypatch.setattr(snapshot, "screenshot_tool", snapshot.screenshot_tool)
     mcp = FastMCP("list-arguments")

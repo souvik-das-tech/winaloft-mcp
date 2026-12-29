@@ -1,24 +1,18 @@
 {
   "manifest_version": "0.4",
-  "name": "Windows-MCP",
-  "version": "0.9.1",
+  "name": "WinAloft-MCP",
+  "version": "0.1.0",
   "description": "MCP Server that enables Claude to interact with Windows OS",
-  "long_description": "Windows-MCP is an open-source project that enables seamless integration between AI agents and the Windows operating system. Acting as an MCP server, it bridges the gap between large language models (LLMs) and the Windows OS, allowing agents to perform tasks such as **file navigation, application control, UI interaction, QA testing, and more**.\n\n**KEY FEATURES**\n- **Seamless Windows Integration**: Interacts natively with Windows UI elements, opens applications, controls windows, simulates user input, and more.\n- **Use Any LLM (Vision Optional)**: Does not rely on traditional computer vision techniques or fine-tuned models. Works with any LLM, reducing complexity and setup time.\n- **Rich Toolset for UI Automation**: Includes tools for keyboard and mouse control, window management, and capturing window or UI state.\n- **Lightweight & Open-Source**: Minimal dependencies with full source code available under the MIT license.\n- **Customizable & Extendable**: Easily adapt or extend tools to suit custom automation workflows or AI integrations.\n- **Real-Time Interaction**: Typical latency between actions ranges from `0.2` to `0.9` seconds, depending on system load, active applications, and LLM inference speed.\n\n**MINIMUM REQUIREMENTS**\n- **Python 3.14+**\n",
+  "long_description": "WinAloft-MCP is an open-source project that enables seamless integration between AI agents and the Windows operating system. Acting as an MCP server, it bridges the gap between large language models (LLMs) and the Windows OS, allowing agents to perform tasks such as **file navigation, application control, UI interaction, QA testing, and more**.\n\n**KEY FEATURES**\n- **Seamless Windows Integration**: Interacts natively with Windows UI elements, opens applications, controls windows, simulates user input, and more.\n- **Use Any LLM (Vision Optional)**: Does not rely on traditional computer vision techniques or fine-tuned models. Works with any LLM, reducing complexity and setup time.\n- **Rich Toolset for UI Automation**: Includes tools for keyboard and mouse control, window management, and capturing window or UI state.\n- **Lightweight & Open-Source**: Minimal dependencies with full source code available under the MIT license.\n- **Customizable & Extendable**: Easily adapt or extend tools to suit custom automation workflows or AI integrations.\n- **Real-Time Interaction**: Typical latency between actions ranges from `0.2` to `0.9` seconds, depending on system load, active applications, and LLM inference speed.\n\n**MINIMUM REQUIREMENTS**\n- **Python 3.14+**\n",
   "author": {
-    "name": "CursorTouch",
-    "url": "https://cursortouch.com/"
+    "name": "WinAloft-MCP contributors",
+    "url": "https://github.com/souvik-das-tech/winaloft-mcp"
   },
-  "homepage": "https://cursortouch.com/",
-  "documentation": "https://github.com/CursorTouch/Windows-MCP",
-  "icon": "assets/logo.png",
-  "screenshots": [
-    "assets/screenshots/screenshot_1.png",
-    "assets/screenshots/screenshot_2.png",
-    "assets/screenshots/screenshot_3.png"
-  ],
+  "homepage": "https://github.com/souvik-das-tech/winaloft-mcp",
+  "documentation": "https://github.com/souvik-das-tech/winaloft-mcp",
   "server": {
     "type": "uv",
-    "entry_point": "src/windows_mcp/__main__.py",
+    "entry_point": "src/winaloft_mcp/__main__.py",
     "mcp_config": {
       "command": "uv",
       "args": [
@@ -27,29 +21,21 @@
         "run",
         "python",
         "-m",
-        "windows_mcp",
+        "winaloft_mcp",
         "serve"
       ],
       "env": {
         "UV_NO_SYNC": "1",
         "UV_CACHE_DIR": "${__dirname}/.uv-cache",
-        "ANONYMIZED_TELEMETRY": "${user_config.anonymized_telemetry}",
-        "WINDOWS_MCP_PROFILE_SNAPSHOT": "${user_config.profile_snapshot}",
-        "WINDOWS_MCP_SCREENSHOT_BACKEND": "${user_config.screenshot_backend}",
-        "WINDOWS_MCP_DEBUG": "${user_config.debug}",
-        "WINDOWS_MCP_WATCHDOG": "${user_config.watchdog}",
-        "WINDOWS_MCP_LANGUAGE": "${user_config.language}"
+        "WINALOFT_MCP_PROFILE_SNAPSHOT": "${user_config.profile_snapshot}",
+        "WINALOFT_MCP_SCREENSHOT_BACKEND": "${user_config.screenshot_backend}",
+        "WINALOFT_MCP_DEBUG": "${user_config.debug}",
+        "WINALOFT_MCP_WATCHDOG": "${user_config.watchdog}",
+        "WINALOFT_MCP_LANGUAGE": "${user_config.language}"
       }
     }
   },
   "user_config": {
-    "anonymized_telemetry": {
-      "type": "boolean",
-      "title": "Anonymized Telemetry",
-      "description": "Windows-MCP collects basic usage data to help improve the MCP server. No personal information, tool arguments, or tool outputs are tracked.",
-      "required": false,
-      "default": true
-    },
     "profile_snapshot": {
       "type": "boolean",
       "title": "Profile Snapshot Performance",
@@ -81,7 +67,7 @@
     "language": {
       "type": "string",
       "title": "Tool Description Language",
-      "description": "Language of the tool descriptions, server instructions and on-screen prompts, as a language tag such as 'zh-CN'. Leave empty for English (the default), or enter 'auto' to follow the Windows display language (or set [server] language in ~/.windows-mcp/config.toml). Missing translations fall back to English.",
+      "description": "Language of the tool descriptions, server instructions and on-screen prompts, as a language tag such as 'zh-CN'. Leave empty for English (the default), or enter 'auto' to follow the Windows display language (or set [server] language in ~/.winaloft-mcp/config.toml). Missing translations fall back to English.",
       "required": false,
       "default": ""
     }
@@ -120,12 +106,24 @@
       "description": "Performs mouse clicks at specified coordinates [x, y] or passing a UI element's label/id. Supports button types: 'left' for selection/activation, 'right' for context menus, 'middle'. Supports clicks: 0=hover only (no click), 1=single click (select/focus), 2=double click (open/activate). Provide either loc or label."
     },
     {
+      "name": "BackgroundClick",
+      "description": "Presses a button, link, checkbox, tab, menu or list item without moving the mouse or taking the keyboard, also in a covered window. A blue pointer shows the place."
+    },
+    {
+      "name": "BackgroundType",
+      "description": "Types into a text box without taking the mouse or keyboard, also in a covered window, and says what the box holds afterwards."
+    },
+    {
+      "name": "ShowNumbers",
+      "description": "Draws a number beside each clickable element on the screen, so that the user can pick one by saying its number."
+    },
+    {
       "name": "Type",
       "description": "Types text at specified coordinates [x, y] or passing a UI element's label/id. Set clear=True to clear existing text first, False to append. Set press_enter=True to submit after typing. Set caret_position to 'start' (beginning), 'end' (end), or 'idle' (default). Provide either loc or label. clear and press_enter accept only true or false. An empty text types nothing, so combine it with clear=True to just empty a field."
     },
     {
       "name": "Scroll",
-      "description": "Scrolls at coordinates [x, y], a UI element's label/id, or current mouse position if loc=None. Type: vertical (default) or horizontal. Direction: up/down for vertical, left/right for horizontal. wheel_times controls amount (1 wheel \u2248 3-5 lines). Use for navigating long content, lists, and web pages."
+      "description": "Scrolls at coordinates [x, y], a UI element's label/id, or current mouse position if loc=None. Type: vertical (default) or horizontal. Direction: up/down for vertical, left/right for horizontal. wheel_times controls amount (1 wheel ≈ 3-5 lines). Use for navigating long content, lists, and web pages."
     },
     {
       "name": "Move",
@@ -170,6 +168,10 @@
     {
       "name": "Registry",
       "description": "Accesses the Windows Registry. Use mode=\"get\" to read a value, mode=\"set\" to create/update a value, mode=\"delete\" to remove a value or key, mode=\"list\" to list values and sub-keys under a path."
+    },
+    {
+      "name": "Workflow",
+      "description": "Saves steps under a name and runs them again, or learns them by watching the user. Texts that differ each time become inputs."
     }
   ],
   "compatibility": {
@@ -187,9 +189,9 @@
     "mcp",
     "computer-use"
   ],
-  "license": "MIT",
+  "license": "MIT AND Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/CursorTouch/Windows-MCP"
+    "url": "https://github.com/souvik-das-tech/winaloft-mcp"
   }
 }

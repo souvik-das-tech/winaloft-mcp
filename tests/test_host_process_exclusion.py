@@ -5,33 +5,33 @@ from unittest.mock import MagicMock, Mock, patch
 
 import pytest
 
-import windows_mcp.uia as uia
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.desktop.views import DesktopState, Status, Window
-from windows_mcp.tools import _snapshot_helpers as helpers
-from windows_mcp.tools.input import _matches_wait_condition
-from windows_mcp.tree import host_process
-from windows_mcp.tree.budget import TreeElementBudget
-from windows_mcp.tree.service import Tree
-from windows_mcp.tree.views import BoundingBox, TreeState
+import winaloft_mcp.uia as uia
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop.views import DesktopState, Status, Window
+from winaloft_mcp.tools import _snapshot_helpers as helpers
+from winaloft_mcp.tools.input import _matches_wait_condition
+from winaloft_mcp.tree import host_process
+from winaloft_mcp.tree.budget import TreeElementBudget
+from winaloft_mcp.tree.service import Tree
+from winaloft_mcp.tree.views import BoundingBox, TreeState
 
-HOST = "windows_mcp.tree.host_process"
-SERVICE = "windows_mcp.desktop.service"
-TREE_SERVICE = "windows_mcp.tree.service"
+HOST = "winaloft_mcp.tree.host_process"
+SERVICE = "winaloft_mcp.desktop.service"
+TREE_SERVICE = "winaloft_mcp.tree.service"
 
 # Launch chain used by the tests, nearest parent first:
 # server <- uv (11) <- client CLI (12) <- editor (13) <- shell (14) <- winlogon (15)
 SHELL_PID = 14
 CHAIN = [(11, 1.0), (12, 2.0), (13, 3.0), (SHELL_PID, 4.0), (15, 5.0)]
 
-ENV_VAR = "WINDOWS_MCP_EXCLUDE_HOST_PROCESS"
+ENV_VAR = "WINALOFT_MCP_EXCLUDE_HOST_PROCESS"
 ONE_WINDOW_NOTE = (
     "Not listed: 1 window of the program that launched this server. "
-    "Set WINDOWS_MCP_EXCLUDE_HOST_PROCESS=0 to list them."
+    "Set WINALOFT_MCP_EXCLUDE_HOST_PROCESS=0 to list them."
 )
 FOCUSED_NOTE = (
     "Not listed: the focused window belongs to the program that launched this server. "
-    "Set WINDOWS_MCP_EXCLUDE_HOST_PROCESS=0 to list it."
+    "Set WINALOFT_MCP_EXCLUDE_HOST_PROCESS=0 to list it."
 )
 
 
@@ -42,7 +42,7 @@ def _fake_process(pid, started):
 @pytest.fixture
 def launch_chain(monkeypatch):
     """Enable the host exclusion and give the server a known launch chain."""
-    monkeypatch.setenv("WINDOWS_MCP_EXCLUDE_HOST_PROCESS", "1")
+    monkeypatch.setenv("WINALOFT_MCP_EXCLUDE_HOST_PROCESS", "1")
     started = dict(CHAIN)
 
     def process(pid=None):
@@ -107,7 +107,7 @@ class TestIsHostWindow:
 
     @pytest.mark.parametrize("value", ["0", "false", "No", " OFF "])
     def test_opt_out_disables_the_check(self, launch_chain, monkeypatch, value):
-        monkeypatch.setenv("WINDOWS_MCP_EXCLUDE_HOST_PROCESS", value)
+        monkeypatch.setenv("WINALOFT_MCP_EXCLUDE_HOST_PROCESS", value)
         with patch(f"{HOST}.win32process.GetWindowThreadProcessId") as owner_lookup:
             assert host_process.is_host_window(1013) is False
         owner_lookup.assert_not_called()
@@ -157,7 +157,7 @@ class TestDefaultFollowsTheTransport:
     def test_run_server_sets_the_default_from_its_transport(
         self, transport, monkeypatch, name, expected
     ):
-        from windows_mcp import __main__ as wm
+        from winaloft_mcp import __main__ as wm
 
         monkeypatch.setattr(wm, "_build_mcp", lambda: SimpleNamespace(run=lambda **kwargs: None))
         monkeypatch.setattr(wm, "_control_notifier", None)
@@ -203,7 +203,7 @@ def test_tree_walk_never_enters_a_host_window(launch_chain, monkeypatch):
     tree = MagicMock()
     tree.desktop = desktop
     tree.element_budget = TreeElementBudget()
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
 
     uia_attempts = []
 
@@ -280,7 +280,7 @@ def _capture(foreground, *, handles=(1013, 1099), region=None, rects=None):
 
 @pytest.mark.parametrize("foreground", [1013, 1099], ids=["host-in-front", "other-in-front"])
 def test_snapshot_omits_host_windows_before_metadata(launch_chain, monkeypatch, foreground):
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
 
     state, uia_attempts, sleep = _capture(foreground)
 
@@ -303,7 +303,7 @@ def test_snapshot_omits_host_windows_before_metadata(launch_chain, monkeypatch, 
 
 
 def test_snapshot_reports_nothing_when_switched_off(launch_chain, monkeypatch):
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
     monkeypatch.setenv(ENV_VAR, "0")
 
     state, uia_attempts, _ = _capture(1013)

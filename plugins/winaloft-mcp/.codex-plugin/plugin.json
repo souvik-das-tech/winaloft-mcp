@@ -1,0 +1,41 @@
+{
+  "name": "winaloft-mcp",
+  "version": "0.1.0",
+  "description": "Skills and MCP packaging for WinAloft-MCP: automate Windows desktops with Screenshot, Snapshot, Click, Type, App, FileSystem, and related tools.",
+  "author": {
+    "name": "WinAloft-MCP contributors",
+    "url": "https://github.com/souvik-das-tech/winaloft-mcp"
+  },
+  "homepage": "https://github.com/souvik-das-tech/winaloft-mcp",
+  "repository": "https://github.com/souvik-das-tech/winaloft-mcp",
+  "license": "MIT",
+  "keywords": [
+    "windows",
+    "mcp",
+    "desktop",
+    "automation",
+    "ui-automation",
+    "ai-agent"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "WinAloft-MCP",
+    "shortDescription": "Automate Windows desktops through the WinAloft-MCP MCP server",
+    "longDescription": "WinAloft-MCP bridges AI agents and the Windows OS. This plugin packages skills for install, tool use, and troubleshooting, plus an MCP server entry that runs `uvx --from git+https://github.com/souvik-das-tech/winaloft-mcp winaloft-mcp serve` (stdio). Prefer Screenshot for fast visual context; use Snapshot when you need UI element labels/ids, then Click/Type/Scroll/Move/Shortcut. Desktop control (relaxed by default) gates direct input while you use the machine; run in a VM or Windows Sandbox when possible.",
+    "developerName": "WinAloft-MCP contributors",
+    "category": "Coding",
+    "capabilities": [
+      "MCP",
+      "Skills",
+      "Desktop Automation"
+    ],
+    "websiteURL": "https://github.com/souvik-das-tech/winaloft-mcp",
+    "defaultPrompt": [
+      "Take a Screenshot, then click the Start button with Click.",
+      "Launch Notepad with App mode=launch, Type Hello, save with FileSystem.",
+      "Configure WinAloft-MCP for my agent with uvx --from git+https://github.com/souvik-das-tech/winaloft-mcp winaloft-mcp serve."
+    ],
+    "brandColor": "#584048"
+  }
+}

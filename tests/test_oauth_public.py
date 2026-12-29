@@ -7,7 +7,7 @@ import pytest
 from click.testing import CliRunner
 from starlette.testclient import TestClient
 
-import windows_mcp.__main__ as cli
+import winaloft_mcp.__main__ as cli
 
 CREDENTIALS = ["--oauth-client-id", "fixture", "--oauth-client-secret", "test-only"]
 PUBLIC = "--oauth-public-url"
@@ -19,7 +19,7 @@ OAUTH_KEYS = ("CLIENT_ID", "CLIENT_SECRET", "PUBLIC_URL", "ALLOWED_REDIRECT_URIS
 @pytest.fixture
 def serve(monkeypatch, tmp_path):
     for key in OAUTH_KEYS:
-        monkeypatch.delenv(f"WINDOWS_MCP_OAUTH_{key}", raising=False)
+        monkeypatch.delenv(f"WINALOFT_MCP_OAUTH_{key}", raising=False)
     cfg = tmp_path / "config.toml"
     server = fastmcp.FastMCP("fixture")
     monkeypatch.setattr(cli, "_build_mcp", lambda: server)
@@ -46,7 +46,7 @@ def serve(monkeypatch, tmp_path):
 @pytest.mark.parametrize("key", [*OAUTH_KEYS, "all"])
 def test_empty_env_does_not_enable_oauth(serve, transport, key):
     keys = OAUTH_KEYS if key == "all" else (key,)
-    env = {f"WINDOWS_MCP_OAUTH_{name}": "" for name in keys}
+    env = {f"WINALOFT_MCP_OAUTH_{name}": "" for name in keys}
     result, _ = serve(env=env, transport=transport)
     assert result.exit_code == 0, result.output
 
@@ -54,7 +54,7 @@ def test_empty_env_does_not_enable_oauth(serve, transport, key):
 @pytest.mark.parametrize("key", OAUTH_KEYS)
 def test_partial_oauth_requires_credentials_only_on_http(serve, key):
     value = "https://client.example" if key.endswith(("URL", "URIS")) else "fixture"
-    env = {f"WINDOWS_MCP_OAUTH_{key}": value}
+    env = {f"WINALOFT_MCP_OAUTH_{key}": value}
     stdio, _ = serve(env=env, transport="stdio")
     assert stdio.exit_code == 0, stdio.output
     http, app = serve(env=env)
@@ -66,7 +66,7 @@ def test_partial_oauth_requires_credentials_only_on_http(serve, key):
 def test_explicit_empty_redirects_only_allow_loopback(serve, source):
     settings = f'oauth_allowed_redirect_uris = ["{PREVIOUS}"]'
     args = [REDIRECTS, ""] if source == "cli" else []
-    env = {"WINDOWS_MCP_OAUTH_ALLOWED_REDIRECT_URIS": ""} if source == "env" else {}
+    env = {"WINALOFT_MCP_OAUTH_ALLOWED_REDIRECT_URIS": ""} if source == "env" else {}
     if source == "toml":
         settings = "oauth_allowed_redirect_uris = []"
     result, app = serve(*CREDENTIALS, *args, settings=settings, env=env)
@@ -81,7 +81,7 @@ def test_explicit_empty_redirects_only_allow_loopback(serve, source):
 @pytest.mark.parametrize("source", ["cli", "env"])
 def test_blank_url_never_restores_toml_issuer(serve, source):
     args = [PUBLIC, ""] if source == "cli" else []
-    env = {"WINDOWS_MCP_OAUTH_PUBLIC_URL": ""} if source == "env" else {}
+    env = {"WINALOFT_MCP_OAUTH_PUBLIC_URL": ""} if source == "env" else {}
     result, app = serve(
         *CREDENTIALS, *args, env=env, settings='oauth_public_url = "https://old.test"'
     )
@@ -111,7 +111,7 @@ def test_unsafe_or_unsupported_urls_fail_before_startup(serve, url):
 
 @pytest.mark.parametrize("url", ["http://localhost:8000", "http://127.0.0.1", "http://[::1]:8000"])
 def test_cli_overrides_empty_env_for_local_testing(serve, url):
-    result, app = serve(*CREDENTIALS, PUBLIC, url, env={"WINDOWS_MCP_OAUTH_PUBLIC_URL": ""})
+    result, app = serve(*CREDENTIALS, PUBLIC, url, env={"WINALOFT_MCP_OAUTH_PUBLIC_URL": ""})
     assert result.exit_code == 0, result.output
     with TestClient(app, base_url="http://localhost") as client:
         assert client.get("/.well-known/oauth-authorization-server").json()["issuer"] == url
@@ -155,7 +155,7 @@ def test_empty_env_credentials_preserve_toml_auth(serve, keys):
         "--host",
         "127.0.0.1",
         settings='oauth_client_id = "fixture"\noauth_client_secret = "test-only"',
-        env={f"WINDOWS_MCP_OAUTH_{key}": "" for key in keys},
+        env={f"WINALOFT_MCP_OAUTH_{key}": "" for key in keys},
     )
     assert result.exit_code == 0, result.output
     with TestClient(app, base_url="http://127.0.0.1") as client:

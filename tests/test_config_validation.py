@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from windows_mcp.infrastructure.config import (
+from winaloft_mcp.infrastructure.config import (
     ServerConfig,
-    WindowsMCPConfig,
+    WinAloftMCPConfig,
     load_config,
     write_config,
 )
@@ -134,8 +134,8 @@ def test_valid_server_config_loads_and_round_trips(tmp_path: Path) -> None:
 
 
 def test_write_config_round_trips_strings_that_need_escaping(tmp_path: Path) -> None:
-    # `windows-mcp auth --with-tls` saves paths like C:\Users\me\.windows-mcp\cert.pem.
-    cfg = WindowsMCPConfig()
+    # `winaloft-mcp auth --with-tls` saves paths like C:\Users\me\.winaloft-mcp\cert.pem.
+    cfg = WinAloftMCPConfig()
     cfg.server.ssl_certfile = str(tmp_path / "cert.pem")
     cfg.server.ssl_keyfile = str(tmp_path / "key.pem")
     cfg.security.oauth_client_id = "tab\t newline\n delete\x7f"

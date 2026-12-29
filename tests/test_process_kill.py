@@ -9,8 +9,8 @@ such process was found, while list mode finds notepad.exe for "notepad".
 import psutil
 import pytest
 
-from windows_mcp.process import service
-from windows_mcp.process.service import kill_process
+from winaloft_mcp.process import service
+from winaloft_mcp.process.service import kill_process
 
 
 class FakeProcess:

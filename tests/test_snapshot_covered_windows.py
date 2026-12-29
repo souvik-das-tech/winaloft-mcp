@@ -8,10 +8,10 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.desktop.views import Status, Window
-from windows_mcp.tree.views import BoundingBox, TreeState
-from windows_mcp.uia import DisplayInfo, Rect
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop.views import Status, Window
+from winaloft_mcp.tree.views import BoundingBox, TreeState
+from winaloft_mcp.uia import DisplayInfo, Rect
 
 EDITOR, MAIL, CHAT, HOST, OVERLAY, TASKBAR, BROWSER, WEB_APP = range(1, 9)
 
@@ -45,7 +45,7 @@ class Screen:
         self.desktop.get_screen_box = lambda: BoundingBox(0, 0, 2000, 800, 2000, 800)
         self.desktop.get_cursor_location = lambda: (0, 0)
         self.desktop.get_foreground_host_window = lambda: None
-        service = "windows_mcp.desktop.service."
+        service = "winaloft_mcp.desktop.service."
         monkeypatch.setattr(service + "get_current_desktop", lambda: {"name": "Desktop 1"})
         monkeypatch.setattr(service + "get_all_desktops", lambda: [{"name": "Desktop 1"}])
         monkeypatch.setattr(service + "is_host_window", lambda handle: handle == HOST)
@@ -151,7 +151,7 @@ def test_a_hidden_window_that_the_call_asks_for_is_read(screen):
 
 def test_window_is_read_when_the_check_fails(screen):
     stack = ((EDITOR, "Editor", (0, 0, 1000, 800)), (MAIL, "Mail", (100, 100, 900, 700)))
-    with patch("windows_mcp.desktop.service.win32gui.WindowFromPoint", side_effect=OSError):
+    with patch("winaloft_mcp.desktop.service.win32gui.WindowFromPoint", side_effect=OSError):
         assert screen.snapshot(*stack, active=EDITOR)[0] == {EDITOR, MAIL}
 
 
@@ -233,7 +233,7 @@ def test_window_that_cannot_be_seen_is_not_in_front(screen, monkeypatch, cloaked
     screen.click_through = {CHAT}
     monkeypatch.setattr(Desktop, "_is_cloaked", staticmethod(lambda h: cloaked and h == CHAT))
     monkeypatch.setattr(
-        "windows_mcp.desktop.service.win32gui.GetWindowLong",
+        "winaloft_mcp.desktop.service.win32gui.GetWindowLong",
         lambda handle, _index: style if handle == CHAT else 0,
     )
     read, _ = screen.snapshot((CHAT, "Text Input", FULL), (BROWSER, "News", (0, 0, 900, 700)))

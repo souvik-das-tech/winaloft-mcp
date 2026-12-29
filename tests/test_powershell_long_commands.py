@@ -12,9 +12,9 @@ import sys
 
 import pytest
 
-from windows_mcp.powershell import service
-from windows_mcp.powershell.service import PowerShellExecutor
-from windows_mcp.powershell.utils import ps_quote
+from winaloft_mcp.powershell import service
+from winaloft_mcp.powershell.service import PowerShellExecutor
+from winaloft_mcp.powershell.utils import ps_quote
 
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="Windows command lines")
 
@@ -50,7 +50,7 @@ def test_long_text_is_written_unchanged(tmp_path, shell):
         ("if ($MyInvocation.InvocationName -ne '.') { 'main'; exit 5 }", 5),
         ("$ErrorActionPreference = 'Stop'\n[int]::Parse('x')\n'not reached'", 1),
         ("'a'\nif ($true) { 'b' } }", 1),
-        ("cmd /c set WINDOWS_MCP_COMMAND", 1),
+        ("cmd /c set WINALOFT_MCP_COMMAND", 1),
     ],
     ids=[
         "program-that-fails",
@@ -78,7 +78,7 @@ def test_commands_that_fit_stay_on_the_command_line(monkeypatch):
     for length in range(12_000, 12_300):
         PowerShellExecutor.execute_command("x" * length)
 
-    fitting = [length for length, env in calls if "WINDOWS_MCP_COMMAND_0" not in env]
+    fitting = [length for length, env in calls if "WINALOFT_MCP_COMMAND_0" not in env]
     assert 0 < len(fitting) < len(calls)
     assert 32_760 < max(fitting) < 32_767
     assert max(length for length, _ in calls) < 32_767

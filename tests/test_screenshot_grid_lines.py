@@ -21,10 +21,10 @@ import pytest
 from fastmcp import Client, FastMCP
 from PIL import Image
 
-from windows_mcp.desktop import service
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.tools import snapshot
-from windows_mcp.tree.views import BoundingBox, TreeState
+from winaloft_mcp.desktop import service
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.tools import snapshot
+from winaloft_mcp.tree.views import BoundingBox, TreeState
 
 WHITE = (255, 255, 255)
 ALL_WHITE = ((255, 255), (255, 255), (255, 255))
@@ -98,7 +98,7 @@ def test_clean_screenshot_without_a_grid_stays_clean(use_ui_tree):
 @pytest.fixture
 def server(monkeypatch) -> FastMCP:
     # register() rebinds these module globals, which other tests reach through
-    # windows_mcp.__main__, so put them back afterwards.
+    # winaloft_mcp.__main__, so put them back afterwards.
     monkeypatch.setattr(snapshot, "state_tool", snapshot.state_tool)
     monkeypatch.setattr(snapshot, "screenshot_tool", snapshot.screenshot_tool)
     desktop = make_desktop(white_image())

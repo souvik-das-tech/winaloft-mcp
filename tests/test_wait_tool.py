@@ -6,7 +6,7 @@ from unittest.mock import Mock
 import pytest
 from fastmcp import Client, FastMCP
 
-from windows_mcp.tools import input as input_tools
+from winaloft_mcp.tools import input as input_tools
 
 
 @pytest.fixture

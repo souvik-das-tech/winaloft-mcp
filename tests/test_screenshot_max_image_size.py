@@ -1,4 +1,4 @@
-"""WINDOWS_MCP_MAX_IMAGE_SIZE sets the screenshot cap that #638 reported as fixed at 1920x1080.
+"""WINALOFT_MCP_MAX_IMAGE_SIZE sets the screenshot cap that #638 reported as fixed at 1920x1080.
 
 The default stays 1920x1080. ``WIDTHxHEIGHT`` changes it, ``none`` removes it, and an
 invalid value is logged and ignored. Nothing here touches the real desktop: the Desktop
@@ -10,14 +10,14 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from windows_mcp.desktop.service import Size
-from windows_mcp.tools import _snapshot_helpers
+from winaloft_mcp.desktop.service import Size
+from winaloft_mcp.tools import _snapshot_helpers
 
 
 @pytest.fixture(autouse=True)
 def _clean_env(monkeypatch) -> None:
-    monkeypatch.delenv("WINDOWS_MCP_MAX_IMAGE_SIZE", raising=False)
-    monkeypatch.delenv("WINDOWS_MCP_SCREENSHOT_SCALE", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_MAX_IMAGE_SIZE", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_SCREENSHOT_SCALE", raising=False)
     monkeypatch.setattr(_snapshot_helpers, "_logged_capped_scales", set(), raising=False)
 
 
@@ -39,7 +39,7 @@ def _size_of(value: Size | None) -> tuple[int, int] | None:
 )
 def test_max_image_size_is_read_from_the_environment(monkeypatch, value, expected) -> None:
     if value is not None:
-        monkeypatch.setenv("WINDOWS_MCP_MAX_IMAGE_SIZE", value)
+        monkeypatch.setenv("WINALOFT_MCP_MAX_IMAGE_SIZE", value)
 
     assert _size_of(_snapshot_helpers._max_image_size()) == expected
 
@@ -48,12 +48,12 @@ def test_max_image_size_is_read_from_the_environment(monkeypatch, value, expecte
 def test_invalid_max_image_size_falls_back_to_the_default_and_warns(
     monkeypatch, caplog, value
 ) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_MAX_IMAGE_SIZE", value)
+    monkeypatch.setenv("WINALOFT_MCP_MAX_IMAGE_SIZE", value)
 
     assert _size_of(_snapshot_helpers._max_image_size()) == (1920, 1080)
     messages = [r.getMessage() for r in caplog.records if r.levelno >= logging.WARNING]
     assert len(messages) == 1
-    assert "WINDOWS_MCP_MAX_IMAGE_SIZE" in messages[0]
+    assert "WINALOFT_MCP_MAX_IMAGE_SIZE" in messages[0]
 
 
 @pytest.mark.parametrize(
@@ -62,7 +62,7 @@ def test_invalid_max_image_size_falls_back_to_the_default_and_warns(
 )
 def test_capture_passes_the_configured_cap_to_get_state(monkeypatch, value, expected) -> None:
     if value is not None:
-        monkeypatch.setenv("WINDOWS_MCP_MAX_IMAGE_SIZE", value)
+        monkeypatch.setenv("WINALOFT_MCP_MAX_IMAGE_SIZE", value)
     desktop = MagicMock()
 
     _snapshot_helpers.capture_desktop_state(
@@ -90,19 +90,19 @@ def _lowered_state() -> MagicMock:
 
 
 def test_warning_names_the_configured_cap(monkeypatch, caplog) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_SCREENSHOT_SCALE", "0.75")
+    monkeypatch.setenv("WINALOFT_MCP_SCREENSHOT_SCALE", "0.75")
 
     _snapshot_helpers._log_capped_scale(0.75, _lowered_state(), Size(width=2560, height=1440))
 
     messages = [r.getMessage() for r in caplog.records if r.levelno >= logging.WARNING]
     assert messages == [
-        "WINDOWS_MCP_SCREENSHOT_SCALE 0.75 lowered to 0.5 for a 3840x2160 capture: "
+        "WINALOFT_MCP_SCREENSHOT_SCALE 0.75 lowered to 0.5 for a 3840x2160 capture: "
         "screenshots are capped at 2560x1440"
     ]
 
 
 def test_no_warning_without_a_cap(monkeypatch, caplog) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_SCREENSHOT_SCALE", "0.75")
+    monkeypatch.setenv("WINALOFT_MCP_SCREENSHOT_SCALE", "0.75")
 
     _snapshot_helpers._log_capped_scale(0.75, _lowered_state(), None)
 

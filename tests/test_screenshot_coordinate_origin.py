@@ -19,10 +19,10 @@ from unittest.mock import MagicMock, patch
 import pytest
 from PIL import Image, ImageDraw
 
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.tools._snapshot_helpers import build_snapshot_response, capture_desktop_state
-from windows_mcp.tree.views import BoundingBox
-from windows_mcp.uia import DisplayInfo, Rect
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.tools._snapshot_helpers import build_snapshot_response, capture_desktop_state
+from winaloft_mcp.tree.views import BoundingBox
+from winaloft_mcp.uia import DisplayInfo, Rect
 
 EXAMPLE = re.compile(r"image pixel \(200, 150\) → screen coordinate \((-?\d+), (-?\d+)\)")
 SCALE = re.compile(r"Screenshot Coordinate Scale: ([0-9.]+)")
@@ -30,7 +30,7 @@ SCALE = re.compile(r"Screenshot Coordinate Scale: ([0-9.]+)")
 
 @pytest.fixture(autouse=True)
 def _default_screenshot_scale(monkeypatch) -> None:
-    monkeypatch.delenv("WINDOWS_MCP_SCREENSHOT_SCALE", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_SCREENSHOT_SCALE", raising=False)
 
 
 def _screenshot(
@@ -83,15 +83,15 @@ def _screenshot(
 
     with (
         patch(
-            "windows_mcp.desktop.service.uia.GetVirtualScreenRect",
+            "winaloft_mcp.desktop.service.uia.GetVirtualScreenRect",
             return_value=(left, top, right - left, bottom - top),
         ),
         patch(
-            "windows_mcp.desktop.service.get_current_desktop",
+            "winaloft_mcp.desktop.service.get_current_desktop",
             return_value={"name": "Desktop 1"},
         ),
         patch(
-            "windows_mcp.desktop.service.get_all_desktops",
+            "winaloft_mcp.desktop.service.get_all_desktops",
             return_value=[{"name": "Desktop 1"}],
         ),
     ):
@@ -185,7 +185,7 @@ def test_image_pixel_maps_to_its_screen_coordinate(
     monkeypatch, monitors, button, display, region, screenshot_scale
 ) -> None:
     if screenshot_scale is not None:
-        monkeypatch.setenv("WINDOWS_MCP_SCREENSHOT_SCALE", screenshot_scale)
+        monkeypatch.setenv("WINALOFT_MCP_SCREENSHOT_SCALE", screenshot_scale)
 
     text, image = _screenshot(monitors, button, display=display, region=region)
     x, y = _to_screen(text, _button_pixel(image))

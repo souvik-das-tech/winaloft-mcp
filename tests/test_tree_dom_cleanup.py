@@ -2,7 +2,7 @@
 
 Holding the RootWebArea Control on Tree.dom across idle periods keeps a live UIA
 client reference pinned on Chromium browsers, preventing the browser from seeing
-the client disconnect even when Windows-MCP is idle.
+the client disconnect even when WinAloft-MCP is idle.
 """
 
 from __future__ import annotations
@@ -15,10 +15,10 @@ from unittest import mock
 import pytest
 import win32gui
 
-from windows_mcp.tree import service as tree_service
-from windows_mcp.tree.budget import TreeElementBudget
-from windows_mcp.tree.views import BoundingBox
-from windows_mcp.uia import PatternId, PropertyId, Rect
+from winaloft_mcp.tree import service as tree_service
+from winaloft_mcp.tree.budget import TreeElementBudget
+from winaloft_mcp.tree.views import BoundingBox
+from winaloft_mcp.uia import PatternId, PropertyId, Rect
 
 BROWSER = 0x3011E
 SCREEN = BoundingBox(left=0, top=0, right=1920, bottom=1080, width=1920, height=1080)
@@ -154,8 +154,8 @@ def _patch_uia(window_lookup):
 def test_get_state_releases_root_web_area_reference_and_preserves_dom_node(
     monkeypatch: pytest.MonkeyPatch, use_dom: bool
 ) -> None:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
-    monkeypatch.delenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", raising=False)
     tree = _make_tree()
 
     def run_capture():
@@ -188,8 +188,8 @@ def test_get_state_releases_root_web_area_reference_and_preserves_dom_node(
 def test_direct_get_nodes_does_not_retain_root_web_area_reference(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
-    monkeypatch.delenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", raising=False)
     tree = _make_tree()
 
     def run_direct_walk():
@@ -210,7 +210,7 @@ def test_direct_get_nodes_does_not_retain_root_web_area_reference(
 def test_get_state_clears_dom_reference_when_walk_raises(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
     tree = _make_tree()
 
     def run_failing_capture():
@@ -244,8 +244,8 @@ def test_get_state_clears_dom_reference_when_walk_raises(
 def test_root_web_area_scroll_pattern_failure_skips_ia2_and_releases_ref(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
-    monkeypatch.delenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", raising=False)
     tree = _make_tree()
     ia2_called = False
 
@@ -275,7 +275,7 @@ def test_root_web_area_scroll_pattern_failure_skips_ia2_and_releases_ref(
 def test_get_state_reads_legacy_self_dom_override_and_clears_it(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
     tree = _make_tree()
 
     def run_override():

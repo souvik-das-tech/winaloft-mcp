@@ -5,7 +5,7 @@ import pytest
 from click.testing import CliRunner
 from fastmcp import FastMCP
 
-from windows_mcp import __main__ as cli
+from winaloft_mcp import __main__ as cli
 
 ALL_TOOLS = {"Click", "ControlStatus", "PowerShell", "Screenshot"}
 
@@ -84,9 +84,9 @@ def test_unknown_tool_name_never_starts_server(monkeypatch, tmp_path, caplog, so
     args = ["serve", "--config", str(config)]
     if source == "flag":
         args += ["--exclude-tools", "PowerShel"]
-    env = {"WINDOWS_MCP_TOOLS": None, "WINDOWS_MCP_EXCLUDE_TOOLS": None}
+    env = {"WINALOFT_MCP_TOOLS": None, "WINALOFT_MCP_EXCLUDE_TOOLS": None}
     if source == "env":
-        env["WINDOWS_MCP_EXCLUDE_TOOLS"] = "PowerShel"
+        env["WINALOFT_MCP_EXCLUDE_TOOLS"] = "PowerShel"
 
     result = CliRunner().invoke(cli.main, args, env=env)
 

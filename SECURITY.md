@@ -2,18 +2,18 @@
 
 ## Overview
 
-Windows-MCP provides powerful automation capabilities that interact directly with your Windows operating system. This document outlines security considerations, best practices, and our commitment to maintaining a secure project.
+WinAloft-MCP provides powerful automation capabilities that interact directly with your Windows operating system. This document outlines security considerations, best practices, and our commitment to maintaining a secure project.
 
 ## ⚠️ CRITICAL WARNING
 
-**READ THIS BEFORE DEPLOYING WINDOWS-MCP**
+**READ THIS BEFORE DEPLOYING WINALOFT-MCP**
 
 ### Direct Operating System Interaction
 
-Windows-MCP is **NOT** a sandboxed or isolated tool. It interacts **directly with your actual Windows operating system** on behalf of the connected LLM agent. This means:
+WinAloft-MCP is **NOT** a sandboxed or isolated tool. It interacts **directly with your actual Windows operating system** on behalf of the connected LLM agent. This means:
 
 - **Real System Actions**: Every tool call executes real actions on your physical or virtual Windows machine
-- **No Safety Net**: There is no intermediate layer, simulation, or preview mode
+- **Limited Safety Net**: By default, a window asks you before some risky actions. It goes by names and can miss some, and there is no simulation or preview mode
 - **User Permissions**: The MCP server operates on behalf of the user running it
 
 ### OAuth access
@@ -24,7 +24,7 @@ Access tokens expire after one hour. The server issues no refresh tokens, so cli
 
 ### Irreversible and Destructive Changes
 
-Many operations performed by Windows-MCP **CANNOT BE UNDONE**:
+Many operations performed by WinAloft-MCP **CANNOT BE UNDONE**:
 
 - **File Deletions**: Files deleted through PowerShell or UI interactions may be permanently lost
 - **Data Overwrites**: Text typed with `clear=True` replaces existing content without recovery options
@@ -34,7 +34,7 @@ Many operations performed by Windows-MCP **CANNOT BE UNDONE**:
 
 ### Where NOT to Deploy
 
-**DO NOT** deploy Windows-MCP on systems where you cannot tolerate the risk of:
+**DO NOT** deploy WinAloft-MCP on systems where you cannot tolerate the risk of:
 
 - ❌ Accidental data loss or corruption
 - ❌ Unintended system configuration changes
@@ -53,7 +53,7 @@ Many operations performed by Windows-MCP **CANNOT BE UNDONE**:
 
 ### Recommended Safe Deployment
 
-For safer experimentation and usage, **strongly consider** deploying Windows-MCP in:
+For safer experimentation and usage, **strongly consider** deploying WinAloft-MCP in:
 
 ✅ **Virtual Machines (VMs)**
 - Use VMware, VirtualBox, Hyper-V, or similar virtualization platforms
@@ -74,20 +74,20 @@ For safer experimentation and usage, **strongly consider** deploying Windows-MCP
 
 ### Impact Limitation Strategies
 
-If you must use Windows-MCP on a regular system:
+If you must use WinAloft-MCP on a regular system:
 
 1. **Create a Dedicated User Account**: Run the MCP server under a restricted user account with minimal permissions
 2. **Regular Backups**: Maintain frequent, verified backups of all important data
 3. **Network Isolation**: Disconnect from production networks or use firewall rules
 4. **Supervised Operation**: Always monitor the agent's actions in real-time
-5. **Disable High-Risk Tools**: Remove or restrict access to Shell and other destructive tools
+5. **Disable High-Risk Tools**: Remove or restrict access to PowerShell and other destructive tools
 6. **Test First**: Thoroughly test workflows in a safe environment before production use
 
 ## Security Considerations
 
 ### System Access Level
 
-Windows-MCP operates with the same permissions as the user running it. This means:
+WinAloft-MCP operates with the same permissions as the user running it. This means:
 
 - **Full System Access**: The MCP server can perform any action that the current user can perform
 - **No Sandboxing**: Tools execute directly on your Windows system without isolation
@@ -95,58 +95,59 @@ Windows-MCP operates with the same permissions as the user running it. This mean
 
 ### Tool-Specific Security Implications
 
-Based on our tool annotations, here's the security profile of each tool:
+What each tool can do:
 
 #### **High-Risk Tools** (Potentially Destructive)
 
-These tools can make permanent changes to your system:
+| Tool | Description |
+|------|-------------|
+| **PowerShell** | Runs any PowerShell command, including system changes, file deletion and network access |
+| **FileSystem** | Writes, overwrites, moves and deletes files |
+| **Registry** | Changes and deletes registry values and keys |
+| **Process** | `kill` ends programs, and unsaved work in them is lost |
+| **Click**, **BackgroundClick**, **MultiSelect** | Can press any button, including ones that delete, send or pay |
+| **Type**, **BackgroundType**, **MultiEdit** | Can overwrite text, for example with `clear=True`, and submit forms |
+| **Move** | With `drag=True`, can move files and other items |
+| **Shortcut** | Can press destructive shortcuts, such as Delete or Alt+F4 |
+| **Workflow** | Runs saved steps; each step passes the same checks as a direct call |
 
-| Tool | Risk | Description |
-|------|------|-------------|
-| **Shell** | Critical | Can execute arbitrary PowerShell commands, including system modifications, file deletions, and network operations |
-| **Click** | High | Can trigger destructive UI actions (delete confirmations, system dialogs) |
-| **Type** | High | Can overwrite text, potentially destroying data when `clear=True` |
-| **Drag** | High | Can move/reorganize files, potentially overwriting existing files |
-| **Shortcut** | High | Can execute destructive keyboard shortcuts (Ctrl+D delete, Alt+F4 close) |
+#### **Medium-Risk Tools**
 
-#### **Medium-Risk Tools** (Modifying but Non-Destructive)
+| Tool | Description |
+|------|-------------|
+| **App** | Starts, resizes and switches between programs |
+| **Clipboard** | Reads the clipboard, which can hold private data, or replaces it |
+| **Notification** | Shows a Windows notification |
+| **Scroll** | Scrolls a window |
 
-These tools modify system state but are generally safe:
+#### **Tools That Only Read**
 
-| Tool | Risk | Description |
-|------|------|-------------|
-| **App** | Medium | Launches/manages applications but doesn't modify data |
-| **Scroll** | Low | Only changes viewport position |
-| **Move** | Low | Only positions mouse cursor |
+These change nothing on the PC, but what they return goes to the AI model:
 
-#### **Low-Risk Tools** (Read-Only)
-
-These tools only read information without making changes:
-
-| Tool | Risk | Description |
-|------|------|-------------|
-| **Snapshot** | Safe | Only captures desktop state and screenshots |
-| **Wait** | Safe | Only pauses execution |
-| **Scrape** | Safe* | Fetches web content (*may expose browsing activity) |
+| Tool | Description |
+|------|-------------|
+| **Screenshot**, **Snapshot** | Return the content of the screen, including private information on it |
+| **Scrape** | Fetches a web page, so the website sees your IP address |
+| **DisplayInventory**, **ShowNumbers**, **Wait**, **WaitFor**, **ControlStatus** | Read the display layout, number the elements, wait, or report who has control |
 
 ## Best Practices
 
 ### 1. **Run with Least Privilege**
 
 - Use a standard user account, not an administrator account, when possible
-- Avoid running Windows-MCP with elevated privileges unless absolutely necessary
+- Avoid running WinAloft-MCP with elevated privileges unless absolutely necessary
 - Consider creating a dedicated user account for automation tasks
 
 ### 2. **Trusted LLM Clients Only**
 
-- Only connect Windows-MCP to trusted MCP clients
+- Only connect WinAloft-MCP to trusted MCP clients
 - Be cautious when using with third-party or experimental LLM applications
 - Review the client application's security practices before integration
 
 ### 3. **Monitor Tool Usage**
 
 - Regularly review logs to understand what actions are being performed
-- Be especially vigilant with high-risk tools (Shell, Click, etc.)
+- Be especially vigilant with high-risk tools (PowerShell, Click, etc.)
 - Set up alerts for unexpected or suspicious activity
 
 ### 4. **Network Security**
@@ -162,9 +163,9 @@ These tools only read information without making changes:
 ### 5. **Data Protection**
 
 - Be aware that **Snapshot** captures screenshots that may contain sensitive information
-- **Scrape** may fetch content from untrusted websites. A page can carry text written to steer the AI agent (indirect prompt injection), for example into running commands with Shell or writing files. Scrape returns page text inside `<untrusted_web_content>` tags and marks it as data, not instructions, which lowers this risk but cannot remove it: keep your MCP client's confirmation step on for high-risk tools when the agent browses the web
-- Avoid using Windows-MCP in environments with highly sensitive data
-- Consider disabling screenshot functionality (`use_vision=False`) when handling confidential information
+- **Scrape** may fetch content from untrusted websites. A page can carry text written to steer the AI agent (indirect prompt injection), for example into running commands with PowerShell or writing files. Scrape returns page text inside `<untrusted_web_content>` tags and marks it as data, not instructions, which lowers this risk but cannot remove it: keep your MCP client's confirmation step on for high-risk tools when the agent browses the web
+- Avoid using WinAloft-MCP in environments with highly sensitive data
+- When handling confidential information, consider turning off `Screenshot` with `--exclude-tools`. `Snapshot` still returns the text on the screen
 
 ### 6. **Code Review**
 
@@ -212,8 +213,7 @@ We take security vulnerabilities seriously. If you discover a security issue, pl
 
 Instead, please report security issues via:
 
-1. **Email**: Send details to the project maintainers at [jeogeoalukka@gmail.com](mailto:jeogeoalukka@gmail.com)
-2. **GitHub Security Advisories**: Use the [GitHub Security Advisory](https://github.com/CursorTouch/Windows-MCP/security/advisories) feature (preferred)
+- **GitHub Security Advisories**: Use the [GitHub Security Advisory](https://github.com/souvik-das-tech/winaloft-mcp/security/advisories) feature
 
 ### What to Include
 
@@ -225,11 +225,9 @@ Please provide:
 - Suggested fix (if available)
 - Your contact information for follow-up
 
-### Response Timeline
+### What Happens Next
 
-- **Initial Response**: Within 48 hours
-- **Status Update**: Within 7 days
-- **Fix Timeline**: Depends on severity (critical issues prioritized)
+This project is maintained by volunteers. Reports are read and answered as soon as possible, and serious problems come first, but no response time is guaranteed.
 
 We will acknowledge your contribution in the security advisory and release notes (unless you prefer to remain anonymous).
 
@@ -238,21 +236,17 @@ We will acknowledge your contribution in the security advisory and release notes
 ### Staying Informed
 
 - Watch this repository for security announcements
-- Follow [@CursorTouch](https://x.com/CursorTouch) on X for updates
-- Join our [Discord Community](https://discord.com/invite/Aue9Yj2VzS) for discussions
 
 ### Update Policy
 
-- Security patches will be released as soon as possible
-- Critical vulnerabilities will be addressed within 7 days
-- Users will be notified via GitHub releases and community channels
+- Only the latest version on the `main` branch gets security fixes
+- Fixes are published in this repository, and serious ones as a GitHub security advisory
 
 ## Dependency Security
 
-Windows-MCP relies on several third-party libraries. We:
+WinAloft-MCP relies on several third-party libraries. We:
 
-- Regularly update dependencies to patch known vulnerabilities
-- Monitor security advisories for our dependencies
+- Use Dependabot to propose dependency updates
 - Use `uv` for reproducible dependency management
 
 ### Key Dependencies
@@ -260,56 +254,37 @@ Windows-MCP relies on several third-party libraries. We:
 - **comtypes / uia**: Low-level Windows UIAutomation COM bindings for UI interaction and accessibility-tree traversal
 - **FastMCP**: MCP server framework (stdio, SSE, Streamable HTTP transports)
 - **Starlette / Uvicorn**: ASGI layer used by the HTTP transports; provides CORS, TrustedHost, and custom auth middleware
-- **httpx**: HTTP client used by the Scrape tool for web content fetching
+- **requests**: HTTP client used by the Scrape tool for web content fetching
 
 ## Compliance and Auditing
 
 ### Logging
 
-Windows-MCP does not implement comprehensive audit logging by default. For compliance-sensitive environments, consider:
+There is no audit log by default. Set `WINALOFT_MCP_AUDIT_LOG` to a file path to record every tool call as a line of JSON; typed text and commands are replaced by their length. See the [reference](docs/REFERENCE.md#audit-log). For compliance-sensitive environments, consider also using Windows Event Logging and monitoring file system and registry changes.
 
-- Implementing custom logging middleware
-- Using Windows Event Logging for system-level auditing
-- Monitoring file system and registry changes
+### Data Privacy
 
-### Telemetry and Data Privacy
-
-- Windows-MCP collects anonymous usage data to help improve the MCP server.
-- **We collect:**
-  - Tool execution status (success/failure)
-  - Execution duration
-  - Tool name
-  - Client name and version (e.g., Claude Desktop, etc.)
-  - Error type of a failed tool call (the exception class name, never its message)
-  - Anonymized session IDs
-- **We DO NOT collect:**
-  - **Tool arguments** (text typed, coordinates, file paths, etc.)
-  - **Tool outputs** (screenshots, commands results, page content, etc.)
-  - **Personal Information**:
-    - **No User Identifiers** beyond a randomly generated UUID stored locally.
-- **Privacy Considerations:**
-  - **Error Messages**: Tool error messages stay on your machine and only the error type is sent. An uncaught crash may still send a traceback through exception autocapture.
-  - Telemetry is **enabled by default** to help maintainers understand usage patterns and prioritize features, but can be disabled at any time by setting the `ANONYMIZED_TELEMETRY` environment variable to `false`.
-  - Windows-MCP processes all commands locally on your machine.
-  - Screenshots and state captures remain strictly on your local system.
-  - Web scraping may expose browsing activity to the target websites.
+- **No telemetry**: WinAloft-MCP does not send usage data or crash reports to anyone.
+- **Local log**: The server logs the name, duration and result of each tool call on your computer. Error messages in the log can contain file paths.
+- **Tool results**: Screenshots, screen text and file contents that a tool returns go to your MCP client, which normally passes them to the AI model you use.
+- **Web requests**: `Scrape` contacts the websites it reads, so they can see your IP address. Commands and apps an agent runs can also use the network.
 
 ## Tool Annotations Reference
 
-All tools include security-relevant annotations:
+Tools include security-relevant annotations:
 
 - **readOnlyHint**: `true` if the tool only reads data
 - **destructiveHint**: `true` if the tool may perform destructive updates
 - **idempotentHint**: `true` if repeated calls have no additional effect
 - **openWorldHint**: `true` if the tool interacts with external entities
 
-Refer to `src/windows_mcp/__main__.py` and `src/windows_mcp/tools/` for complete tool annotations.
+Refer to `src/winaloft_mcp/__main__.py` and `src/winaloft_mcp/tools/` for complete tool annotations.
 
 ## Disclaimer
 
 **USE AT YOUR OWN RISK**
 
-Windows-MCP is provided "as is" without warranty of any kind. The maintainers are not responsible for:
+WinAloft-MCP is provided "as is" without warranty of any kind. The maintainers are not responsible for:
 
 - Data loss or system damage caused by tool usage
 - Security breaches resulting from improper configuration
@@ -325,4 +300,4 @@ Users are solely responsible for:
 
 ## License
 
-This security policy is part of the Windows-MCP project, licensed under the MIT License. See [LICENSE](LICENSE.md) for details.
+This security policy is part of the WinAloft-MCP project, licensed under the MIT License. See [LICENSE](LICENSE.md) for details.

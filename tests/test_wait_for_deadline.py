@@ -19,15 +19,15 @@ import pytest
 import win32gui
 from _ctypes import COMError
 
-from windows_mcp.desktop import service as desktop_service
-from windows_mcp.desktop.service import Desktop
-from windows_mcp.desktop.views import Size, Status, Window
-from windows_mcp.tools import input as input_tools
-from windows_mcp.tree import budget, ia2
-from windows_mcp.tree import service as tree_service
-from windows_mcp.tree.service import Tree
-from windows_mcp.tree.views import BoundingBox
-from windows_mcp.uia import (
+from winaloft_mcp.desktop import service as desktop_service
+from winaloft_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop.views import Size, Status, Window
+from winaloft_mcp.tools import input as input_tools
+from winaloft_mcp.tree import budget, ia2
+from winaloft_mcp.tree import service as tree_service
+from winaloft_mcp.tree.service import Tree
+from winaloft_mcp.tree.views import BoundingBox
+from winaloft_mcp.uia import (
     Control,
     ControlType,
     PatternId,
@@ -213,7 +213,7 @@ def _firefox(paragraphs: int) -> FakeWindow:
 
 def _hung() -> FakeWindow:
     # Looking up a window that doesn't answer fails after 2 seconds, the default of
-    # WINDOWS_MCP_UIA_CONNECTION_TIMEOUT_MS.
+    # WINALOFT_MCP_UIA_CONNECTION_TIMEOUT_MS.
     return FakeWindow("Hung", 2.0, UIAError.ERROR_TIMEOUT)
 
 
@@ -309,8 +309,8 @@ class FakeUI:
 
 @pytest.fixture
 def ui(monkeypatch: pytest.MonkeyPatch) -> FakeUI:
-    monkeypatch.delenv("WINDOWS_MCP_EXCLUDE_PROCESSES", raising=False)
-    monkeypatch.delenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_EXCLUDE_PROCESSES", raising=False)
+    monkeypatch.delenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", raising=False)
     return FakeUI(monkeypatch)
 
 
@@ -472,7 +472,7 @@ def test_a_capture_without_a_deadline_reads_everything(ui: FakeUI) -> None:
 def test_a_window_that_hangs_is_reported_after_the_element_limit(
     ui: FakeUI, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setenv("WINDOWS_MCP_MAX_TREE_ELEMENTS", "5")
+    monkeypatch.setenv("WINALOFT_MCP_MAX_TREE_ELEMENTS", "5")
 
     windows = [_list(20), _list(1), _hung()]
     tree_state = ui.desktop(windows).get_state(use_vision=False).tree_state

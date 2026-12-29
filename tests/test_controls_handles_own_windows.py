@@ -1,8 +1,8 @@
 from unittest.mock import patch
 
-from windows_mcp.desktop.service import Desktop
+from winaloft_mcp.desktop.service import Desktop
 
-SERVICE = "windows_mcp.desktop.service"
+SERVICE = "winaloft_mcp.desktop.service"
 
 
 def _handles(owner_pids, own_pid=4242, shell_windows=None):

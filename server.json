@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "io.github.CursorTouch/Windows-MCP",
+  "name": "io.github.souvik-das-tech/winaloft-mcp",
   "description": "An MCP Server for computer-use in Windows OS",
   "status": "active",
   "repository": {
-    "url": "https://github.com/CursorTouch/Windows-MCP",
+    "url": "https://github.com/souvik-das-tech/winaloft-mcp",
     "source": "github"
   },
-  "version": "1.0.1",
+  "version": "0.1.0",
   "packages": [
     {
       "registryType": "pypi",
-      "identifier": "windows-mcp",
-      "version": "0.9.1",
+      "identifier": "winaloft-mcp",
+      "version": "0.1.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
