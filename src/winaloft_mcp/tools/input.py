@@ -8,6 +8,7 @@ from collections.abc import Callable, Iterator
 from typing import Annotated, Any, Literal
 
 from mcp.types import ToolAnnotations
+from winaloft_mcp.desktop import quiet
 from winaloft_mcp.desktop.utils import (
     as_bool as _as_bool,
     normalize_text,
@@ -319,7 +320,7 @@ def register(
     @mcp.tool(
         name="Click",
         description=(
-            'Mouse click at coordinates [x, y] or a UI element label. button is left, right or middle; clicks is 0 for hover only, 1 to select or focus, 2 to open or activate. Provide either loc or label.'
+            'Mouse click at coordinates [x, y] or a UI element label. button is left, right or middle; clicks is 0 for hover only, 1 to select or focus, 2 to open or activate. Provide either loc or label. Leaves the user\'s mouse alone where the app allows it.'
         ),
         annotations=ToolAnnotations(
             title="Click",
@@ -350,7 +351,13 @@ def register(
         if len(loc) != 2:
             raise ValueError("Location must be a list of exactly 2 integers [x, y]")
         x, y = loc[0], loc[1]
-        warning = desktop.click(loc=loc, button=button, clicks=clicks)
+        if button == "left" and clicks in (1, 2):
+            point = tuple(_as_point(loc, "loc"))
+            done = quiet.attempt(lambda: desktop.quiet_click(point, double=clicks == 2))
+            if done is not None:
+                return done
+        with quiet.MouseKept(loc if clicks else None):
+            warning = desktop.click(loc=loc, button=button, clicks=clicks)
         num_clicks = {0: "Hover", 1: "Single", 2: "Double", 3: "Triple"}
         answer = f"{num_clicks.get(clicks, f'{clicks}x')} {button} clicked at ({x},{y})."
         # A click at a disabled window is dropped by Windows, so say what blocked it.
@@ -388,13 +395,19 @@ def register(
         if len(loc) != 2:
             raise ValueError("Location must be a list of exactly 2 integers [x, y]")
         x, y = loc[0], loc[1]
-        note = desktop.type(
-            loc=loc,
-            text=text,
-            caret_position=caret_position,
-            clear=clear,
-            press_enter=press_enter,
-        )
+        if caret_position != "start":
+            point = tuple(_as_point(loc, "loc"))
+            done = quiet.attempt(lambda: desktop.quiet_type(point, text, clear, press_enter))
+            if done is not None:
+                return done
+        with quiet.MouseKept(loc):
+            note = desktop.type(
+                loc=loc,
+                text=text,
+                caret_position=caret_position,
+                clear=clear,
+                press_enter=press_enter,
+            )
         result = f"Typed {text} at ({x},{y})."
         return f"{result} {note}" if isinstance(note, str) and note else result
 
@@ -424,7 +437,16 @@ def register(
             loc = _resolve_label(desktop, label)
         if loc and len(loc) != 2:
             raise ValueError("Location must be a list of exactly 2 integers [x, y]")
-        desktop.scroll(loc, type, direction, wheel_times)
+        across = type == "horizontal"
+        ways = {"left": -1, "right": 1} if across else {"up": -1, "down": 1}
+        if loc and direction in ways and wheel_times > 0:
+            point = tuple(_as_point(loc, "loc"))
+            steps = ways[direction] * wheel_times
+            done = quiet.attempt(lambda: desktop.quiet_scroll(point, across, steps))
+            if done is not None:
+                return done
+        with quiet.MouseKept(loc or None):
+            desktop.scroll(loc, type, direction, wheel_times)
         # The conditional used to cover the whole message, so a scroll at the
         # mouse position (loc=None) answered with an empty string.
         where = f"({loc[0]},{loc[1]})" if loc else "the current mouse position"

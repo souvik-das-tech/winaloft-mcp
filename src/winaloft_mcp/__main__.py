@@ -99,7 +99,8 @@ How to work:
   scrollable areas, or browser DOM text (use_dom=True); it is slower and its output is larger.
 - Act with Click, Type, Scroll, or Move, by loc=[x, y] or label=<element id> from the last
   Snapshot; use Shortcut for key combinations. Convert image pixels to screen coordinates with the scale and origin
-  printed in the capture response.
+  printed in the capture response. Click, Type and Scroll leave the
+  user's mouse alone where the app allows it.
 - Use BackgroundClick and BackgroundType to press and type while the user keeps working: they
   leave the mouse and keyboard alone. Use ShowNumbers when the user wants to pick an element by its number.
 - Use WaitFor instead of repeated Snapshots when waiting for text, a window, or an element.

@@ -13,6 +13,9 @@ os.environ.setdefault("WINALOFT_MCP_DISABLE_FLASH", "1")
 # also after a test has started a stdio server, where it is on by default.
 os.environ.setdefault("WINALOFT_MCP_EXCLUDE_HOST_PROCESS", "0")
 
+# Most input tests are about the real mouse; tests/test_quiet.py is about the other way.
+os.environ["WINALOFT_MCP_REAL_MOUSE"] = "1"
+
 # No test may wait for the user's answer.
 os.environ["WINALOFT_MCP_ASK_BEFORE"] = "never"
 

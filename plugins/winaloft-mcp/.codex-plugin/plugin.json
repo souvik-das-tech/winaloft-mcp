@@ -1,6 +1,6 @@
 {
   "name": "winaloft-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Skills and MCP packaging for WinAloft-MCP: automate Windows desktops with Screenshot, Snapshot, Click, Type, App, FileSystem, and related tools.",
   "author": {
     "name": "WinAloft-MCP contributors",

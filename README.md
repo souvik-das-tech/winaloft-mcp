@@ -21,6 +21,7 @@ It reads the Windows accessibility tree, so an agent can click elements by label
 
 ## What it adds to Windows-MCP
 
+- **Your mouse stays yours:** `Click`, `Type` and `Scroll` use a pointer of their own where the app allows it. Otherwise they take the mouse for a moment and put it back.
 - **Background clicks:** `BackgroundClick` presses buttons, links, checkboxes, tabs and menu items without your mouse or keyboard, even in a window that is covered. You can keep working in another app.
 - **Background typing:** `BackgroundType` fills in text boxes the same way, in web forms too, and checks that the text arrived.
 - **A blue pointer:** it glides to the place the agent is about to press, so you can follow along while your own pointer stays where it is.
