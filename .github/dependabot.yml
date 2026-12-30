@@ -13,6 +13,10 @@ updates:
       all-dependencies:
         patterns:
           - "*"
+    ignore:
+      # aiofile 3.14 needs caio 1.0, which has no Windows ARM64 wheel (see pyproject.toml).
+      - dependency-name: "aiofile"
+        versions: [">=3.14"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
